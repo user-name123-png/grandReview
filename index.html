@@ -77,6 +77,8 @@
 
     html, body {
       min-height: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background: radial-gradient(circle at 18% 8%, #2a3025 0%, var(--bg-app) 55%);
       color: var(--text-primary);
       font-family: 'Noto Sans Thai', 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -467,6 +469,10 @@
       touch-action: manipulation;
     }
 
+    .board-wrapper.bot-drag-mode {
+      touch-action: none;
+    }
+
     .chessboard {
       width: 100%;
       height: 100%;
@@ -575,6 +581,59 @@
       inset: 0;
       pointer-events: none;
       z-index: 6;
+    }
+
+    #animLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 7;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    .anim-piece {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 12.5%;
+      height: 12.5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity;
+    }
+
+    .anim-piece svg {
+      width: 88%;
+      height: 88%;
+      display: block;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.42));
+    }
+
+    .piece-wrap.dragging-source {
+      opacity: 0.22;
+    }
+
+    .sq.hl-drop-target {
+      box-shadow: inset 0 0 0 4px rgba(27, 172, 166, 0.94);
+      background-color: rgba(27, 172, 166, 0.34) !important;
+    }
+
+    .drag-ghost {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 9999;
+      will-change: transform;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.56));
+    }
+
+    .drag-ghost svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .board-cls-badge {
@@ -689,17 +748,24 @@
       display: flex;
     }
 
-    /* Compact Live Status Bar (especially useful on Mobile while watching board!) */
+    /* Compact Live Status Bar (Full 2-row non-truncated details right under the board!) */
     .board-live-strip {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 11px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+      padding: 8px 11px;
       background: #2b2926;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       font-size: 12.5px;
+    }
+
+    .live-strip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .live-strip-left {
@@ -711,11 +777,17 @@
     }
 
     .live-strip-text {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .live-strip-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .live-strip-eval {
@@ -727,6 +799,41 @@
       background: rgba(0, 0, 0, 0.32);
       color: var(--text-secondary);
       flex-shrink: 0;
+    }
+
+    .live-strip-jump {
+      display: none;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .live-strip-detail {
+      display: none;
+      font-size: 11.8px;
+      line-height: 1.45;
+      color: #d6e4c6;
+      background: rgba(129, 182, 76, 0.08);
+      border-left: 2.5px solid var(--accent-green);
+      border-radius: 4px;
+      padding: 5px 8px;
+      word-break: break-word;
+    }
+
+    .live-strip-detail.visible {
+      display: block;
+    }
+
+    .live-strip-detail.is-bot {
+      color: #c7f2ef;
+      background: rgba(27, 172, 166, 0.1);
+      border-left-color: var(--accent-teal);
     }
 
     /* DIRECT UNDER-BOARD NAVIGATION CONTROLS (Mobile & Desktop Thumb Bar!) */
@@ -769,6 +876,12 @@
     .ctrl-btn.accent-amber {
       color: #ffd670;
       border-color: rgba(247, 198, 49, 0.34);
+    }
+
+    .ctrl-btn.accent-amber.key-playing {
+      background: rgba(247, 198, 49, 0.22);
+      border-color: rgba(247, 198, 49, 0.85);
+      color: #fff1b8;
     }
 
     .ctrl-btn.accent-teal {
@@ -1604,7 +1717,7 @@
 
     .stat-metric-row {
       display: grid;
-      grid-template-columns: 70px 1fr 70px;
+      grid-template-columns: minmax(58px, 74px) 1fr minmax(58px, 74px);
       align-items: center;
       text-align: center;
       padding: 2px 2px;
@@ -1870,7 +1983,7 @@
       :root {
         --eval-width: 24px;
         --eval-gap: 8px;
-        --board-size: min(calc(100vw - 56px), 48dvh, 460px);
+        --board-size: min(calc(100vw - 56px), 48vh, 460px);
       }
 
       .app-shell {
@@ -1878,6 +1991,27 @@
         justify-items: center;
         padding: 6px 10px 24px;
         gap: 14px;
+      }
+
+      .board-column {
+        width: 100%;
+        max-width: 590px;
+        align-items: center;
+      }
+
+      .board-area {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .board-aligned {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .live-strip-jump {
+        display: inline-flex;
+        align-items: center;
       }
 
       .side-panel {
@@ -1890,11 +2024,19 @@
       }
     }
 
+    @supports (height: 1dvh) {
+      @media (max-width: 1060px) {
+        :root {
+          --board-size: min(calc(100vw - 56px), 48dvh, 460px);
+        }
+      }
+    }
+
     @media (max-width: 580px) {
       :root {
         --eval-width: 20px;
         --eval-gap: 6px;
-        --board-size: min(calc(100vw - 44px), 46dvh);
+        --board-size: min(calc(100vw - 46px), 44vh);
       }
 
       .top-mode-bar {
@@ -1929,13 +2071,25 @@
 
       .player-name {
         font-size: 12.5px;
-        max-width: 135px;
+        max-width: 175px;
       }
 
       .ctrl-btn {
         min-height: 44px;
         padding: 0 7px;
         font-size: 12px;
+      }
+
+      #reviewBoardNav.under-board-controls {
+        grid-template-columns: repeat(4, minmax(36px, 1fr)) minmax(104px, auto) 40px;
+        gap: 5px;
+      }
+
+      #btnNextKey {
+        padding: 0 7px;
+        font-size: 11px;
+        white-space: nowrap;
+        gap: 4px;
       }
 
       .ctrl-btn .btn-txt-hide-sm,
@@ -1949,6 +2103,14 @@
 
       .color-choice-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @supports (height: 1dvh) {
+      @media (max-width: 580px) {
+        :root {
+          --board-size: min(calc(100vw - 46px), 44dvh);
+        }
       }
     }
   </style>
@@ -2023,6 +2185,7 @@
           <div class="chessboard" id="chessboard"></div>
           <svg class="board-svg-overlay" id="arrowOverlay" viewBox="0 0 800 800" preserveAspectRatio="none"></svg>
           <div id="badgeLayer"></div>
+          <div id="animLayer"></div>
           <!-- Promotion Modal for Interactive AI Mode -->
           <div class="promo-modal" id="promoModal">
             <div class="promo-box">
@@ -2061,13 +2224,19 @@
         <button type="button" class="chip-btn" id="btnExitSim">กลับสู่กระดานหลัก</button>
       </div>
 
-      <!-- Live Compact Move Strip (Visible right under board so mobile users see move info while pressing arrows) -->
+      <!-- Live Compact Move Strip (Full non-truncated details right under board on Mobile & Desktop) -->
       <div class="board-live-strip board-aligned" id="boardLiveStrip">
-        <div class="live-strip-left">
-          <span class="move-cls-pill bg-best" id="liveStripBadge" style="display:none;"></span>
-          <span class="live-strip-text" id="liveStripText">เริ่มต้นกระดาน — กดลูกศรด้านล่างเพื่อเดินดูหมาก</span>
+        <div class="live-strip-top">
+          <div class="live-strip-left">
+            <span class="move-cls-pill bg-best" id="liveStripBadge" style="display:none;"></span>
+            <span class="live-strip-text" id="liveStripText">เริ่มต้นกระดาน — กดลูกศรด้านล่างเพื่อเดินดูหมาก</span>
+          </div>
+          <div class="live-strip-right">
+            <span class="live-strip-eval" id="liveStripEval">0.00</span>
+            <button type="button" class="live-strip-jump" id="btnJumpReviewDetails" title="เลื่อนลงไปดูรายละเอียดและกราฟทั้งหมด">รายละเอียด</button>
+          </div>
         </div>
-        <span class="live-strip-eval" id="liveStripEval">0.00</span>
+        <div class="live-strip-detail" id="liveStripDetail"></div>
       </div>
 
       <!-- PRIMARY UNDER-BOARD NAVIGATION ARROWS (Always accessible while watching the board on Mobile & Desktop!) -->
@@ -2084,9 +2253,9 @@
         <button type="button" class="ctrl-btn" id="btnLast" title="ไปตาสุดท้าย (End)">
           <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
         </button>
-        <button type="button" class="ctrl-btn accent-amber" id="btnNextKey" title="กระโดดไปยังตาสำคัญถัดไป">
+        <button type="button" class="ctrl-btn accent-amber" id="btnNextKey" title="กระโดดไปยังตาสำคัญของฝั่งที่อยู่ด้านล่างกระดาน">
           <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <span class="btn-txt-hide-sm">ตาสำคัญ</span>
+          <span id="nextKeyLabel">ตาสำคัญ (ขาว)</span>
         </button>
         <button type="button" class="ctrl-btn" id="btnFlipPrimary" title="พลิกกระดาน (F)">
           <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
@@ -2457,7 +2626,7 @@
             <div style="flex:1;min-width:0;">
               <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">ตาเดินที่ดีที่สุดของฝั่งเรา (AI Best Move)</div>
               <div class="hero-move-san" id="botBestMoveSan">--</div>
-              <div class="hero-move-sub" id="botBestMoveSub">คลิกเลือกหมากของอีกฝ่ายบนกระดานเพื่อเดินตาของคู่แข่ง</div>
+              <div class="hero-move-sub" id="botBestMoveSub">ลากหรือคลิกเลือกหมากของอีกฝ่ายบนกระดานเพื่อเดินตาของคู่แข่ง</div>
             </div>
             <button type="button" class="btn-primary-action btn-teal-action" id="btnBotConfirmMove" style="display:none;padding:8px 14px;font-size:12.5px;">เดินตานี้</button>
           </div>
@@ -2486,10 +2655,10 @@
         <!-- Opponent Move Quick Entry + Bot Game Move History -->
         <div class="bot-setup-card">
           <div class="section-heading">
-            <span>2. บันทึกตาเดินของอีกฝ่าย (แตะเดินบนกระดาน หรือพิมพ์ SAN)</span>
+            <span>2. บันทึกตาเดินของอีกฝ่าย (ลาก/แตะเดินบนกระดาน หรือพิมพ์ SAN)</span>
           </div>
           <div class="san-entry-row">
-            <input type="text" id="botOppSanInput" class="fen-input" placeholder="แตะหมากบนกระดาน หรือพิมพ์ตาเดินอีกฝ่าย เช่น e5, Nf6, O-O" />
+            <input type="text" id="botOppSanInput" class="fen-input" placeholder="ลาก/แตะหมากบนกระดาน หรือพิมพ์ตาเดินอีกฝ่าย เช่น e5, Nf6, O-O" />
             <button type="button" class="chip-btn" id="btnSubmitOppSan">เดินหมากอีกฝ่าย</button>
           </div>
           <div class="error-banner" id="botErrorBanner" style="margin-top:2px;">
@@ -2638,13 +2807,25 @@
     }
 
     /* =========================================================================
-       4. DUAL-ENGINE CHESS AUDIO (44.1kHz PCM WAV + WEB AUDIO + MOBILE UNLOCK)
+       4. DUAL-ENGINE CHESS AUDIO (DATA-URI HTML5 AUDIO PRIMARY + SYNC WEB AUDIO)
        ========================================================================= */
     let soundEnabled = true;
     let audioCtx = null;
-    const wavBlobUrls = {};
+    const wavDataUris = {};
+    const rawFloatBank = {};
     const wavAudioBuffers = {};
     const htmlAudioPools = {};
+    const allHtmlAudioEls = [];
+
+    function uint8ToBase64(bytes) {
+      let bin = '';
+      const chunk = 8192;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        const sub = bytes.subarray(i, Math.min(i + chunk, bytes.length));
+        bin += String.fromCharCode.apply(null, sub);
+      }
+      return btoa(bin);
+    }
 
     function encodeMonoPcm16Wav(samples, sampleRate = 44100) {
       const numSamples = samples.length;
@@ -2673,90 +2854,130 @@
       return new Uint8Array(buffer);
     }
 
+    function normalizeAudioBuffer(samples, targetPeak = 0.94) {
+      let peak = 0;
+      for (let i = 0; i < samples.length; i++) {
+        const a = Math.abs(samples[i]);
+        if (a > peak) peak = a;
+      }
+      if (peak > 0.001) {
+        const scale = targetPeak / peak;
+        for (let i = 0; i < samples.length; i++) {
+          samples[i] = Math.max(-1, Math.min(1, samples[i] * scale));
+        }
+      }
+      return samples;
+    }
+
     function synthWoodTap(out, startSample, sr, fLow, fMid, fClick, amp) {
-      const len = Math.floor(sr * 0.085);
+      const len = Math.floor(sr * 0.09);
       let seed = 1337 + startSample;
       for (let i = 0; i < len && (startSample + i) < out.length; i++) {
         const t = i / sr;
         seed = (seed * 16807) % 2147483647;
-        const noise = ((seed / 2147483647) * 2 - 1) * Math.exp(-t * 170);
-        const click = Math.sin(2 * Math.PI * fClick * t) * Math.exp(-t * 145) * 0.45;
-        const midWood = Math.sin(2 * Math.PI * (fMid - 180 * t) * t) * Math.exp(-t * 68) * 0.65;
-        const body = Math.sin(2 * Math.PI * (fLow - 90 * t) * t) * Math.exp(-t * 42) * 0.52;
-        const attack = Math.min(1, i / (sr * 0.0018));
-        out[startSample + i] += (noise * 0.38 + click + midWood + body) * attack * amp;
+        const noise = ((seed / 2147483647) * 2 - 1) * Math.exp(-t * 155);
+        const click = Math.sin(2 * Math.PI * fClick * t) * Math.exp(-t * 135) * 0.58;
+        const hiPresence = Math.sin(2 * Math.PI * 2450 * t) * Math.exp(-t * 190) * 0.24;
+        const midWood = Math.sin(2 * Math.PI * (fMid - 180 * t) * t) * Math.exp(-t * 64) * 0.72;
+        const body = Math.sin(2 * Math.PI * (fLow - 90 * t) * t) * Math.exp(-t * 40) * 0.52;
+        const attack = Math.min(1, i / (sr * 0.0015));
+        out[startSample + i] += (noise * 0.4 + click + hiPresence + midWood + body) * attack * amp;
       }
     }
 
     function initChessSoundBank() {
-      if (Object.keys(wavBlobUrls).length > 0) return;
+      if (Object.keys(wavDataUris).length > 0) return;
       const sr = 44100;
 
-      // 1. Move: Crisp audible wooden piece clack
-      const moveBuf = new Float32Array(Math.floor(sr * 0.10));
-      synthWoodTap(moveBuf, 0, sr, 340, 880, 1780, 0.85);
+      // 1. Move: Crisp wooden piece clack audible on mobile speakers
+      const moveBuf = new Float32Array(Math.floor(sr * 0.11));
+      synthWoodTap(moveBuf, 0, sr, 350, 920, 1880, 0.9);
+      normalizeAudioBuffer(moveBuf);
 
       // 2. Capture: Sharper two-piece snap + solid impact
-      const capBuf = new Float32Array(Math.floor(sr * 0.13));
-      synthWoodTap(capBuf, 0, sr, 300, 1120, 2350, 0.92);
-      synthWoodTap(capBuf, Math.floor(sr * 0.014), sr, 250, 760, 1520, 0.62);
+      const capBuf = new Float32Array(Math.floor(sr * 0.14));
+      synthWoodTap(capBuf, 0, sr, 320, 1160, 2400, 0.95);
+      synthWoodTap(capBuf, Math.floor(sr * 0.015), sr, 260, 800, 1580, 0.68);
+      normalizeAudioBuffer(capBuf);
 
       // 3. Castle: Double wooden tap (king + rook)
-      const castleBuf = new Float32Array(Math.floor(sr * 0.19));
-      synthWoodTap(castleBuf, 0, sr, 340, 880, 1780, 0.80);
-      synthWoodTap(castleBuf, Math.floor(sr * 0.082), sr, 380, 960, 1920, 0.78);
+      const castleBuf = new Float32Array(Math.floor(sr * 0.20));
+      synthWoodTap(castleBuf, 0, sr, 340, 900, 1820, 0.86);
+      synthWoodTap(castleBuf, Math.floor(sr * 0.084), sr, 390, 990, 1960, 0.84);
+      normalizeAudioBuffer(castleBuf);
 
       // 4. Promote: Wood tap + bright harmonic fifth
-      const promBuf = new Float32Array(Math.floor(sr * 0.26));
-      synthWoodTap(promBuf, 0, sr, 360, 920, 1850, 0.70);
+      const promBuf = new Float32Array(Math.floor(sr * 0.27));
+      synthWoodTap(promBuf, 0, sr, 360, 940, 1900, 0.76);
       for (let i = 0; i < promBuf.length; i++) {
         const t = i / sr;
-        const env = Math.min(1, i / (sr * 0.005)) * Math.exp(-t * 11);
-        promBuf[i] += (Math.sin(2 * Math.PI * 587.33 * t) * 0.34 + Math.sin(2 * Math.PI * 880 * t) * 0.28) * env;
+        const env = Math.min(1, i / (sr * 0.004)) * Math.exp(-t * 10.5);
+        promBuf[i] += (Math.sin(2 * Math.PI * 587.33 * t) * 0.36 + Math.sin(2 * Math.PI * 880 * t) * 0.30) * env;
       }
+      normalizeAudioBuffer(promBuf);
 
       // 5. Check: Crisp wood tap + clear alert ring
-      const checkBuf = new Float32Array(Math.floor(sr * 0.20));
-      synthWoodTap(checkBuf, 0, sr, 350, 1040, 2200, 0.80);
+      const checkBuf = new Float32Array(Math.floor(sr * 0.22));
+      synthWoodTap(checkBuf, 0, sr, 360, 1080, 2240, 0.85);
       for (let i = 0; i < checkBuf.length; i++) {
         const t = i / sr;
-        const env = Math.min(1, i / (sr * 0.003)) * Math.exp(-t * 16);
-        checkBuf[i] += (Math.sin(2 * Math.PI * 698.46 * t) * 0.38 + Math.sin(2 * Math.PI * 1046.5 * t) * 0.22) * env;
+        const env = Math.min(1, i / (sr * 0.003)) * Math.exp(-t * 15);
+        checkBuf[i] += (Math.sin(2 * Math.PI * 698.46 * t) * 0.40 + Math.sin(2 * Math.PI * 1046.5 * t) * 0.25) * env;
       }
+      normalizeAudioBuffer(checkBuf);
 
       // 6. Mate / Game End: Wood impact + warm triumphant triad
-      const mateBuf = new Float32Array(Math.floor(sr * 0.45));
-      synthWoodTap(mateBuf, 0, sr, 290, 940, 1960, 0.82);
+      const mateBuf = new Float32Array(Math.floor(sr * 0.46));
+      synthWoodTap(mateBuf, 0, sr, 300, 960, 2000, 0.86);
       for (let i = 0; i < mateBuf.length; i++) {
         const t = i / sr;
-        const env = Math.min(1, i / (sr * 0.008)) * Math.exp(-t * 5.8);
+        const env = Math.min(1, i / (sr * 0.007)) * Math.exp(-t * 5.6);
         mateBuf[i] += (
-          Math.sin(2 * Math.PI * 440 * t) * 0.26 +
-          Math.sin(2 * Math.PI * 554.37 * t) * 0.22 +
-          Math.sin(2 * Math.PI * 659.25 * t) * 0.24 +
-          Math.sin(2 * Math.PI * 880 * t) * 0.16
+          Math.sin(2 * Math.PI * 440 * t) * 0.28 +
+          Math.sin(2 * Math.PI * 554.37 * t) * 0.24 +
+          Math.sin(2 * Math.PI * 659.25 * t) * 0.26 +
+          Math.sin(2 * Math.PI * 880 * t) * 0.18
         ) * env;
       }
+      normalizeAudioBuffer(mateBuf);
 
       const rawMap = { move: moveBuf, capture: capBuf, castle: castleBuf, promote: promBuf, check: checkBuf, mate: mateBuf };
+      const poolCounts = { move: 3, capture: 2, castle: 1, promote: 1, check: 1, mate: 1 };
       for (const [name, floatSamples] of Object.entries(rawMap)) {
+        rawFloatBank[name] = floatSamples;
         const wavBytes = encodeMonoPcm16Wav(floatSamples, sr);
-        const blob = new Blob([wavBytes], { type: 'audio/wav' });
-        const url = URL.createObjectURL(blob);
-        wavBlobUrls[name] = { url, wavBytes };
+        const dataUri = 'data:audio/wav;base64,' + uint8ToBase64(wavBytes);
+        wavDataUris[name] = dataUri;
+        const count = poolCounts[name] || 1;
         htmlAudioPools[name] = {
           idx: 0,
-          els: Array.from({ length: 3 }, () => {
-            const a = new Audio(url);
+          els: Array.from({ length: count }, () => {
+            const a = new Audio(dataUri);
+            a.setAttribute('playsinline', '');
+            a.playsInline = true;
             a.preload = 'auto';
-            a.volume = 0.92;
+            a.volume = 1.0;
+            a._unlocked = false;
+            allHtmlAudioEls.push(a);
             return a;
           })
         };
       }
     }
 
-    function unlockAudioEngine() {
+    function buildSyncWebAudioBuffers() {
+      if (!audioCtx || Object.keys(wavAudioBuffers).length > 0) return;
+      const sr = 44100;
+      for (const [name, floatSamples] of Object.entries(rawFloatBank)) {
+        try {
+          const ab = audioCtx.createBuffer(1, floatSamples.length, sr);
+          ab.getChannelData(0).set(floatSamples);
+          wavAudioBuffers[name] = ab;
+        } catch (_) {}
+      }
+    }
+
+    function primeMobileAudio(skipEl = null) {
       try {
         if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
           navigator.audioSession.type = 'playback';
@@ -2771,46 +2992,100 @@
         if (audioCtx && audioCtx.state === 'suspended') {
           audioCtx.resume().catch(() => {});
         }
-        if (audioCtx && Object.keys(wavAudioBuffers).length === 0) {
-          for (const [name, item] of Object.entries(wavBlobUrls)) {
-            const copyBuf = item.wavBytes.buffer.slice(0);
-            audioCtx.decodeAudioData(copyBuf, (decoded) => {
-              wavAudioBuffers[name] = decoded;
-            }, () => {});
+        buildSyncWebAudioBuffers();
+      } catch (_) {}
+
+      // Silently prime every HTMLAudioElement on user gesture so async AI / Key playback works on iOS/Android
+      for (const el of allHtmlAudioEls) {
+        if (el === skipEl || el._unlocked) continue;
+        try {
+          el.muted = true;
+          el.volume = 0.01;
+          const p = el.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              try {
+                el.pause();
+                el.currentTime = 0;
+              } catch (_) {}
+              el.muted = false;
+              el.volume = 1.0;
+              el._unlocked = true;
+            }).catch(() => {
+              el.muted = false;
+              el.volume = 1.0;
+            });
+          } else {
+            el.muted = false;
+            el.volume = 1.0;
+            el._unlocked = true;
           }
+        } catch (_) {
+          el.muted = false;
+          el.volume = 1.0;
         }
+      }
+    }
+
+    ['touchend', 'click', 'keydown'].forEach(evName => {
+      window.addEventListener(evName, () => primeMobileAudio(null), { passive: true });
+    });
+
+    function playViaWebAudio(key) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx && !audioCtx) audioCtx = new Ctx();
+        if (!audioCtx) return;
+        buildSyncWebAudioBuffers();
+        if (!wavAudioBuffers[key]) return;
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        const src = audioCtx.createBufferSource();
+        const gain = audioCtx.createGain();
+        src.buffer = wavAudioBuffers[key];
+        gain.gain.value = 0.98;
+        src.connect(gain);
+        gain.connect(audioCtx.destination);
+        src.start(0);
       } catch (_) {}
     }
 
-    ['pointerdown', 'touchstart', 'keydown'].forEach(evName => {
-      window.addEventListener(evName, unlockAudioEngine, { passive: true });
-    });
-
     function playChessSound(type) {
       if (!soundEnabled) return;
+      initChessSoundBank();
+      const key = wavDataUris[type] ? type : 'move';
       try {
-        initChessSoundBank();
-        const key = wavBlobUrls[type] ? type : 'move';
-        if (audioCtx && audioCtx.state === 'running' && wavAudioBuffers[key]) {
-          const src = audioCtx.createBufferSource();
-          const gain = audioCtx.createGain();
-          src.buffer = wavAudioBuffers[key];
-          gain.gain.value = 0.95;
-          src.connect(gain);
-          gain.connect(audioCtx.destination);
-          src.start(0);
-          return;
-        }
-        unlockAudioEngine();
-        const pool = htmlAudioPools[key];
-        if (pool) {
-          const el = pool.els[pool.idx];
-          pool.idx = (pool.idx + 1) % pool.els.length;
-          el.currentTime = 0;
-          const p = el.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
+        if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+          navigator.audioSession.type = 'playback';
         }
       } catch (_) {}
+
+      const pool = htmlAudioPools[key];
+      if (pool && pool.els.length > 0) {
+        const el = pool.els[pool.idx];
+        pool.idx = (pool.idx + 1) % pool.els.length;
+        if (allHtmlAudioEls.some(a => !a._unlocked)) {
+          primeMobileAudio(el);
+        }
+        try {
+          el.muted = false;
+          el.volume = 1.0;
+          try { el.currentTime = 0; } catch (_) {}
+          const p = el.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              el._unlocked = true;
+            }).catch(() => {
+              playViaWebAudio(key);
+            });
+          } else {
+            el._unlocked = true;
+          }
+          return;
+        } catch (_) {}
+      }
+      playViaWebAudio(key);
     }
 
     function soundTypeForMove(mv, postState) {
@@ -4105,6 +4380,9 @@
       analyzing: false,
       runToken: 0,
       activePool: null,
+      keyAnimToken: 0,
+      isKeyAnimating: false,
+      keyAnimTargetPly: null,
 
       // Variation / Faster Mate Simulation state (steppable with arrows!)
       sim: {
@@ -4223,12 +4501,151 @@
     }
 
     /* =========================================================================
-       11. SHARED BOARD RENDERER (HANDLES REVIEW, VARIATION SIM, AND AI BOT)
+       11. SHARED BOARD RENDERER + HARDWARE-ACCELERATED PIECE ANIMATIONS
        ========================================================================= */
+    let activeAnimSeq = 0;
+    let activePieceAnims = [];
+    let hiddenAnimPieces = [];
+
+    function getOurBoardColor() {
+      return state.flipped ? 'b' : 'w';
+    }
+
+    function syncNextKeyButtonLabel() {
+      const lbl = document.getElementById('nextKeyLabel');
+      const btn = document.getElementById('btnNextKey');
+      if (!lbl || !btn) return;
+      const isWhite = getOurBoardColor() === 'w';
+      lbl.textContent = isWhite ? 'ตาสำคัญ (ขาว)' : 'ตาสำคัญ (ดำ)';
+      btn.title = isWhite
+        ? 'กระโดดไปยังตาสำคัญของฝั่งขาว (ด้านล่างกระดาน) พร้อมอนิเมชั่น ช้า-เร็ว-ช้า'
+        : 'กระโดดไปยังตาสำคัญของฝั่งดำ (ด้านล่างกระดาน) พร้อมอนิเมชั่น ช้า-เร็ว-ช้า';
+    }
+
+    function cancelKeyMovePlayback() {
+      state.keyAnimToken++;
+      state.isKeyAnimating = false;
+      state.keyAnimTargetPly = null;
+      const btn = document.getElementById('btnNextKey');
+      if (btn) btn.classList.remove('key-playing');
+    }
+
+    function clearActivePieceAnimations() {
+      activeAnimSeq++;
+      for (const anim of activePieceAnims) {
+        try { anim.cancel(); } catch (_) {}
+      }
+      activePieceAnims = [];
+      for (const el of hiddenAnimPieces) {
+        if (el) el.style.opacity = '';
+      }
+      hiddenAnimPieces = [];
+      const layer = document.getElementById('animLayer');
+      if (layer) layer.innerHTML = '';
+    }
+
+    function buildMoveAnimSpec(mv, isReverse = false) {
+      if (!mv || !mv.from || !mv.to) return null;
+      const pieceType = (isReverse && mv.promotion) ? mv.promotion : mv.piece;
+      const slides = [{
+        pieceKey: mv.color + pieceType.toUpperCase(),
+        fromSq: isReverse ? mv.to : mv.from,
+        toSq: isReverse ? mv.from : mv.to
+      }];
+
+      if (mv.flags && mv.flags.includes('k')) {
+        const rFrom = mv.color === 'w' ? 'h1' : 'h8';
+        const rTo = mv.color === 'w' ? 'f1' : 'f8';
+        slides.push({ pieceKey: mv.color + 'R', fromSq: isReverse ? rTo : rFrom, toSq: isReverse ? rFrom : rTo });
+      } else if (mv.flags && mv.flags.includes('q')) {
+        const rFrom = mv.color === 'w' ? 'a1' : 'a8';
+        const rTo = mv.color === 'w' ? 'd1' : 'd8';
+        slides.push({ pieceKey: mv.color + 'R', fromSq: isReverse ? rTo : rFrom, toSq: isReverse ? rFrom : rTo });
+      }
+
+      let capturedGhost = null;
+      if (!isReverse && mv.captured) {
+        const oppColor = mv.color === 'w' ? 'b' : 'w';
+        const capSq = (mv.flags && mv.flags.includes('e')) ? (mv.to[0] + mv.from[1]) : mv.to;
+        capturedGhost = { pieceKey: oppColor + mv.captured.toUpperCase(), sq: capSq };
+      }
+
+      return { slides, capturedGhost };
+    }
+
+    function animatePieceMoves(animSpec, durationMs = 210, easing = 'cubic-bezier(0.22, 1, 0.36, 1)') {
+      clearActivePieceAnimations();
+      if (!animSpec || !animSpec.slides || !animSpec.slides.length) return Promise.resolve();
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+      if (!HTMLElement.prototype.animate) return Promise.resolve();
+
+      const animLayer = document.getElementById('animLayer');
+      const boardEl = document.getElementById('chessboard');
+      if (!animLayer || !boardEl) return Promise.resolve();
+
+      const runId = activeAnimSeq;
+      const promises = [];
+
+      if (animSpec.capturedGhost) {
+        const g = animSpec.capturedGhost;
+        const gc = squareToGridCoords(g.sq, state.flipped);
+        const ghost = document.createElement('div');
+        ghost.className = 'anim-piece';
+        ghost.innerHTML = CBURNETT_SVG[g.pieceKey] || '';
+        animLayer.appendChild(ghost);
+        const gAnim = ghost.animate(
+          [
+            { transform: `translate3d(${gc.col * 100}%, ${gc.row * 100}%, 0) scale(1)`, opacity: 0.95 },
+            { transform: `translate3d(${gc.col * 100}%, ${gc.row * 100}%, 0) scale(0.72)`, opacity: 0 }
+          ],
+          { duration: Math.max(80, Math.round(durationMs * 0.65)), easing: 'ease-out', fill: 'forwards' }
+        );
+        activePieceAnims.push(gAnim);
+        promises.push(gAnim.finished.catch(() => {}));
+      }
+
+      for (const s of animSpec.slides) {
+        const fromC = squareToGridCoords(s.fromSq, state.flipped);
+        const toC = squareToGridCoords(s.toSq, state.flipped);
+        const targetSqEl = boardEl.querySelector(`.sq[data-square="${s.toSq}"] .piece-wrap`);
+        if (targetSqEl) {
+          targetSqEl.style.opacity = '0';
+          hiddenAnimPieces.push(targetSqEl);
+        }
+
+        const flyer = document.createElement('div');
+        flyer.className = 'anim-piece';
+        flyer.innerHTML = CBURNETT_SVG[s.pieceKey] || '';
+        animLayer.appendChild(flyer);
+
+        const anim = flyer.animate(
+          [
+            { transform: `translate3d(${fromC.col * 100}%, ${fromC.row * 100}%, 0)` },
+            { transform: `translate3d(${toC.col * 100}%, ${toC.row * 100}%, 0)` }
+          ],
+          { duration: durationMs, easing, fill: 'forwards' }
+        );
+        activePieceAnims.push(anim);
+        promises.push(anim.finished.catch(() => {}));
+      }
+
+      return Promise.all(promises).then(() => {
+        if (runId !== activeAnimSeq) return;
+        for (const el of hiddenAnimPieces) {
+          if (el) el.style.opacity = '';
+        }
+        hiddenAnimPieces = [];
+        activePieceAnims = [];
+        animLayer.innerHTML = '';
+      });
+    }
+
     function renderBoard() {
+      clearActivePieceAnimations();
       const boardEl = document.getElementById('chessboard');
       const arrowSvg = document.getElementById('arrowOverlay');
       const badgeLayer = document.getElementById('badgeLayer');
+      const boardWrapper = document.getElementById('boardWrapper');
       boardEl.innerHTML = '';
       arrowSvg.innerHTML = '';
       badgeLayer.innerHTML = '';
@@ -4237,6 +4654,7 @@
       let lastMove = null;
       let mvReview = null;
       let isInteractiveBot = (state.mode === 'bot');
+      if (boardWrapper) boardWrapper.classList.toggle('bot-drag-mode', isInteractiveBot);
 
       if (state.mode === 'bot' && state.bot.chess) {
         activeFen = state.bot.chess.fen();
@@ -4390,6 +4808,7 @@
       updatePlayerBars(activeFen, curState);
       updateEvalBar();
       updateBoardLiveStrip(activeFen, curState);
+      syncNextKeyButtonLabel();
     }
 
     function updatePlayerBars(activeFen, curState) {
@@ -4535,21 +4954,30 @@
       const badge = document.getElementById('liveStripBadge');
       const textEl = document.getElementById('liveStripText');
       const evalEl = document.getElementById('liveStripEval');
+      const detailEl = document.getElementById('liveStripDetail');
       const ev = getCurrentEvalObject();
       evalEl.textContent = ev ? formatEvalDisplay(ev.whiteCp, ev.whiteMate, ev.terminalText) : '0.00';
 
+      detailEl.className = 'live-strip-detail';
+      detailEl.textContent = '';
+
       if (state.mode === 'bot') {
         badge.style.display = 'none';
+        detailEl.classList.add('is-bot');
         if (curState.inCheckmate) {
           textEl.textContent = 'รุกฆาตจบเกม! (Checkmate)';
         } else if (state.bot.thinking) {
           textEl.textContent = 'Stockfish AI กำลังคำนวณตาเดินที่ดีที่สุดให้ฝั่งเรา...';
         } else if (curState.turn === state.bot.opponentColor) {
-          textEl.textContent = 'ตาของอีกฝ่าย: แตะหมากบนกระดานเพื่อบันทึกตาที่คู่แข่งเดิน';
+          textEl.textContent = 'ตาของอีกฝ่าย: ลากหรือแตะหมากบนกระดานเพื่อเดินตาคู่แข่ง';
         } else if (state.bot.lastCalc) {
           textEl.textContent = `AI แนะนำเดิน: ${state.bot.lastCalc.bestSan}`;
         } else {
           textEl.textContent = 'โหมด AI Master Bot พร้อมทำงาน';
+        }
+        if (state.bot.lastCalc?.whyBest) {
+          detailEl.textContent = 'เหตุผล AI: ' + state.bot.lastCalc.whyBest;
+          detailEl.classList.add('visible');
         }
         return;
       }
@@ -4562,6 +4990,10 @@
           ? 'จุดเริ่มต้นจำลอง (กดปุ่มลูกศรขวาใต้กระดานเพื่อเดินทีละตา)'
           : `จำลองตาที่ ${state.sim.step}/${state.sim.moves.length}: ${state.sim.moves[state.sim.step - 1].san}`;
         textEl.textContent = stepInfo;
+        if (state.sim.label) {
+          detailEl.textContent = state.sim.label;
+          detailEl.classList.add('visible');
+        }
         return;
       }
 
@@ -4571,12 +5003,26 @@
         textEl.textContent = state.review?.fenAnalysis?.bestSan
           ? `ตำแหน่ง FEN — ตาดีที่สุดคือ ${state.review.fenAnalysis.bestSan}`
           : 'ตำแหน่ง FEN — กด Analyze เพื่อหาตาเดินและรุกฆาตที่เร็วที่สุด';
+        if (state.review?.fenAnalysis?.whyBest) {
+          detailEl.textContent = state.review.fenAnalysis.whyBest;
+          detailEl.classList.add('visible');
+        }
         return;
       }
 
       if (state.currentPly === 0) {
         badge.style.display = 'none';
         textEl.textContent = `เริ่มต้นเกม (0/${state.game.moves.length}) — กดปุ่มลูกศรขวาใต้กระดานเพื่อดูตาเดิน`;
+        if (state.review) {
+          const wName = state.game.headers.White || 'White';
+          const bName = state.game.headers.Black || 'Black';
+          const tp = state.review.keyTurningPoint;
+          const tpStr = tp
+            ? ` • จุดเปลี่ยน: ตาที่ ${Math.floor((tp.ply - 1) / 2) + 1}${tp.side === 'w' ? '.' : '...'} ${tp.san} (ดีสุดคือ ${tp.bestSan})`
+            : '';
+          detailEl.textContent = `Accuracy: ${wName} ${state.review.whiteAccuracy.toFixed(1)}% (~${state.review.whiteGameRating}) | ${bName} ${state.review.blackAccuracy.toFixed(1)}% (~${state.review.blackGameRating})${tpStr}`;
+          detailEl.classList.add('visible');
+        }
         return;
       }
 
@@ -4584,12 +5030,18 @@
       const moveNo = Math.floor((state.currentPly - 1) / 2) + 1 + (mv.color === 'w' ? '.' : '...');
       if (state.review && !state.review.isFenReview) {
         const rev = state.review.moveReviews[state.currentPly - 1];
+        const evBefore = rev.whiteEvalBefore;
+        const evAfter = rev.whiteEvalAfter;
+        evalEl.textContent = `${formatEvalDisplay(evBefore.whiteCp, evBefore.whiteMate, evBefore.terminalText)} -> ${formatEvalDisplay(evAfter.whiteCp, evAfter.whiteMate, evAfter.terminalText)}`;
         badge.style.display = 'inline-flex';
         badge.className = 'move-cls-pill ' + rev.clsMeta.css;
         badge.innerHTML = rev.clsMeta.iconHtml;
         textEl.textContent = rev.isEngineTopChoice
           ? `${moveNo} ${rev.san} (${rev.clsMeta.labelTh})`
           : `${moveNo} ${rev.san} (${rev.clsMeta.labelTh} — ดีสุดคือ ${rev.bestSan})`;
+        const extraWhy = rev.whyBest || rev.textTh || '';
+        detailEl.textContent = `แม่นยำ ${rev.accuracy.toFixed(0)}% (ชนะ ${rev.winBefore.toFixed(0)}% -> ${rev.winAfter.toFixed(0)}%)${extraWhy ? ' • ' + extraWhy : ''}`;
+        detailEl.classList.add('visible');
       } else {
         badge.style.display = 'none';
         textEl.textContent = `${moveNo} ${mv.san} (${state.currentPly}/${state.game.moves.length})`;
@@ -4629,6 +5081,7 @@
       playChessSound(moves[0].captured ? 'capture' : 'move');
       renderBoard();
       updateNavButtons();
+      animatePieceMoves(buildMoveAnimSpec(moves[0], false), 220);
     }
 
     function exitVariationSimulation() {
@@ -4841,9 +5294,10 @@
 
     function jumpToNextClassification(clsKey) {
       if (!state.review || state.review.isFenReview) return;
+      cancelKeyMovePlayback();
+      exitVariationSimulation();
       const matching = state.review.moveReviews.filter(r => r.clsKey === clsKey);
       if (!matching.length) return;
-      exitVariationSimulation();
       const next = matching.find(r => r.ply > state.currentPly) || matching[0];
       goToPly(next.ply, true);
     }
@@ -5238,6 +5692,7 @@
     }
 
     function stepNavFirst() {
+      cancelKeyMovePlayback();
       if (state.sim.active) {
         state.sim.step = 0;
         playChessSound('move');
@@ -5249,12 +5704,15 @@
     }
 
     function stepNavPrev() {
+      cancelKeyMovePlayback();
       if (state.sim.active) {
         if (state.sim.step > 0) {
+          const undoneMv = state.sim.moves[state.sim.step - 1];
           state.sim.step--;
           playChessSound('move');
           renderBoard();
           updateNavButtons();
+          animatePieceMoves(buildMoveAnimSpec(undoneMv, true), 190);
         }
         return;
       }
@@ -5262,6 +5720,7 @@
     }
 
     function stepNavNext() {
+      cancelKeyMovePlayback();
       if (state.sim.active) {
         if (state.sim.step < state.sim.moves.length) {
           const mv = state.sim.moves[state.sim.step];
@@ -5270,6 +5729,7 @@
           playChessSound(soundTypeForMove(mv, { inCheckmate: checkTmp.in_checkmate(), inCheck: checkTmp.in_check() }));
           renderBoard();
           updateNavButtons();
+          animatePieceMoves(buildMoveAnimSpec(mv, false), 210);
         }
         return;
       }
@@ -5277,6 +5737,7 @@
     }
 
     function stepNavLast() {
+      cancelKeyMovePlayback();
       if (state.sim.active) {
         state.sim.step = state.sim.moves.length;
         playChessSound('move');
@@ -5287,8 +5748,12 @@
       if (state.game) goToPly(state.game.moves.length, true);
     }
 
-    function goToPly(targetPly, withSound = false) {
-      if (!state.game) return;
+    function goToPly(targetPly, withSound = false, animOpts = null) {
+      if (!state.game) return Promise.resolve();
+      if (!(animOpts && animOpts.fromKeyAnim)) {
+        cancelKeyMovePlayback();
+      }
+      const prevPly = state.currentPly;
       const maxPly = state.game.moves.length;
       const clamped = Math.max(0, Math.min(maxPly, targetPly));
       state.currentPly = clamped;
@@ -5306,16 +5771,111 @@
       updateExplainCard();
       drawEvalGraph();
       updateNavButtons();
+
+      if (!(animOpts && animOpts.noAnim)) {
+        const dur = animOpts && animOpts.duration ? animOpts.duration : undefined;
+        const ease = animOpts && animOpts.easing ? animOpts.easing : 'cubic-bezier(0.22, 1, 0.36, 1)';
+        if (clamped === prevPly + 1 && clamped > 0) {
+          return animatePieceMoves(buildMoveAnimSpec(state.game.moves[clamped - 1], false), dur ?? 210, ease);
+        }
+        if (clamped === prevPly - 1 && prevPly > 0) {
+          return animatePieceMoves(buildMoveAnimSpec(state.game.moves[prevPly - 1], true), dur ?? 190, ease);
+        }
+      }
+      return Promise.resolve();
+    }
+
+    async function animateSlowFastSlowToPly(targetPly) {
+      if (!state.game || !state.review) return;
+      const myToken = ++state.keyAnimToken;
+      state.isKeyAnimating = true;
+      state.keyAnimTargetPly = targetPly;
+      const btnKey = document.getElementById('btnNextKey');
+      if (btnKey) btnKey.classList.add('key-playing');
+
+      const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+      try {
+        // If target is behind current position (wrapping around), reset cleanly to ply 0 or near-start first
+        if (targetPly <= state.currentPly) {
+          const resetBase = targetPly > 12 ? Math.max(0, targetPly - 10) : 0;
+          await goToPly(resetBase, false, { noAnim: true, fromKeyAnim: true });
+          await sleep(160);
+          if (myToken !== state.keyAnimToken) return;
+        }
+
+        const steps = [];
+        for (let p = state.currentPly + 1; p <= targetPly; p++) {
+          steps.push(p);
+        }
+        const K = steps.length;
+        if (K === 0) return;
+
+        for (let j = 0; j < K; j++) {
+          if (myToken !== state.keyAnimToken) return;
+
+          let dur;
+          if (K === 1) {
+            dur = 440;
+          } else if (K === 2) {
+            dur = j === 0 ? 320 : 460;
+          } else {
+            // Bell-curve Slow -> Fast -> Slow cadence across all intermediate moves
+            const u = j / (K - 1);
+            const slowness = 0.5 * (1 + Math.cos(2 * Math.PI * u));
+            const minMs = K > 16 ? 88 : (K > 8 ? 105 : 135);
+            const maxMs = 340;
+            dur = Math.round(minMs + (maxMs - minMs) * Math.pow(slowness, 1.35));
+            if (j === K - 1) {
+              await sleep(70);
+              if (myToken !== state.keyAnimToken) return;
+              dur = 460;
+            }
+          }
+
+          await goToPly(steps[j], true, {
+            fromKeyAnim: true,
+            duration: dur,
+            easing: 'cubic-bezier(0.65, 0, 0.35, 1)'
+          });
+
+          if (myToken !== state.keyAnimToken) return;
+          if (j < K - 1) {
+            const gap = Math.max(18, Math.round(dur * 0.14));
+            await sleep(gap);
+          }
+        }
+      } finally {
+        if (myToken === state.keyAnimToken) {
+          state.isKeyAnimating = false;
+          state.keyAnimTargetPly = null;
+          if (btnKey) btnKey.classList.remove('key-playing');
+        }
+      }
     }
 
     function jumpToNextKeyMove() {
       if (!state.review || state.review.isFenReview) return;
       exitVariationSimulation();
+
+      // Lock strictly to OUR color at the bottom of the board
+      const ourColor = getOurBoardColor();
       const keySet = new Set(['Brilliant', 'Great', 'Miss', 'Mistake', 'Blunder']);
-      const list = state.review.moveReviews.filter(r => keySet.has(r.clsKey));
-      if (!list.length) return;
-      const next = list.find(r => r.ply > state.currentPly) || list[0];
-      goToPly(next.ply, true);
+      let list = state.review.moveReviews.filter(r => r.side === ourColor && keySet.has(r.clsKey));
+      if (!list.length) {
+        list = state.review.moveReviews.filter(r => r.side === ourColor && r.clsKey === 'Inaccuracy');
+      }
+      if (!list.length) {
+        const textEl = document.getElementById('liveStripText');
+        if (textEl) {
+          textEl.textContent = `ฝั่ง${ourColor === 'w' ? 'ขาว' : 'ดำ'}ไม่มีตาสำคัญหรือจุดพลาดเด่นในเกมนี้`;
+        }
+        return;
+      }
+
+      const basePly = (state.isKeyAnimating && state.keyAnimTargetPly !== null) ? state.keyAnimTargetPly : state.currentPly;
+      const next = list.find(r => r.ply > basePly) || list[0];
+      animateSlowFastSlowToPly(next.ply);
     }
 
     /* =========================================================================
@@ -5343,6 +5903,7 @@
       showError(null);
       exitVariationSimulation();
 
+      cancelKeyMovePlayback();
       const myToken = ++state.runToken;
       if (state.activePool) {
         state.activePool.forEach(w => w.terminate());
@@ -5380,7 +5941,12 @@
 
       const totalPositions = parsed.fens.length;
       const totalMoves = Math.max(1, parsed.moves.length);
-      const desiredWorkers = parsed.isFenPosition ? 1 : Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 4) - 1));
+      const isMobileDevice = (navigator.maxTouchPoints > 0) || window.innerWidth <= 900;
+      const desiredWorkers = parsed.isFenPosition
+        ? 1
+        : isMobileDevice
+          ? Math.min(2, Math.max(1, (navigator.hardwareConcurrency || 2) - 1))
+          : Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 4) - 1));
       const multiPv = parsed.isFenPosition ? 3 : 2;
 
       let poolInfo;
@@ -5473,6 +6039,9 @@
       renderMoveList();
       playChessSound('promote');
       goToPly(0, false);
+      if (window.innerWidth <= 1060) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     /* =========================================================================
@@ -5706,7 +6275,7 @@
       }
     }
 
-    function executeBotMoveUci(uci, isAiExecuted = false) {
+    function executeBotMoveUci(uci, isAiExecuted = false, skipSlide = false) {
       if (!state.bot.chess || !uci || uci.length < 4) return false;
       const mv = state.bot.chess.move({
         from: uci.slice(0, 2),
@@ -5730,12 +6299,198 @@
       document.getElementById('btnBotConfirmMove').style.display = 'none';
       document.getElementById('btnBotPlaySuggested').disabled = true;
       renderBotMoveList();
-      renderBoard();
       syncBotStatusAndTriggerAiIfTurn();
+      if (!skipSlide) {
+        animatePieceMoves(buildMoveAnimSpec(mv, false), isAiExecuted ? 260 : 210);
+      }
       return true;
     }
 
+    let botDrag = null;
+    let suppressNextBotClick = false;
+
+    function squareFromClientPoint(clientX, clientY, isTouch) {
+      const boardEl = document.getElementById('chessboard');
+      if (!boardEl) return null;
+      const rect = boardEl.getBoundingClientRect();
+      const y = clientY - (isTouch ? 14 : 0);
+      if (clientX < rect.left || clientX > rect.right || y < rect.top || y > rect.bottom) return null;
+      const col = Math.max(0, Math.min(7, Math.floor(((clientX - rect.left) / rect.width) * 8)));
+      const row = Math.max(0, Math.min(7, Math.floor(((y - rect.top) / rect.height) * 8)));
+      const boardC = state.flipped ? 7 - col : col;
+      const boardR = state.flipped ? 7 - row : row;
+      return FILES[boardC] + RANKS[boardR];
+    }
+
+    function cleanupBotDragUi() {
+      const boardEl = document.getElementById('chessboard');
+      if (boardEl) {
+        boardEl.querySelectorAll('.dragging-source').forEach(el => el.classList.remove('dragging-source'));
+        boardEl.querySelectorAll('.hl-drop-target').forEach(el => el.classList.remove('hl-drop-target'));
+        boardEl.querySelectorAll('.drag-legal-ind').forEach(el => el.remove());
+        if (botDrag && !state.bot.selectedSq) {
+          const origSq = boardEl.querySelector(`.sq[data-square="${botDrag.fromSq}"]`);
+          if (origSq) origSq.classList.remove('hl-selected');
+        }
+      }
+      if (botDrag && botDrag.ghostEl && botDrag.ghostEl.parentNode) {
+        botDrag.ghostEl.parentNode.removeChild(botDrag.ghostEl);
+      }
+    }
+
+    function initBotDragAndDrop() {
+      const boardEl = document.getElementById('chessboard');
+      if (!boardEl || boardEl.dataset.dragBound) return;
+      boardEl.dataset.dragBound = '1';
+
+      const onPointerMove = (e) => {
+        if (!botDrag || e.pointerId !== botDrag.pointerId) return;
+        const dx = e.clientX - botDrag.startX;
+        const dy = e.clientY - botDrag.startY;
+        const isTouch = botDrag.pointerType === 'touch';
+
+        if (!botDrag.isDragging) {
+          if (Math.hypot(dx, dy) < 5) return;
+          botDrag.isDragging = true;
+          clearActivePieceAnimations();
+
+          const origSqEl = boardEl.querySelector(`.sq[data-square="${botDrag.fromSq}"]`);
+          if (origSqEl) {
+            origSqEl.classList.add('hl-selected');
+            const pw = origSqEl.querySelector('.piece-wrap');
+            if (pw) pw.classList.add('dragging-source');
+          }
+
+          // Show legal target hints without full DOM rebuild
+          boardEl.querySelectorAll('.drag-legal-ind').forEach(el => el.remove());
+          for (const m of botDrag.legalMoves) {
+            const targetEl = boardEl.querySelector(`.sq[data-square="${m.to}"]`);
+            if (targetEl && !targetEl.querySelector('.legal-dot, .legal-ring')) {
+              const ind = document.createElement('div');
+              ind.className = (m.captured ? 'legal-ring' : 'legal-dot') + ' drag-legal-ind';
+              targetEl.appendChild(ind);
+            }
+          }
+
+          const sqSize = origSqEl ? origSqEl.getBoundingClientRect().width : 60;
+          const ghostSize = Math.round(sqSize * 1.16);
+          const ghost = document.createElement('div');
+          ghost.className = 'drag-ghost';
+          ghost.style.width = ghostSize + 'px';
+          ghost.style.height = ghostSize + 'px';
+          ghost.innerHTML = CBURNETT_SVG[botDrag.pieceKey] || '';
+          document.body.appendChild(ghost);
+          botDrag.ghostEl = ghost;
+          botDrag.ghostHalf = ghostSize / 2;
+        }
+
+        if (e.cancelable) e.preventDefault();
+        if (botDrag.ghostEl) {
+          const liftY = isTouch ? 26 : 0;
+          const gx = Math.round(e.clientX - botDrag.ghostHalf);
+          const gy = Math.round(e.clientY - botDrag.ghostHalf - liftY);
+          botDrag.ghostEl.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+        }
+
+        const overSq = squareFromClientPoint(e.clientX, e.clientY, isTouch);
+        if (overSq !== botDrag.hoverSq) {
+          if (botDrag.hoverSq) {
+            const prevEl = boardEl.querySelector(`.sq[data-square="${botDrag.hoverSq}"]`);
+            if (prevEl) prevEl.classList.remove('hl-drop-target');
+          }
+          botDrag.hoverSq = overSq;
+          if (overSq && botDrag.legalSet.has(overSq)) {
+            const nextEl = boardEl.querySelector(`.sq[data-square="${overSq}"]`);
+            if (nextEl) nextEl.classList.add('hl-drop-target');
+          }
+        }
+      };
+
+      const finishDrag = (e, committed) => {
+        if (!botDrag || (e.pointerId !== undefined && e.pointerId !== botDrag.pointerId)) return;
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerCancel);
+
+        const activeDrag = botDrag;
+        cleanupBotDragUi();
+        botDrag = null;
+
+        if (!activeDrag.isDragging) return;
+
+        suppressNextBotClick = true;
+        setTimeout(() => { suppressNextBotClick = false; }, 160);
+
+        if (!committed || state.mode !== 'bot' || !state.bot.chess || state.bot.thinking) {
+          renderBoard();
+          return;
+        }
+
+        const dropSq = squareFromClientPoint(e.clientX, e.clientY, activeDrag.pointerType === 'touch');
+        if (dropSq && activeDrag.legalSet.has(dropSq)) {
+          const matchingMoves = activeDrag.legalMoves.filter(m => m.to === dropSq);
+          if (matchingMoves.some(m => m.promotion)) {
+            openPromotionModal(activeDrag.fromSq, dropSq, activeDrag.turnColor, true);
+            return;
+          }
+          executeBotMoveUci(activeDrag.fromSq + dropSq, false, true);
+          return;
+        }
+
+        renderBoard();
+      };
+
+      const onPointerUp = (e) => finishDrag(e, true);
+      const onPointerCancel = (e) => finishDrag(e, false);
+
+      boardEl.addEventListener('pointerdown', (e) => {
+        if (state.mode !== 'bot' || !state.bot.chess || state.bot.thinking) return;
+        const c = state.bot.chess;
+        if (c.game_over()) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+        const turnColor = c.turn();
+        const autoPlay = document.getElementById('chkBotAutoPlay').checked;
+        if (autoPlay && turnColor !== state.bot.opponentColor) return;
+
+        const sqEl = e.target.closest('.sq');
+        const fromSq = sqEl?.dataset.square;
+        if (!fromSq) return;
+
+        const piece = c.get(fromSq);
+        if (!piece || piece.color !== turnColor) return;
+
+        const legalMoves = c.moves({ square: fromSq, verbose: true });
+        if (!legalMoves.length) return;
+
+        showBotError(null);
+        botDrag = {
+          pointerId: e.pointerId,
+          pointerType: e.pointerType || 'mouse',
+          fromSq,
+          turnColor,
+          pieceKey: piece.color + piece.type.toUpperCase(),
+          legalMoves,
+          legalSet: new Set(legalMoves.map(m => m.to)),
+          startX: e.clientX,
+          startY: e.clientY,
+          isDragging: false,
+          ghostEl: null,
+          ghostHalf: 28,
+          hoverSq: null
+        };
+
+        window.addEventListener('pointermove', onPointerMove, { passive: false });
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerCancel);
+      });
+    }
+
     function handleBotSquareClick(sqName) {
+      if (suppressNextBotClick) {
+        suppressNextBotClick = false;
+        return;
+      }
       if (state.mode !== 'bot' || !state.bot.chess || state.bot.thinking) return;
       const c = state.bot.chess;
       if (c.game_over()) return;
@@ -5752,10 +6507,10 @@
         const matchingMoves = state.bot.legalTargets.filter(m => m.to === sqName);
         if (matchingMoves.length > 0) {
           if (matchingMoves.some(m => m.promotion)) {
-            openPromotionModal(state.bot.selectedSq, sqName, turnColor);
+            openPromotionModal(state.bot.selectedSq, sqName, turnColor, false);
             return;
           }
-          executeBotMoveUci(state.bot.selectedSq + sqName, false);
+          executeBotMoveUci(state.bot.selectedSq + sqName, false, false);
           return;
         }
       }
@@ -5772,7 +6527,7 @@
       renderBoard();
     }
 
-    function openPromotionModal(fromSq, toSq, color) {
+    function openPromotionModal(fromSq, toSq, color, skipSlide = false) {
       const modal = document.getElementById('promoModal');
       const choices = document.getElementById('promoChoices');
       choices.innerHTML = '';
@@ -5783,16 +6538,16 @@
         btn.innerHTML = CBURNETT_SVG[color + p.toUpperCase()];
         btn.addEventListener('click', () => {
           modal.classList.remove('visible');
-          executeBotMoveUci(fromSq + toSq + p, false);
+          executeBotMoveUci(fromSq + toSq + p, false, skipSlide);
         });
         choices.appendChild(btn);
       }
       modal.classList.add('visible');
     }
 
-    function undoBotTurn() {
+    async function undoBotTurn() {
       if (!state.bot.chess || state.bot.moveHistory.length === 0) return;
-      state.bot.searchId++;
+      const mySearchId = ++state.bot.searchId;
       state.bot.thinking = false;
 
       // Undo back to opponent's turn cleanly (if AI auto-played after opponent's move, undo 2 plies; otherwise 1 ply)
@@ -5807,24 +6562,45 @@
         undoSteps = 2;
       }
 
-      for (let k = 0; k < undoSteps && state.bot.moveHistory.length > 0; k++) {
-        state.bot.chess.undo();
-        state.bot.moveHistory.pop();
-        state.bot.fensHistory.pop();
-      }
       state.bot.lastCalc = null;
       state.bot.selectedSq = null;
       state.bot.legalTargets = [];
+
+      if (undoSteps === 2 && state.bot.moveHistory.length >= 2) {
+        state.bot.chess.undo();
+        const mvAi = state.bot.moveHistory.pop();
+        state.bot.fensHistory.pop();
+        playChessSound('move');
+        renderBotMoveList();
+        renderBoard();
+        await animatePieceMoves(buildMoveAnimSpec(mvAi, true), 145);
+        if (mySearchId !== state.bot.searchId || state.mode !== 'bot' || state.bot.moveHistory.length === 0) return;
+
+        state.bot.chess.undo();
+        const mvOpp = state.bot.moveHistory.pop();
+        state.bot.fensHistory.pop();
+        playChessSound('move');
+        renderBotMoveList();
+        syncBotStatusAndTriggerAiIfTurn();
+        await animatePieceMoves(buildMoveAnimSpec(mvOpp, true), 185);
+        return;
+      }
+
+      const undoneMv = state.bot.chess.undo() ? state.bot.moveHistory.pop() : null;
+      if (undoneMv) state.bot.fensHistory.pop();
       playChessSound('move');
       renderBotMoveList();
-      renderBoard();
       syncBotStatusAndTriggerAiIfTurn();
+      if (undoneMv) {
+        await animatePieceMoves(buildMoveAnimSpec(undoneMv, true), 185);
+      }
     }
 
     /* =========================================================================
        17. MODE SWITCHING & EVENT LISTENERS
        ========================================================================= */
     function switchAppMode(targetMode) {
+      cancelKeyMovePlayback();
       state.mode = targetMode;
       const isBot = targetMode === 'bot';
 
@@ -5877,9 +6653,19 @@
       renderSummaryBreakdown();
       renderFasterCheckmateCard();
       renderBoard();
+      initBotDragAndDrop();
       updateExplainCard();
       drawEvalGraph();
       updateNavButtons();
+
+      const btnJumpDetails = document.getElementById('btnJumpReviewDetails');
+      if (btnJumpDetails) {
+        btnJumpDetails.addEventListener('click', () => {
+          const targetId = state.mode === 'bot' ? 'botPanel' : 'moveExplainCard';
+          const el = document.getElementById(targetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
 
       // Top mode switcher
       document.getElementById('tabModeReview').addEventListener('click', () => switchAppMode('review'));
@@ -5981,6 +6767,7 @@
       document.getElementById('btnNextKey').addEventListener('click', jumpToNextKeyMove);
 
       const toggleFlip = () => {
+        cancelKeyMovePlayback();
         state.flipped = !state.flipped;
         playChessSound('move');
         renderBoard();
@@ -6086,22 +6873,15 @@
         const inp = document.getElementById('botOppSanInput');
         const txt = inp.value.trim();
         if (!txt) return;
-        const mv = state.bot.chess.move(txt, { sloppy: true });
+        const probe = new Chess(state.bot.chess.fen());
+        const mv = probe.move(txt, { sloppy: true });
         if (!mv) {
           showBotError(`ตาเดิน "${txt}" ไม่ถูกต้องตามกติกาในตำแหน่งปัจจุบัน`);
           return;
         }
         showBotError(null);
         inp.value = '';
-        state.bot.moveHistory.push(mv);
-        state.bot.fensHistory.push(state.bot.chess.fen());
-        if (state.bot.chess.in_checkmate()) playChessSound('mate');
-        else if (state.bot.chess.in_check()) playChessSound('check');
-        else if (mv.captured) playChessSound('capture');
-        else playChessSound('move');
-        renderBotMoveList();
-        renderBoard();
-        syncBotStatusAndTriggerAiIfTurn();
+        executeBotMoveUci(mv.from + mv.to + (mv.promotion || ''), false, false);
       };
       document.getElementById('btnSubmitOppSan').addEventListener('click', submitOppSan);
       document.getElementById('botOppSanInput').addEventListener('keydown', (e) => {
