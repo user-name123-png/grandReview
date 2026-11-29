@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>GrandReview — วิเคราะห์หมากรุก PGN และ AI Master Coach</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#1e1d1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -326,10 +331,14 @@
     }
 
     .mini-cap-piece {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       display: inline-block;
       margin-right: -2px;
+    }
+
+    .mini-cap-piece.cap-dark-piece {
+      filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.72));
     }
 
     .mini-cap-piece svg {
@@ -1554,7 +1563,8 @@
     .move-cell {
       display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: space-between;
+      gap: 4px;
       padding: 4px 6px;
       border-radius: 4px;
       cursor: pointer;
@@ -1563,6 +1573,91 @@
       font-weight: 600;
       color: #e4e3df;
       min-width: 0;
+    }
+
+    .move-cell-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .move-eval-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .move-cell.active .move-eval-tag {
+      color: #d7f2ba;
+    }
+
+    .extra-stats-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+    }
+
+    .stat-metric-row {
+      display: grid;
+      grid-template-columns: 70px 1fr 70px;
+      align-items: center;
+      text-align: center;
+      padding: 2px 2px;
+    }
+
+    .stat-pill-val {
+      font-family: 'Noto Sans Thai', 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 10.5px;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 4px;
+      padding: 2px 5px;
+      white-space: nowrap;
+    }
+
+    .stat-mid-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .panel-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 15px;
+      background: #1d1c19;
+      border-top: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .explain-metrics-strip {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+
+    .explain-metrics-strip.visible {
+      display: flex;
+    }
+
+    .metric-mini-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
     }
 
     .move-cell:hover {
@@ -2120,7 +2215,13 @@
         <div class="meta-tags">
           <span class="meta-badge eco-badge" id="metaOpening">
             <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            <span id="metaOpeningText">รอโหลดเกม</span>
+            <span id="metaOpeningText">รอวาง PGN</span>
+          </span>
+          <span class="meta-badge" id="metaEventBadge" style="display:none;">
+            <span id="metaEventText"></span>
+          </span>
+          <span class="meta-badge" id="metaDateBadge" style="display:none;">
+            <span id="metaDateText"></span>
           </span>
           <span class="meta-badge" id="metaTimeBadge" style="display:none;">
             <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -2128,7 +2229,7 @@
           </span>
           <span class="meta-badge">
             <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-            <span id="metaTermination">--</span>
+            <span id="metaTermination">พร้อมรับข้อมูลเกม</span>
           </span>
         </div>
         <div id="metaLinkWrap"></div>
@@ -2145,6 +2246,10 @@
             <div class="explain-top-row">
               <div class="explain-headline" id="explainHeadline">พร้อมวิเคราะห์เกมหมากรุกของคุณ</div>
               <span class="explain-eval-pill" id="explainEvalPill">0.00</span>
+            </div>
+            <div class="explain-metrics-strip" id="explainMetricsStrip">
+              <span class="metric-mini-chip" id="metricMoveAcc"></span>
+              <span class="metric-mini-chip" id="metricWinShift"></span>
             </div>
             <div class="explain-text-en" id="explainTextEn">วางข้อมูล PGN ด้านบน (จากคอมพิวเตอร์หรือคัดลอกจากปุ่ม Share บนมือถือ) แล้วกด Analyze</div>
             <div class="explain-text-th" id="explainTextTh">สามารถกดปุ่มลูกศรใต้กระดานเพื่อเลื่อนดูตาเดินได้สะดวกทั้งบนคอมพิวเตอร์และมือถือ</div>
@@ -2207,6 +2312,34 @@
                 <div class="acc-box black" id="sumBlackAcc">--</div>
               </div>
             </div>
+            <!-- Extra Performance & Phase Details -->
+            <div class="extra-stats-grid" id="extraStatsGrid">
+              <div class="stat-metric-row">
+                <span class="stat-pill-val" id="statWhiteRating">--</span>
+                <span class="stat-mid-lbl">ระดับการเล่น (Rating)</span>
+                <span class="stat-pill-val" id="statBlackRating">--</span>
+              </div>
+              <div class="stat-metric-row">
+                <span class="stat-pill-val" id="statWhiteAcpl">--</span>
+                <span class="stat-mid-lbl">เสียเปรียบเฉลี่ย (ACPL)</span>
+                <span class="stat-pill-val" id="statBlackAcpl">--</span>
+              </div>
+              <div class="stat-metric-row">
+                <span class="stat-pill-val" id="statWhiteOpen">--</span>
+                <span class="stat-mid-lbl">ช่วงเปิดเกม (Opening)</span>
+                <span class="stat-pill-val" id="statBlackOpen">--</span>
+              </div>
+              <div class="stat-metric-row">
+                <span class="stat-pill-val" id="statWhiteMid">--</span>
+                <span class="stat-mid-lbl">กลางเกม (Middlegame)</span>
+                <span class="stat-pill-val" id="statBlackMid">--</span>
+              </div>
+              <div class="stat-metric-row">
+                <span class="stat-pill-val" id="statWhiteEnd">--</span>
+                <span class="stat-mid-lbl">ท้ายเกม (Endgame)</span>
+                <span class="stat-pill-val" id="statBlackEnd">--</span>
+              </div>
+            </div>
             <div class="cls-breakdown-list" id="clsBreakdownList"></div>
           </div>
 
@@ -2217,6 +2350,34 @@
             </div>
             <div class="moves-scroll" id="movesScroll"></div>
           </div>
+        </div>
+      </div>
+
+      <!-- Secondary Panel Navigation & Copy Utility Bar -->
+      <div class="panel-footer-bar">
+        <div class="tool-group">
+          <button type="button" class="chip-btn" id="btnPanelFirst" title="ตาแรกสุด">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+          </button>
+          <button type="button" class="chip-btn" id="btnPanelPrev" title="ตาก่อนหน้า">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="chip-btn" id="btnPanelNext" title="ตาถัดไป">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button type="button" class="chip-btn" id="btnPanelLast" title="ตาสุดท้าย">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          </button>
+        </div>
+        <div class="tool-group">
+          <button type="button" class="chip-btn" id="btnCopyPgnOut">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyPgnOutLabel">คัดลอก PGN</span>
+          </button>
+          <button type="button" class="chip-btn" id="btnCopyFenOut">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyFenOutLabel">คัดลอก FEN</span>
+          </button>
         </div>
       </div>
 
@@ -2477,61 +2638,188 @@
     }
 
     /* =========================================================================
-       4. WEB AUDIO SYNTHESIZED MOVE SOUNDS
+       4. DUAL-ENGINE CHESS AUDIO (44.1kHz PCM WAV + WEB AUDIO + MOBILE UNLOCK)
        ========================================================================= */
     let soundEnabled = true;
     let audioCtx = null;
+    const wavBlobUrls = {};
+    const wavAudioBuffers = {};
+    const htmlAudioPools = {};
+
+    function encodeMonoPcm16Wav(samples, sampleRate = 44100) {
+      const numSamples = samples.length;
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+      function writeAscii(offset, str) {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      }
+      writeAscii(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeAscii(8, 'WAVE');
+      writeAscii(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);           // PCM
+      view.setUint16(22, 1, true);           // Mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeAscii(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+      for (let i = 0; i < numSamples; i++) {
+        const clamped = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(44 + i * 2, clamped < 0 ? clamped * 0x8000 : clamped * 0x7FFF, true);
+      }
+      return new Uint8Array(buffer);
+    }
+
+    function synthWoodTap(out, startSample, sr, fLow, fMid, fClick, amp) {
+      const len = Math.floor(sr * 0.085);
+      let seed = 1337 + startSample;
+      for (let i = 0; i < len && (startSample + i) < out.length; i++) {
+        const t = i / sr;
+        seed = (seed * 16807) % 2147483647;
+        const noise = ((seed / 2147483647) * 2 - 1) * Math.exp(-t * 170);
+        const click = Math.sin(2 * Math.PI * fClick * t) * Math.exp(-t * 145) * 0.45;
+        const midWood = Math.sin(2 * Math.PI * (fMid - 180 * t) * t) * Math.exp(-t * 68) * 0.65;
+        const body = Math.sin(2 * Math.PI * (fLow - 90 * t) * t) * Math.exp(-t * 42) * 0.52;
+        const attack = Math.min(1, i / (sr * 0.0018));
+        out[startSample + i] += (noise * 0.38 + click + midWood + body) * attack * amp;
+      }
+    }
+
+    function initChessSoundBank() {
+      if (Object.keys(wavBlobUrls).length > 0) return;
+      const sr = 44100;
+
+      // 1. Move: Crisp audible wooden piece clack
+      const moveBuf = new Float32Array(Math.floor(sr * 0.10));
+      synthWoodTap(moveBuf, 0, sr, 340, 880, 1780, 0.85);
+
+      // 2. Capture: Sharper two-piece snap + solid impact
+      const capBuf = new Float32Array(Math.floor(sr * 0.13));
+      synthWoodTap(capBuf, 0, sr, 300, 1120, 2350, 0.92);
+      synthWoodTap(capBuf, Math.floor(sr * 0.014), sr, 250, 760, 1520, 0.62);
+
+      // 3. Castle: Double wooden tap (king + rook)
+      const castleBuf = new Float32Array(Math.floor(sr * 0.19));
+      synthWoodTap(castleBuf, 0, sr, 340, 880, 1780, 0.80);
+      synthWoodTap(castleBuf, Math.floor(sr * 0.082), sr, 380, 960, 1920, 0.78);
+
+      // 4. Promote: Wood tap + bright harmonic fifth
+      const promBuf = new Float32Array(Math.floor(sr * 0.26));
+      synthWoodTap(promBuf, 0, sr, 360, 920, 1850, 0.70);
+      for (let i = 0; i < promBuf.length; i++) {
+        const t = i / sr;
+        const env = Math.min(1, i / (sr * 0.005)) * Math.exp(-t * 11);
+        promBuf[i] += (Math.sin(2 * Math.PI * 587.33 * t) * 0.34 + Math.sin(2 * Math.PI * 880 * t) * 0.28) * env;
+      }
+
+      // 5. Check: Crisp wood tap + clear alert ring
+      const checkBuf = new Float32Array(Math.floor(sr * 0.20));
+      synthWoodTap(checkBuf, 0, sr, 350, 1040, 2200, 0.80);
+      for (let i = 0; i < checkBuf.length; i++) {
+        const t = i / sr;
+        const env = Math.min(1, i / (sr * 0.003)) * Math.exp(-t * 16);
+        checkBuf[i] += (Math.sin(2 * Math.PI * 698.46 * t) * 0.38 + Math.sin(2 * Math.PI * 1046.5 * t) * 0.22) * env;
+      }
+
+      // 6. Mate / Game End: Wood impact + warm triumphant triad
+      const mateBuf = new Float32Array(Math.floor(sr * 0.45));
+      synthWoodTap(mateBuf, 0, sr, 290, 940, 1960, 0.82);
+      for (let i = 0; i < mateBuf.length; i++) {
+        const t = i / sr;
+        const env = Math.min(1, i / (sr * 0.008)) * Math.exp(-t * 5.8);
+        mateBuf[i] += (
+          Math.sin(2 * Math.PI * 440 * t) * 0.26 +
+          Math.sin(2 * Math.PI * 554.37 * t) * 0.22 +
+          Math.sin(2 * Math.PI * 659.25 * t) * 0.24 +
+          Math.sin(2 * Math.PI * 880 * t) * 0.16
+        ) * env;
+      }
+
+      const rawMap = { move: moveBuf, capture: capBuf, castle: castleBuf, promote: promBuf, check: checkBuf, mate: mateBuf };
+      for (const [name, floatSamples] of Object.entries(rawMap)) {
+        const wavBytes = encodeMonoPcm16Wav(floatSamples, sr);
+        const blob = new Blob([wavBytes], { type: 'audio/wav' });
+        const url = URL.createObjectURL(blob);
+        wavBlobUrls[name] = { url, wavBytes };
+        htmlAudioPools[name] = {
+          idx: 0,
+          els: Array.from({ length: 3 }, () => {
+            const a = new Audio(url);
+            a.preload = 'auto';
+            a.volume = 0.92;
+            return a;
+          })
+        };
+      }
+    }
+
+    function unlockAudioEngine() {
+      try {
+        if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+          navigator.audioSession.type = 'playback';
+        }
+      } catch (_) {}
+      try {
+        initChessSoundBank();
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx && !audioCtx) {
+          audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        if (audioCtx && Object.keys(wavAudioBuffers).length === 0) {
+          for (const [name, item] of Object.entries(wavBlobUrls)) {
+            const copyBuf = item.wavBytes.buffer.slice(0);
+            audioCtx.decodeAudioData(copyBuf, (decoded) => {
+              wavAudioBuffers[name] = decoded;
+            }, () => {});
+          }
+        }
+      } catch (_) {}
+    }
+
+    ['pointerdown', 'touchstart', 'keydown'].forEach(evName => {
+      window.addEventListener(evName, unlockAudioEngine, { passive: true });
+    });
 
     function playChessSound(type) {
       if (!soundEnabled) return;
       try {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          audioCtx = new Ctx();
+        initChessSoundBank();
+        const key = wavBlobUrls[type] ? type : 'move';
+        if (audioCtx && audioCtx.state === 'running' && wavAudioBuffers[key]) {
+          const src = audioCtx.createBufferSource();
+          const gain = audioCtx.createGain();
+          src.buffer = wavAudioBuffers[key];
+          gain.gain.value = 0.95;
+          src.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start(0);
+          return;
         }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        if (type === 'mate') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(330, now);
-          osc.frequency.setValueAtTime(440, now + 0.08);
-          osc.frequency.setValueAtTime(587, now + 0.16);
-          gain.gain.setValueAtTime(0.16, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-          osc.start(now);
-          osc.stop(now + 0.43);
-        } else if (type === 'check') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(540, now);
-          osc.frequency.exponentialRampToValueAtTime(320, now + 0.14);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-          osc.start(now);
-          osc.stop(now + 0.16);
-        } else if (type === 'capture') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(210, now);
-          osc.frequency.exponentialRampToValueAtTime(75, now + 0.09);
-          gain.gain.setValueAtTime(0.22, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
-          osc.start(now);
-          osc.stop(now + 0.11);
-        } else {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(175, now);
-          osc.frequency.exponentialRampToValueAtTime(92, now + 0.065);
-          gain.gain.setValueAtTime(0.16, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-          osc.start(now);
-          osc.stop(now + 0.075);
+        unlockAudioEngine();
+        const pool = htmlAudioPools[key];
+        if (pool) {
+          const el = pool.els[pool.idx];
+          pool.idx = (pool.idx + 1) % pool.els.length;
+          el.currentTime = 0;
+          const p = el.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
         }
       } catch (_) {}
+    }
+
+    function soundTypeForMove(mv, postState) {
+      if (postState && postState.inCheckmate) return 'mate';
+      if (postState && postState.inCheck) return 'check';
+      if (mv && mv.promotion) return 'promote';
+      if (mv && mv.flags && (mv.flags.includes('k') || mv.flags.includes('q'))) return 'castle';
+      if (mv && mv.captured) return 'capture';
+      return 'move';
     }
 
     /* =========================================================================
@@ -3528,6 +3816,11 @@
 
       const accBuckets = { w: [], b: [] };
       const winBuckets = { w: [], b: [] };
+      const cpLossBuckets = { w: [], b: [] };
+      const phaseAccBuckets = {
+        w: { open: [], mid: [], end: [] },
+        b: { open: [], mid: [], end: [] }
+      };
       const counts = {
         w: Object.fromEntries(CLASSIFICATIONS.map(c => [c.key, 0])),
         b: Object.fromEntries(CLASSIFICATIONS.map(c => [c.key, 0]))
@@ -3637,6 +3930,19 @@
         const acc = clsKey === 'Book' ? 100 : moveAccuracyFromWinLoss(winLoss);
         accBuckets[side].push(acc);
         winBuckets[side].push(wBefore);
+
+        // Track centipawn loss (clamped 0..600 for standard ACPL calculation) & game phase accuracy
+        const moverCpPre = side === 'w' ? positionWhiteEvals[i].whiteCp : -positionWhiteEvals[i].whiteCp;
+        const moverCpPost = side === 'w' ? positionWhiteEvals[i + 1].whiteCp : -positionWhiteEvals[i + 1].whiteCp;
+        const cpLoss = isEngineTopChoice
+          ? 0
+          : Math.max(0, Math.min(600, Math.max(-900, Math.min(900, moverCpPre)) - Math.max(-900, Math.min(900, moverCpPost))));
+        cpLossBuckets[side].push(cpLoss);
+
+        const nonKingCount = (fens[i].split(' ')[0].match(/[qrbnQRBN]/g) || []).length;
+        const phaseKey = i < 16 ? 'open' : (nonKingCount <= 4 ? 'end' : 'mid');
+        phaseAccBuckets[side][phaseKey].push(acc);
+
         counts[side][clsKey]++;
 
         const clsMeta = CLS_MAP[clsKey];
@@ -3729,6 +4035,41 @@
       }
 
       const fasterMates = scanFasterCheckmatePaths(parsedGame, rawEvals, moveReviews);
+      const whiteAccuracy = computePlayerAccuracy(accBuckets.w, winBuckets.w);
+      const blackAccuracy = computePlayerAccuracy(accBuckets.b, winBuckets.b);
+
+      const avgOf = (arr) => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+      const whiteAcpl = Math.round(avgOf(cpLossBuckets.w) ?? 0);
+      const blackAcpl = Math.round(avgOf(cpLossBuckets.b) ?? 0);
+
+      function estimateGameRating(accVal, acplVal, eloHeader) {
+        const perfCurve = Math.round(250 + (accVal ** 1.38) * 3.9 - acplVal * 1.15);
+        const clampedPerf = Math.max(100, Math.min(2850, perfCurve));
+        const baseElo = parseInt(eloHeader, 10);
+        if (!Number.isNaN(baseElo) && baseElo > 0) {
+          // Anchor around player's actual Elo (+/- ~450 swing based on game accuracy, like Game Review Rating)
+          const delta = Math.round((accVal - 62) * 8.5 - (acplVal - 95) * 0.9);
+          return Math.max(100, Math.min(2900, baseElo + Math.max(-400, Math.min(550, delta))));
+        }
+        return clampedPerf;
+      }
+
+      function phaseGrade(arr) {
+        const m = avgOf(arr);
+        if (m === null) return '--';
+        if (m >= 88) return 'ยอดเยี่ยม';
+        if (m >= 74) return 'ดี';
+        if (m >= 56) return 'ปานกลาง';
+        return 'พลาดบ่อย';
+      }
+
+      // Identify biggest turning point ply (largest winLoss swing)
+      let keyTurningPoint = null;
+      for (const r of moveReviews) {
+        if (!keyTurningPoint || r.winLoss > keyTurningPoint.winLoss) {
+          keyTurningPoint = r;
+        }
+      }
 
       return {
         isFenReview: false,
@@ -3736,8 +4077,17 @@
         moveReviews,
         fasterMates,
         counts,
-        whiteAccuracy: computePlayerAccuracy(accBuckets.w, winBuckets.w),
-        blackAccuracy: computePlayerAccuracy(accBuckets.b, winBuckets.b)
+        whiteAccuracy,
+        blackAccuracy,
+        whiteAcpl,
+        blackAcpl,
+        whiteGameRating: estimateGameRating(whiteAccuracy, whiteAcpl, parsedGame.headers?.WhiteElo),
+        blackGameRating: estimateGameRating(blackAccuracy, blackAcpl, parsedGame.headers?.BlackElo),
+        phases: {
+          w: { open: phaseGrade(phaseAccBuckets.w.open), mid: phaseGrade(phaseAccBuckets.w.mid), end: phaseGrade(phaseAccBuckets.w.end) },
+          b: { open: phaseGrade(phaseAccBuckets.b.open), mid: phaseGrade(phaseAccBuckets.b.mid), end: phaseGrade(phaseAccBuckets.b.end) }
+        },
+        keyTurningPoint: (keyTurningPoint && keyTurningPoint.winLoss >= 10) ? keyTurningPoint : null
       };
     }
 
@@ -3808,7 +4158,7 @@
       for (const p of ['q', 'r', 'b', 'n', 'p']) {
         const taken = Math.max(0, startCounts[p] - cur[p]);
         for (let k = 0; k < taken; k++) {
-          whiteCapHtml.push(`<span class="mini-cap-piece">${CBURNETT_SVG[mapPieceKey[p]]}</span>`);
+          whiteCapHtml.push(`<span class="mini-cap-piece cap-dark-piece">${CBURNETT_SVG[mapPieceKey[p]]}</span>`);
         }
       }
       for (const p of ['Q', 'R', 'B', 'N', 'P']) {
@@ -4306,6 +4656,23 @@
       const { headers, ecoCode, openingName } = state.game;
       document.getElementById('metaOpeningText').textContent = (ecoCode ? ecoCode + ' • ' : '') + openingName;
 
+      const evBadge = document.getElementById('metaEventBadge');
+      const evParts = [headers.Event, headers.Site].filter(x => x && x !== '?');
+      if (evParts.length) {
+        evBadge.style.display = 'inline-flex';
+        document.getElementById('metaEventText').textContent = evParts.join(' • ');
+      } else {
+        evBadge.style.display = 'none';
+      }
+
+      const dtBadge = document.getElementById('metaDateBadge');
+      if (headers.Date && !headers.Date.includes('?')) {
+        dtBadge.style.display = 'inline-flex';
+        document.getElementById('metaDateText').textContent = headers.Date;
+      } else {
+        dtBadge.style.display = 'none';
+      }
+
       const timeBadge = document.getElementById('metaTimeBadge');
       if (headers.TimeControl && headers.TimeControl !== '?') {
         timeBadge.style.display = 'inline-flex';
@@ -4345,9 +4712,23 @@
       if (state.review && !state.review.isFenReview) {
         sumWhiteAcc.textContent = state.review.whiteAccuracy.toFixed(1) + '%';
         sumBlackAcc.textContent = state.review.blackAccuracy.toFixed(1) + '%';
+        document.getElementById('statWhiteRating').textContent = String(state.review.whiteGameRating);
+        document.getElementById('statBlackRating').textContent = String(state.review.blackGameRating);
+        document.getElementById('statWhiteAcpl').textContent = state.review.whiteAcpl + ' cp';
+        document.getElementById('statBlackAcpl').textContent = state.review.blackAcpl + ' cp';
+        document.getElementById('statWhiteOpen').textContent = state.review.phases.w.open;
+        document.getElementById('statBlackOpen').textContent = state.review.phases.b.open;
+        document.getElementById('statWhiteMid').textContent = state.review.phases.w.mid;
+        document.getElementById('statBlackMid').textContent = state.review.phases.b.mid;
+        document.getElementById('statWhiteEnd').textContent = state.review.phases.w.end;
+        document.getElementById('statBlackEnd').textContent = state.review.phases.b.end;
       } else {
         sumWhiteAcc.textContent = '--';
         sumBlackAcc.textContent = '--';
+        ['statWhiteRating', 'statBlackRating', 'statWhiteAcpl', 'statBlackAcpl',
+         'statWhiteOpen', 'statBlackOpen', 'statWhiteMid', 'statBlackMid', 'statWhiteEnd', 'statBlackEnd'].forEach(id => {
+          document.getElementById(id).textContent = '--';
+        });
       }
 
       for (const cls of CLASSIFICATIONS) {
@@ -4500,17 +4881,36 @@
       cell.className = 'move-cell';
       cell.dataset.ply = String(ply);
 
+      const left = document.createElement('div');
+      left.className = 'move-cell-left';
+
       if (rev) {
         const icon = document.createElement('span');
         icon.className = 'move-cls-pill ' + rev.clsMeta.css;
         icon.innerHTML = rev.clsMeta.iconHtml;
-        cell.appendChild(icon);
+        left.appendChild(icon);
       }
 
       const san = document.createElement('span');
       san.className = 'move-san';
       san.textContent = mv.san;
-      cell.appendChild(san);
+      left.appendChild(san);
+      cell.appendChild(left);
+
+      if (rev) {
+        const evTag = document.createElement('span');
+        evTag.className = 'move-eval-tag';
+        const evAfter = rev.whiteEvalAfter;
+        if (evAfter.terminalText) {
+          evTag.textContent = '#';
+        } else if (evAfter.whiteMate !== null && evAfter.whiteMate !== undefined) {
+          evTag.textContent = (evAfter.whiteMate > 0 ? '+M' : '-M') + Math.abs(evAfter.whiteMate);
+        } else {
+          const p = (evAfter.whiteCp || 0) / 100;
+          evTag.textContent = (p > 0.04 ? '+' : '') + p.toFixed(1);
+        }
+        cell.appendChild(evTag);
+      }
 
       cell.addEventListener('click', () => {
         exitVariationSimulation();
@@ -4598,24 +4998,55 @@
       }
 
       if (state.currentPly === 0) {
+        const metricsStrip = document.getElementById('explainMetricsStrip');
         card.style.borderLeftColor = 'var(--accent-green)';
         icon.className = 'explain-icon-circle bg-best';
         icon.innerHTML = SVG_UI.book;
         headline.textContent = state.game.ecoCode ? `${state.game.ecoCode} • ${state.game.openingName}` : state.game.openingName;
-        evalPill.textContent = '+0.20';
-        textEn.textContent = state.review
-          ? `วิเคราะห์ครบทุกตาแล้ว • White Accuracy: ${state.review.whiteAccuracy.toFixed(1)}% | Black Accuracy: ${state.review.blackAccuracy.toFixed(1)}%`
-          : 'กดปุ่มลูกศรขวาใต้กระดานเพื่อเดินดูหมาก หรือกด Analyze เพื่อเริ่มวิเคราะห์ทุกตา';
-        textTh.textContent = `${state.game.headers.White || 'White'} พบ ${state.game.headers.Black || 'Black'} • ${state.game.headers.Termination || state.game.headers.Result || ''}`;
-        whyBox.style.display = 'none';
-        pvRow.style.display = 'none';
+        const ev0 = state.review?.positionWhiteEvals?.[0];
+        evalPill.textContent = ev0 ? formatEvalDisplay(ev0.whiteCp, ev0.whiteMate, null) : '+0.20';
+
+        const wName = state.game.headers.White || 'White';
+        const bName = state.game.headers.Black || 'Black';
+
+        if (state.review) {
+          metricsStrip.classList.add('visible');
+          document.getElementById('metricMoveAcc').textContent = `ระดับการเล่น: ${wName} ~${state.review.whiteGameRating} | ${bName} ~${state.review.blackGameRating}`;
+          document.getElementById('metricWinShift').textContent = `ACPL: ขาว ${state.review.whiteAcpl} cp | ดำ ${state.review.blackAcpl} cp`;
+          textEn.textContent = `วิเคราะห์ครบทั้ง ${state.game.moves.length} ครึ่งตาแล้ว • Accuracy: ${wName} ${state.review.whiteAccuracy.toFixed(1)}% vs ${bName} ${state.review.blackAccuracy.toFixed(1)}%`;
+          textTh.textContent = state.game.headers.Termination || state.game.headers.Result || '';
+
+          whyBox.style.display = 'block';
+          whyTitle.textContent = 'สรุปภาพรวมและจุดเปลี่ยนของเกม (Coach Overview):';
+          const tp = state.review.keyTurningPoint;
+          if (tp) {
+            const tpNo = Math.floor((tp.ply - 1) / 2) + 1 + (tp.side === 'w' ? '.' : '...');
+            whyBody.textContent = `เปิดเกมแบบ ${state.game.openingName} • จุดเปลี่ยนสำคัญที่สุดเกิดขึ้นที่ตา ${tpNo} ${tp.san} (${tp.clsMeta.labelTh} โอกาสชนะแกว่ง ${tp.winLoss.toFixed(0)}% — ตาที่ดีที่สุดคือ ${tp.bestSan})`;
+            pvRow.style.display = 'flex';
+            pvCode.textContent = `จุดเปลี่ยนสำคัญ: ตาที่ ${tpNo} ${tp.san}`;
+            btnSimPv.style.display = 'inline-flex';
+            btnSimPv.textContent = `กระโดดไปดูจุดเปลี่ยน (${tpNo} ${tp.san})`;
+            btnSimPv.onclick = () => goToPly(tp.ply, true);
+          } else {
+            whyBody.textContent = `ทั้งสองฝ่ายรักษามาตรฐานการเล่นได้ดีตลอด ${Math.ceil(state.game.moves.length / 2)} ตา โดยไม่มีจังหวะพลาดพลิกเกมรุนแรง`;
+            pvRow.style.display = 'none';
+          }
+        } else {
+          metricsStrip.classList.remove('visible');
+          textEn.textContent = 'กดปุ่มลูกศรขวาใต้กระดานเพื่อเดินดูหมาก หรือกด Analyze เพื่อเริ่มวิเคราะห์ทุกตา';
+          textTh.textContent = `${wName} พบ ${bName} • ${state.game.headers.Termination || state.game.headers.Result || ''}`;
+          whyBox.style.display = 'none';
+          pvRow.style.display = 'none';
+        }
         return;
       }
 
+      const metricsStrip = document.getElementById('explainMetricsStrip');
       const mv = state.game.moves[state.currentPly - 1];
       const moveNo = Math.floor((state.currentPly - 1) / 2) + 1 + (mv.color === 'w' ? '.' : '...');
 
       if (!state.review) {
+        metricsStrip.classList.remove('visible');
         card.style.borderLeftColor = 'var(--text-muted)';
         icon.className = 'explain-icon-circle';
         icon.style.background = '#55524d';
@@ -4641,8 +5072,15 @@
         ? `${moveNo} ${rev.san} — รุกฆาต! (${rev.clsMeta.labelEn})`
         : `${moveNo} ${rev.san} • ${rev.clsMeta.labelTh} (${rev.clsMeta.labelEn})`;
 
+      const evBefore = rev.whiteEvalBefore;
       const evAfter = rev.whiteEvalAfter;
-      evalPill.textContent = formatEvalDisplay(evAfter.whiteCp, evAfter.whiteMate, evAfter.terminalText);
+      const beforeStr = formatEvalDisplay(evBefore.whiteCp, evBefore.whiteMate, evBefore.terminalText);
+      const afterStr = formatEvalDisplay(evAfter.whiteCp, evAfter.whiteMate, evAfter.terminalText);
+      evalPill.textContent = `${beforeStr} -> ${afterStr}`;
+
+      metricsStrip.classList.add('visible');
+      document.getElementById('metricMoveAcc').textContent = `ความแม่นยำตานี้ ${rev.accuracy.toFixed(0)}%`;
+      document.getElementById('metricWinShift').textContent = `โอกาสชนะ ${rev.winBefore.toFixed(0)}% -> ${rev.winAfter.toFixed(0)}%`;
       textEn.textContent = rev.textEn;
       textTh.textContent = rev.textTh;
 
@@ -4776,20 +5214,26 @@
        14. NAVIGATION CONTROLS (WORKS SEAMLESSLY FOR GAME MOVES & SIMULATIONS!)
        ========================================================================= */
     function updateNavButtons() {
+      const syncPair = (idA, idB, val) => {
+        const a = document.getElementById(idA);
+        const b = document.getElementById(idB);
+        if (a) a.disabled = val;
+        if (b) b.disabled = val;
+      };
       if (state.sim.active) {
         const maxStep = state.sim.moves.length;
-        document.getElementById('btnFirst').disabled = state.sim.step <= 0;
-        document.getElementById('btnPrev').disabled = state.sim.step <= 0;
-        document.getElementById('btnNext').disabled = state.sim.step >= maxStep;
-        document.getElementById('btnLast').disabled = state.sim.step >= maxStep;
+        syncPair('btnFirst', 'btnPanelFirst', state.sim.step <= 0);
+        syncPair('btnPrev', 'btnPanelPrev', state.sim.step <= 0);
+        syncPair('btnNext', 'btnPanelNext', state.sim.step >= maxStep);
+        syncPair('btnLast', 'btnPanelLast', state.sim.step >= maxStep);
         document.getElementById('btnNextKey').disabled = true;
         return;
       }
       const total = (state.game && !state.game.isFenPosition) ? state.game.moves.length : 0;
-      document.getElementById('btnFirst').disabled = !total || state.currentPly <= 0;
-      document.getElementById('btnPrev').disabled = !total || state.currentPly <= 0;
-      document.getElementById('btnNext').disabled = !total || state.currentPly >= total;
-      document.getElementById('btnLast').disabled = !total || state.currentPly >= total;
+      syncPair('btnFirst', 'btnPanelFirst', !total || state.currentPly <= 0);
+      syncPair('btnPrev', 'btnPanelPrev', !total || state.currentPly <= 0);
+      syncPair('btnNext', 'btnPanelNext', !total || state.currentPly >= total);
+      syncPair('btnLast', 'btnPanelLast', !total || state.currentPly >= total);
       document.getElementById('btnNextKey').disabled = !state.review || state.review.isFenReview;
     }
 
@@ -4823,10 +5267,7 @@
           const mv = state.sim.moves[state.sim.step];
           state.sim.step++;
           const checkTmp = new Chess(state.sim.fens[state.sim.step]);
-          if (checkTmp.in_checkmate()) playChessSound('mate');
-          else if (checkTmp.in_check()) playChessSound('check');
-          else if (mv.captured) playChessSound('capture');
-          else playChessSound('move');
+          playChessSound(soundTypeForMove(mv, { inCheckmate: checkTmp.in_checkmate(), inCheck: checkTmp.in_check() }));
           renderBoard();
           updateNavButtons();
         }
@@ -4855,10 +5296,7 @@
       if (withSound && clamped > 0) {
         const mv = state.game.moves[clamped - 1];
         const st = state.game.states[clamped];
-        if (st.inCheckmate) playChessSound('mate');
-        else if (st.inCheck) playChessSound('check');
-        else if (mv.captured) playChessSound('capture');
-        else playChessSound('move');
+        playChessSound(soundTypeForMove(mv, st));
       } else if (withSound && clamped === 0) {
         playChessSound('move');
       }
@@ -5033,6 +5471,7 @@
       renderSummaryBreakdown();
       renderFasterCheckmateCard();
       renderMoveList();
+      playChessSound('promote');
       goToPly(0, false);
     }
 
@@ -5281,10 +5720,7 @@
       state.bot.selectedSq = null;
       state.bot.legalTargets = [];
 
-      if (state.bot.chess.in_checkmate()) playChessSound('mate');
-      else if (state.bot.chess.in_check()) playChessSound('check');
-      else if (mv.captured) playChessSound('capture');
-      else playChessSound('move');
+      playChessSound(soundTypeForMove(mv, { inCheckmate: state.bot.chess.in_checkmate(), inCheck: state.bot.chess.in_check() }));
 
       if (isAiExecuted && state.bot.lastCalc) {
         document.getElementById('botBestMoveSan').textContent = `${mv.san} (เดินให้แล้ว)`;
@@ -5533,15 +5969,20 @@
         initOrResetBotGame(curFen, oppCol);
       });
 
-      // Under-board navigation buttons
+      // Under-board & Panel footer navigation buttons
       document.getElementById('btnFirst').addEventListener('click', stepNavFirst);
       document.getElementById('btnPrev').addEventListener('click', stepNavPrev);
       document.getElementById('btnNext').addEventListener('click', stepNavNext);
       document.getElementById('btnLast').addEventListener('click', stepNavLast);
+      document.getElementById('btnPanelFirst').addEventListener('click', stepNavFirst);
+      document.getElementById('btnPanelPrev').addEventListener('click', stepNavPrev);
+      document.getElementById('btnPanelNext').addEventListener('click', stepNavNext);
+      document.getElementById('btnPanelLast').addEventListener('click', stepNavLast);
       document.getElementById('btnNextKey').addEventListener('click', jumpToNextKeyMove);
 
       const toggleFlip = () => {
         state.flipped = !state.flipped;
+        playChessSound('move');
         renderBoard();
       };
       document.getElementById('btnFlipPrimary').addEventListener('click', toggleFlip);
@@ -5558,6 +5999,31 @@
         e.currentTarget.classList.toggle('active', soundEnabled);
         document.getElementById('soundIconSvg').innerHTML = soundEnabled ? SVG_UI.volOn : SVG_UI.volOff;
         document.getElementById('soundBtnLabel').textContent = soundEnabled ? 'เสียงเดินหมาก' : 'ปิดเสียงแล้ว';
+        if (soundEnabled) playChessSound('move');
+      });
+
+      document.getElementById('btnCopyPgnOut').addEventListener('click', async () => {
+        const txt = pgnInput.value.trim();
+        if (!txt) return;
+        try {
+          await navigator.clipboard.writeText(txt);
+          const lbl = document.getElementById('copyPgnOutLabel');
+          lbl.textContent = 'คัดลอกแล้ว';
+          setTimeout(() => { lbl.textContent = 'คัดลอก PGN'; }, 1300);
+        } catch (_) {}
+      });
+
+      document.getElementById('btnCopyFenOut').addEventListener('click', async () => {
+        let fen = INITIAL_FEN;
+        if (state.mode === 'bot' && state.bot.chess) fen = state.bot.chess.fen();
+        else if (state.sim.active) fen = state.sim.fens[state.sim.step];
+        else if (state.game) fen = state.game.fens[state.currentPly];
+        try {
+          await navigator.clipboard.writeText(fen);
+          const lbl = document.getElementById('copyFenOutLabel');
+          lbl.textContent = 'คัดลอกแล้ว';
+          setTimeout(() => { lbl.textContent = 'คัดลอก FEN'; }, 1300);
+        } catch (_) {}
       });
 
       // Mobile Native Share / Summary Copy
