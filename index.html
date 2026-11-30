@@ -1254,36 +1254,89 @@
       gap: 11px;
     }
 
-    /* Deep Move Explanation + Why Best Box */
+    /* Signature Chess Coach Row + Ivory Speech Bubble */
     .move-explain-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-left: 4px solid var(--accent-green);
-      border-radius: var(--radius-md);
-      padding: 11px 13px;
+      background: transparent;
+      border: none;
+      padding: 2px 0 0;
       display: flex;
       gap: 11px;
       align-items: flex-start;
     }
 
+    .coach-avatar-col {
+      position: relative;
+      width: 50px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .coach-portrait {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #3c5429, #242f1c);
+      border: 1.5px solid rgba(129, 182, 76, 0.55);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .coach-portrait svg {
+      width: 42px;
+      height: 42px;
+      display: block;
+    }
+
     .explain-icon-circle {
-      width: 36px;
-      height: 36px;
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 11px;
       color: #ffffff;
       background: var(--accent-green);
-      flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+      border: 2px solid var(--bg-panel);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
 
     .explain-icon-circle svg {
-      width: 18px;
-      height: 18px;
+      width: 13px;
+      height: 13px;
+    }
+
+    .coach-bubble {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      background: #f3f2ed;
+      color: #21201d;
+      border-radius: 11px;
+      padding: 11px 13px;
+      border-top: 3px solid var(--accent-green);
+      box-shadow: 0 7px 22px rgba(0, 0, 0, 0.34);
+    }
+
+    .coach-bubble::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 15px;
+      width: 0;
+      height: 0;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-right: 8px solid #f3f2ed;
     }
 
     .explain-content {
@@ -1295,41 +1348,100 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
+    }
+
+    .explain-headline-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .explain-verdict-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .explain-verdict-dot svg {
+      width: 11px;
+      height: 11px;
     }
 
     .explain-headline {
       font-weight: 800;
       font-size: 14px;
-      color: var(--text-primary);
+      color: #191816;
+      letter-spacing: -0.15px;
     }
 
     .explain-eval-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 5px;
-      background: rgba(0, 0, 0, 0.34);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
+      background: #272522;
+      color: #f4f4f0;
     }
 
-    .explain-text-en {
-      margin-top: 3px;
-      font-size: 12.5px;
+    .explain-coach-speech {
+      margin-top: 5px;
+      font-size: 12.8px;
       font-weight: 600;
-      color: #e6e5e0;
+      line-height: 1.52;
+      color: #2c2b27;
     }
 
-    .explain-text-th {
-      margin-top: 2px;
+    .explain-text-sub {
+      margin-top: 3px;
+      font-size: 11.8px;
+      line-height: 1.45;
+      color: #57544d;
+    }
+
+    /* Why Best Move Sub-Box inside Coach Bubble */
+    .coach-bubble .why-best-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: #e5ecdd;
+      border: 1px solid #c3d6ae;
+      border-left: 3.5px solid #5c912a;
       font-size: 12px;
-      color: var(--text-secondary);
+      line-height: 1.5;
+      color: #1f2d14;
     }
 
-    /* Why Best Move Sub-Box */
+    .coach-bubble .why-best-box.is-warning {
+      background: #f5e6e3;
+      border-color: #e4bbb4;
+      border-left-color: #d93826;
+      color: #3a1713;
+    }
+
+    .coach-bubble .why-best-title {
+      font-weight: 800;
+      color: #2f5c11;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 2px;
+    }
+
+    .coach-bubble .why-best-box.is-warning .why-best-title {
+      color: #a82214;
+    }
+
+    /* Keep dark-theme why-best-box inside Mode 2 Bot Coach Card intact */
     .why-best-box {
       margin-top: 8px;
       padding: 8px 10px;
@@ -1350,26 +1462,196 @@
       margin-bottom: 2px;
     }
 
-    .explain-pv-row {
+    .coach-actions-row {
       margin-top: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
-    .pv-line-code {
+    .coach-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .coach-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: #e5e3dc;
+      color: #23221e;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.08s ease;
+    }
+
+    .coach-action-btn:hover {
+      background: #dad7cd;
+    }
+
+    .coach-action-btn.primary {
+      background: #6da137;
+      border-color: #558227;
+      color: #fff;
+    }
+
+    .coach-action-btn.primary:hover {
+      background: #78af3f;
+    }
+
+    .coach-action-btn.retry {
+      background: #e58f2a;
+      border-color: #c27216;
+      color: #fff;
+    }
+
+    .coach-action-btn.retry:hover {
+      background: #ef9c38;
+    }
+
+    .coach-action-btn.danger {
+      background: #fae4e1;
+      border-color: #e4a9a2;
+      color: #9f2014;
+    }
+
+    .coach-bubble .pv-line-code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      color: var(--text-secondary);
-      background: rgba(0, 0, 0, 0.26);
+      color: #3f3d37;
+      background: rgba(0, 0, 0, 0.07);
       padding: 3px 7px;
       border-radius: 4px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       max-width: 100%;
+    }
+
+    .coach-bubble .metric-mini-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.07);
+      color: #3f3d37;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .sq.hl-retry-hint {
+      box-shadow: inset 0 0 0 4px rgba(247, 198, 49, 0.96);
+      background-color: rgba(247, 198, 49, 0.36) !important;
+    }
+
+    /* Report vs Moves Chess.com Sub-Tabs */
+    .review-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #171614;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 3px;
+    }
+
+    .review-subtab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .review-subtab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .review-subtab-btn.active {
+      background: var(--bg-card-alt);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .review-pane {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-pane.active {
+      display: flex;
+    }
+
+    /* Live MultiPV Engine Lines Strip inside Moves Tab */
+    .engine-lines-card {
+      background: #1d1c19;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .engine-line-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.035);
+      cursor: pointer;
+      transition: background 0.12s ease;
+      font-size: 11.5px;
+    }
+
+    .engine-line-row:hover {
+      background: rgba(129, 182, 76, 0.14);
+    }
+
+    .engine-line-eval {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 11px;
+      min-width: 48px;
+      text-align: center;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #f0f0eb;
+      color: #1c1b18;
+      flex-shrink: 0;
+    }
+
+    .engine-line-eval.dark-adv {
+      background: #2c2b28;
+      color: #f4f4f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .engine-line-pv {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.2px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
     }
 
     /* Faster Checkmate Guide Card */
@@ -1454,7 +1736,7 @@
     .eval-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 82px;
+      height: 92px;
       border-radius: 5px;
       overflow: hidden;
       cursor: pointer;
@@ -1540,14 +1822,19 @@
     }
 
     .acc-box {
-      padding: 5px 11px;
-      border-radius: 7px;
+      padding: 7px 16px;
+      border-radius: 8px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: -0.5px;
-      min-width: 70px;
+      letter-spacing: -0.6px;
+      min-width: 88px;
       text-align: center;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .acc-box.acc-winner {
+      box-shadow: 0 0 0 2.5px var(--accent-green), 0 4px 16px rgba(129, 182, 76, 0.34);
     }
 
     .acc-box.white {
@@ -1565,54 +1852,62 @@
       font-size: 10.5px;
       font-weight: 700;
       color: var(--text-muted);
-      padding-bottom: 6px;
+      padding-bottom: 10px;
     }
 
     .cls-breakdown-list {
       display: flex;
       flex-direction: column;
-      gap: 2.5px;
+      gap: 3px;
     }
 
     .cls-row {
       display: grid;
-      grid-template-columns: 34px 1fr 34px;
+      grid-template-columns: 76px 1fr 76px;
       align-items: center;
-      padding: 2.5px 4px;
-      border-radius: 4px;
+      padding: 3.5px 6px;
+      border-radius: 5px;
       font-size: 12px;
-      cursor: pointer;
     }
 
     .cls-row:hover {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .cls-count {
       font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 12px;
+      font-weight: 800;
+      font-size: 12.5px;
       text-align: center;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .cls-count:not(.zero):hover {
+      background: rgba(255, 255, 255, 0.09);
     }
 
     .cls-count.zero {
-      opacity: 0.3;
+      opacity: 0.28;
       font-weight: 500;
+      cursor: default;
     }
 
     .cls-center-label {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      font-weight: 600;
+      gap: 7px;
+      font-weight: 700;
       color: var(--text-secondary);
-      font-size: 11.5px;
+      font-size: 12px;
+      cursor: pointer;
     }
 
     .mini-cls-dot {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -1623,6 +1918,11 @@
       flex-shrink: 0;
     }
 
+    .mini-cls-dot svg {
+      width: 11px;
+      height: 11px;
+    }
+
     /* Move List */
     .movelist-card {
       background: var(--bg-card);
@@ -1631,7 +1931,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      max-height: 315px;
+      max-height: 330px;
     }
 
     .movelist-card .section-heading {
@@ -1715,12 +2015,17 @@
       font-size: 11.5px;
     }
 
+    .move-cls-pill svg {
+      width: 10px;
+      height: 10px;
+    }
+
     .stat-metric-row {
       display: grid;
-      grid-template-columns: minmax(58px, 74px) 1fr minmax(58px, 74px);
+      grid-template-columns: minmax(76px, 118px) 1fr minmax(76px, 118px);
       align-items: center;
       text-align: center;
-      padding: 2px 2px;
+      padding: 3px 2px;
     }
 
     .stat-pill-val {
@@ -2101,6 +2406,37 @@
         grid-template-columns: 1fr;
       }
 
+      .eval-score-text {
+        font-size: 8.5px;
+      }
+
+      .coach-avatar-col {
+        width: 40px;
+      }
+
+      .coach-portrait {
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+      }
+
+      .coach-portrait svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .coach-bubble {
+        padding: 9px 10px;
+      }
+
+      .cls-row {
+        grid-template-columns: 52px 1fr 52px;
+      }
+
+      .stat-metric-row {
+        grid-template-columns: minmax(66px, 94px) 1fr minmax(66px, 94px);
+      }
+
       .color-choice-grid {
         grid-template-columns: 1fr;
       }
@@ -2218,10 +2554,14 @@
         </div>
       </div>
 
-      <!-- Variation / Faster Checkmate Simulation Active Banner -->
+      <!-- Variation / Faster Checkmate / Retry Simulation Banner -->
       <div class="sim-banner board-aligned" id="simBanner">
         <span id="simBannerText">กำลังจำลองแนวทางรุกฆาต / ตาที่ดีที่สุด</span>
-        <button type="button" class="chip-btn" id="btnExitSim">กลับสู่กระดานหลัก</button>
+        <div class="tool-group">
+          <button type="button" class="chip-btn" id="btnSimHint" style="display:none;">คำใบ้</button>
+          <button type="button" class="chip-btn" id="btnSimReveal" style="display:none;">เฉลยตาดีสุด</button>
+          <button type="button" class="chip-btn" id="btnExitSim">กลับสู่กระดานหลัก</button>
+        </div>
       </div>
 
       <!-- Live Compact Move Strip (Full non-truncated details right under board on Mobile & Desktop) -->
@@ -2406,55 +2746,55 @@
 
       <!-- Review Panel Body -->
       <div class="panel-body">
-        <!-- Deep Move Explanation + Why Best Box -->
+        <!-- Chess Coach Row + Ivory Speech Bubble -->
         <div class="move-explain-card" id="moveExplainCard">
-          <div class="explain-icon-circle bg-best" id="explainIcon">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          <div class="coach-avatar-col">
+            <div class="coach-portrait" id="coachPortrait" aria-hidden="true"></div>
+            <div class="explain-icon-circle bg-best" id="explainIcon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            </div>
           </div>
-          <div class="explain-content">
-            <div class="explain-top-row">
-              <div class="explain-headline" id="explainHeadline">พร้อมวิเคราะห์เกมหมากรุกของคุณ</div>
-              <span class="explain-eval-pill" id="explainEvalPill">0.00</span>
-            </div>
-            <div class="explain-metrics-strip" id="explainMetricsStrip">
-              <span class="metric-mini-chip" id="metricMoveAcc"></span>
-              <span class="metric-mini-chip" id="metricWinShift"></span>
-            </div>
-            <div class="explain-text-en" id="explainTextEn">วางข้อมูล PGN ด้านบน (จากคอมพิวเตอร์หรือคัดลอกจากปุ่ม Share บนมือถือ) แล้วกด Analyze</div>
-            <div class="explain-text-th" id="explainTextTh">สามารถกดปุ่มลูกศรใต้กระดานเพื่อเลื่อนดูตาเดินได้สะดวกทั้งบนคอมพิวเตอร์และมือถือ</div>
-
-            <!-- Why Best Move Deep Explanation -->
-            <div class="why-best-box" id="whyBestBox" style="display:none;">
-              <div class="why-best-title">
-                <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                <span id="whyBestTitle">ทำไมตาที่ดีที่สุดถึงดีที่สุด:</span>
+          <div class="coach-bubble" id="coachBubble">
+            <div class="explain-content">
+              <div class="explain-top-row">
+                <div class="explain-headline-wrap">
+                  <span class="explain-verdict-dot bg-best" id="explainVerdictDot"></span>
+                  <div class="explain-headline" id="explainHeadline">พร้อมวิเคราะห์เกมหมากรุกของคุณ</div>
+                </div>
+                <span class="explain-eval-pill" id="explainEvalPill">0.00</span>
               </div>
-              <div id="whyBestBody"></div>
-            </div>
+              <div class="explain-metrics-strip" id="explainMetricsStrip">
+                <span class="metric-mini-chip" id="metricMoveAcc"></span>
+                <span class="metric-mini-chip" id="metricWinShift"></span>
+              </div>
+              <div class="explain-coach-speech" id="explainCoachSpeech">วางข้อมูล PGN ด้านบนแล้วกด Analyze เพื่อรับบทวิเคราะห์เชิงกลยุทธ์จากโค้ช AI แบบรายตา</div>
+              <div class="explain-text-sub" id="explainTextSub">รองรับระบบคำนวณ CAPS2, เส้นทางรุกฆาตที่เร็วขึ้น, ลูกศรลงโทษ (Refutation) และโหมดลองเดินแก้ตาพลาด</div>
 
-            <div class="explain-pv-row" id="explainPvRow" style="display:none;">
-              <span class="pv-line-code" id="explainPvCode"></span>
-              <button type="button" class="chip-btn" id="btnSimulatePv" style="padding:3px 9px;font-size:11.5px;">จำลองแนวทางดีที่สุดบนกระดาน</button>
+              <!-- Why Best Move / Tactical Refutation Callout -->
+              <div class="why-best-box" id="whyBestBox" style="display:none;">
+                <div class="why-best-title">
+                  <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  <span id="whyBestTitle">ทำไมตาที่ดีที่สุดถึงดีที่สุด:</span>
+                </div>
+                <div id="whyBestBody"></div>
+              </div>
+
+              <div class="coach-actions-row" id="explainPvRow" style="display:none;">
+                <span class="pv-line-code" id="explainPvCode"></span>
+                <div class="coach-btn-group">
+                  <button type="button" class="coach-action-btn primary" id="btnSimulatePv">ดูแนวทางดีสุด</button>
+                  <button type="button" class="coach-action-btn danger" id="btnShowRefutation" style="display:none;">ดูการลงโทษ</button>
+                  <button type="button" class="coach-action-btn retry" id="btnRetryMistake" style="display:none;">ลองเดินแก้ใหม่</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Faster Checkmate Guide Card -->
-        <section class="faster-mate-card" id="fasterMateCard" aria-label="แนวทางการรุกฆาตที่เร็วขึ้น">
-          <div class="faster-mate-header">
-            <span style="display:inline-flex;align-items:center;gap:6px;">
-              <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
-              <span>วิเคราะห์แนวทางรุกฆาตที่เร็วขึ้น (Faster Checkmate Paths)</span>
-            </span>
-            <span id="fasterMateCountBadge" style="font-size:11px;color:var(--text-secondary);"></span>
-          </div>
-          <div class="faster-mate-list" id="fasterMateList"></div>
-        </section>
-
-        <!-- Evaluation Graph -->
+        <!-- Evaluation Graph with Opening / Middlegame / Endgame Phase Markers -->
         <div class="eval-graph-card" id="evalGraphSection">
           <div class="graph-title-row">
-            <span>กราฟประเมินผลตลอดเกม (แตะหรือคลิกเพื่อข้ามไปตานั้น)</span>
+            <span>กราฟความได้เปรียบตลอดเกม (แตะหรือคลิกเพื่อข้ามไปตานั้น)</span>
             <span id="plyCounterLabel">ตาที่ 0 / 0</span>
           </div>
           <div class="eval-canvas-wrap" id="evalCanvasWrap">
@@ -2463,11 +2803,23 @@
           </div>
         </div>
 
-        <!-- Summary Card + Move List -->
-        <div class="review-split-grid" id="reviewSplitGrid">
-          <div class="summary-card">
+        <!-- Report vs Moves Sub-Tabs (Chess.com Pro Layout) -->
+        <div class="review-subtabs" id="reviewSubtabs" role="tablist" aria-label="มุมมองสรุปผลหรือรายการตาเดิน">
+          <button type="button" class="review-subtab-btn active" id="btnTabReport" role="tab" aria-selected="true">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>สรุปผลเกม (Report)</span>
+          </button>
+          <button type="button" class="review-subtab-btn" id="btnTabMoves" role="tab" aria-selected="false">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>ตาเดิน &amp; Engine Lines</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: FULL REPORT CARD (ACCURACY + GAME RATING + PHASES + 10-LEVEL BREAKDOWN) -->
+        <div class="review-pane active" id="reportPane">
+          <div class="summary-card" id="summaryCard">
             <div class="section-heading">
-              <span>สรุปผล (Game Summary)</span>
+              <span>รายงานคุณภาพการเล่น (Game Report)</span>
               <span id="summaryDepthTag" style="font-weight:600;font-size:10.5px;color:var(--text-muted);">--</span>
             </div>
             <div class="accuracy-header-grid">
@@ -2481,11 +2833,10 @@
                 <div class="acc-box black" id="sumBlackAcc">--</div>
               </div>
             </div>
-            <!-- Extra Performance & Phase Details -->
             <div class="extra-stats-grid" id="extraStatsGrid">
               <div class="stat-metric-row">
                 <span class="stat-pill-val" id="statWhiteRating">--</span>
-                <span class="stat-mid-lbl">ระดับการเล่น (Rating)</span>
+                <span class="stat-mid-lbl">เรตติ้งเกมนี้ (Game Rating)</span>
                 <span class="stat-pill-val" id="statBlackRating">--</span>
               </div>
               <div class="stat-metric-row">
@@ -2510,16 +2861,43 @@
               </div>
             </div>
             <div class="cls-breakdown-list" id="clsBreakdownList"></div>
+            <button type="button" class="btn-primary-action" id="btnStartKeyReview" style="width:100%;margin-top:4px;" disabled>
+              <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span id="btnStartKeyReviewLabel">เริ่มไล่ดูตาสำคัญ (Start Review)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: LIVE ENGINE LINES + FULL-WIDTH MOVE LIST -->
+        <div class="review-pane" id="movesPane">
+          <div class="engine-lines-card" id="engineLinesCard" style="display:none;">
+            <div class="section-heading" style="margin-bottom:2px;">
+              <span>ทางเลือก Stockfish (Engine Lines)</span>
+              <span id="engineLinesDepthTag" style="font-size:10.5px;color:var(--text-muted);text-transform:none;">คลิกสายเพื่อจำลอง</span>
+            </div>
+            <div id="engineLinesList"></div>
           </div>
 
           <div class="movelist-card">
             <div class="section-heading">
-              <span>รายการตาเดิน (Moves)</span>
+              <span>รายการตาเดินตลอดเกม (Moves)</span>
               <span id="totalMovesLabel" style="font-weight:600;font-size:10.5px;color:var(--text-muted);">0 ตา</span>
             </div>
             <div class="moves-scroll" id="movesScroll"></div>
           </div>
         </div>
+
+        <!-- Faster Checkmate Guide Card -->
+        <section class="faster-mate-card" id="fasterMateCard" aria-label="แนวทางการรุกฆาตที่เร็วขึ้น">
+          <div class="faster-mate-header">
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+              <span>วิเคราะห์แนวทางรุกฆาตที่เร็วขึ้น (Faster Checkmate Paths)</span>
+            </span>
+            <span id="fasterMateCountBadge" style="font-size:11px;color:var(--text-secondary);"></span>
+          </div>
+          <div class="faster-mate-list" id="fasterMateList"></div>
+        </section>
       </div>
 
       <!-- Secondary Panel Navigation & Copy Utility Bar -->
@@ -2696,99 +3074,251 @@
     };
 
     const SVG_UI = {
-      star:     '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>',
-      thumbUp:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 21h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.58 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2zM3 9h2v12H3z"/></svg>',
-      check:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-      book:     '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z"/></svg>',
-      cross:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
-      crown:    '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>',
-      external: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
-      volOn:    '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>',
-      volOff:   '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
+      star:        '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>',
+      thumbUp:     '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 21h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.58 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2zM3 9h2v12H3z"/></svg>',
+      check:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+      book:        '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 4h2v5l-1-.75L9 9V4zm9 16H6V4h1v9l3-2.25L13 13V4h5v16z"/></svg>',
+      cross:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+      brilliant:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><line x1="8.2" y1="5" x2="8.2" y2="13.8"/><circle cx="8.2" cy="18.2" r="1.2" fill="currentColor" stroke="none"/><line x1="15.8" y1="5" x2="15.8" y2="13.8"/><circle cx="15.8" cy="18.2" r="1.2" fill="currentColor" stroke="none"/></svg>',
+      great:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4.5" x2="12" y2="14"/><circle cx="12" cy="18.6" r="1.5" fill="currentColor" stroke="none"/></svg>',
+      inaccuracy:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 8.2a3.3 3.3 0 0 1 6.1 1.6c0 2-2.6 2.5-2.6 4.4"/><circle cx="9.9" cy="18.4" r="1.15" fill="currentColor" stroke="none"/><line x1="17.2" y1="5.2" x2="17.2" y2="14"/><circle cx="17.2" cy="18.4" r="1.15" fill="currentColor" stroke="none"/></svg>',
+      mistake:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 8.4a3.5 3.5 0 0 1 6.8 1.1c0 2.3-3.5 2.7-3.5 4.9"/><circle cx="12" cy="18.6" r="1.4" fill="currentColor" stroke="none"/></svg>',
+      blunder:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 8.2a2.6 2.6 0 0 1 5.1.8c0 1.8-2.5 2.2-2.5 4.2"/><circle cx="7.8" cy="17.9" r="1.15" fill="currentColor" stroke="none"/><path d="M13.6 8.2a2.6 2.6 0 0 1 5.1.8c0 1.8-2.5 2.2-2.5 4.2"/><circle cx="16.2" cy="17.9" r="1.15" fill="currentColor" stroke="none"/></svg>',
+      coachAvatar: '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="22" fill="#2d3e20" stroke="#81b64c" stroke-width="1.5"/><path d="M16 14l4 4 4-6 4 6 4-4-1.8 6.2H17.8L16 14z" fill="#f7c631"/><path d="M18 36c0-4.8 2.6-8.4 6-10.2 3.4 1.8 6 5.4 6 10.2v2H18v-2z" fill="#f2f1ec"/><circle cx="24" cy="24.5" r="5.5" fill="#f2f1ec"/><path d="M20.5 23.8c1-1.3 5.8-1.3 7 0" stroke="#2d3e20" stroke-width="1.4" stroke-linecap="round"/><path d="M15 39.5h18" stroke="#81b64c" stroke-width="2.2" stroke-linecap="round"/></svg>',
+      crown:       '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>',
+      external:    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+      volOn:       '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>',
+      volOff:      '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
     };
 
     const INITIAL_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
     /* =========================================================================
-       2. CLASSIFICATION METADATA (10 LEVELS - ZERO EMOJIS)
+       2. CLASSIFICATION METADATA (10 LEVELS - VECTOR SVG ICONS, ZERO EMOJIS)
        ========================================================================= */
     const CLASSIFICATIONS = [
-      { key: 'Brilliant',  iconHtml: '!!',            textTag: '!!',   labelEn: 'Brilliant',  labelTh: 'ยอดเยี่ยมอัจฉริยะ', color: '#1baca6', css: 'bg-brilliant' },
-      { key: 'Great',      iconHtml: '!',             textTag: '!',    labelEn: 'Great',      labelTh: 'ตาเดินดีเด่น',      color: '#5c8bb0', css: 'bg-great' },
-      { key: 'Best',       iconHtml: SVG_UI.star,     textTag: 'Best', labelEn: 'Best',       labelTh: 'ดีที่สุด',          color: '#81b64c', css: 'bg-best' },
-      { key: 'Excellent',  iconHtml: SVG_UI.thumbUp,  textTag: 'Exc',  labelEn: 'Excellent',  labelTh: 'ดีมาก',            color: '#96bc4b', css: 'bg-excellent' },
-      { key: 'Good',       iconHtml: SVG_UI.check,    textTag: 'Good', labelEn: 'Good',       labelTh: 'ดี',               color: '#97af8b', css: 'bg-good' },
-      { key: 'Book',       iconHtml: SVG_UI.book,     textTag: 'Book', labelEn: 'Book',       labelTh: 'ทฤษฎีเปิดเกม',      color: '#a88865', css: 'bg-book' },
-      { key: 'Inaccuracy', iconHtml: '?!',            textTag: '?!',   labelEn: 'Inaccuracy', labelTh: 'ไม่แม่นยำ',         color: '#f7c631', css: 'bg-inaccuracy' },
-      { key: 'Mistake',    iconHtml: '?',             textTag: '?',    labelEn: 'Mistake',    labelTh: 'เดินพลาด',          color: '#e58f2a', css: 'bg-mistake' },
-      { key: 'Miss',       iconHtml: SVG_UI.cross,    textTag: 'Miss', labelEn: 'Miss',       labelTh: 'พลาดโอกาส',        color: '#ff7769', css: 'bg-miss' },
-      { key: 'Blunder',    iconHtml: '??',            textTag: '??',   labelEn: 'Blunder',    labelTh: 'พลาดร้ายแรง',       color: '#fa412d', css: 'bg-blunder' }
+      { key: 'Brilliant',  iconHtml: SVG_UI.brilliant,  textTag: '!!',   labelEn: 'Brilliant',  labelTh: 'ยอดเยี่ยมอัจฉริยะ', color: '#1baca6', css: 'bg-brilliant' },
+      { key: 'Great',      iconHtml: SVG_UI.great,      textTag: '!',    labelEn: 'Great',      labelTh: 'ตาเดินดีเด่น',      color: '#5c8bb0', css: 'bg-great' },
+      { key: 'Best',       iconHtml: SVG_UI.star,       textTag: 'Best', labelEn: 'Best',       labelTh: 'ดีที่สุด',          color: '#81b64c', css: 'bg-best' },
+      { key: 'Excellent',  iconHtml: SVG_UI.thumbUp,    textTag: 'Exc',  labelEn: 'Excellent',  labelTh: 'ดีมาก',            color: '#96bc4b', css: 'bg-excellent' },
+      { key: 'Good',       iconHtml: SVG_UI.check,      textTag: 'Good', labelEn: 'Good',       labelTh: 'ดี',               color: '#97af8b', css: 'bg-good' },
+      { key: 'Book',       iconHtml: SVG_UI.book,       textTag: 'Book', labelEn: 'Book',       labelTh: 'ทฤษฎีเปิดเกม',      color: '#a88865', css: 'bg-book' },
+      { key: 'Inaccuracy', iconHtml: SVG_UI.inaccuracy, textTag: '?!',   labelEn: 'Inaccuracy', labelTh: 'ไม่แม่นยำ',         color: '#f7c631', css: 'bg-inaccuracy' },
+      { key: 'Mistake',    iconHtml: SVG_UI.mistake,    textTag: '?',    labelEn: 'Mistake',    labelTh: 'เดินพลาด',          color: '#e58f2a', css: 'bg-mistake' },
+      { key: 'Miss',       iconHtml: SVG_UI.cross,      textTag: 'Miss', labelEn: 'Miss',       labelTh: 'พลาดโอกาส',        color: '#ff7769', css: 'bg-miss' },
+      { key: 'Blunder',    iconHtml: SVG_UI.blunder,    textTag: '??',   labelEn: 'Blunder',    labelTh: 'พลาดร้ายแรง',       color: '#fa412d', css: 'bg-blunder' }
     ];
     const CLS_MAP = Object.fromEntries(CLASSIFICATIONS.map(c => [c.key, c]));
 
     /* =========================================================================
-       3. BUILT-IN OPENING BOOK (FEN TRANSPOSITION + ECO DICTIONARY)
+       3. EXPANDED OPENING BOOK (170+ ECO VARIATIONS + TRANSPOSITION MAP)
        ========================================================================= */
     const OPENING_LINES = [
+      // King's Pawn (1. e4) General & Asymmetric
       ['e4', 'B00', "King's Pawn Opening"],
       ['e4 e5', 'C20', 'Open Game'],
       ['e4 e5 d4', 'C21', 'Center Game'],
       ['e4 e5 d4 exd4', 'C21', 'Center Game Accepted'],
       ['e4 e5 d4 exd4 Qxd4 Nc6', 'C22', 'Center Game: Normal Variation'],
+      ['e4 e5 d4 exd4 Qxd4 Nc6 Qe3', 'C22', 'Center Game: Paulsen Attack'],
+      ['e4 e5 d4 exd4 c3', 'C21', 'Danish Gambit'],
       ['e4 e5 d4 Nc6', 'B00', 'Nimzowitsch Defense: Kennedy Variation'],
       ['e4 Nc6', 'B00', 'Nimzowitsch Defense'],
+      ['e4 Nc6 d4 d5', 'B00', 'Nimzowitsch Defense: Scandinavian Variation'],
       ['e4 Nc6 d4 e5', 'B00', 'Nimzowitsch Defense: Kennedy Variation'],
-      ['e4 e5 Nf3', 'C40', "King's Knight Opening"],
-      ['e4 e5 Nf3 Nc6', 'C44', "King's Knight Opening"],
-      ['e4 e5 Nf3 Nc6 Bc4', 'C50', 'Italian Game'],
-      ['e4 e5 Nf3 Nc6 Bc4 Bc5', 'C50', 'Giuoco Piano'],
-      ['e4 e5 Nf3 Nc6 Bc4 Nf6', 'C55', 'Two Knights Defense'],
-      ['e4 e5 Nf3 Nc6 Bb5', 'C60', 'Ruy Lopez'],
-      ['e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O', 'C84', 'Ruy Lopez: Morphy Defense'],
-      ['e4 e5 Nf3 Nc6 d4 exd4 Nxd4', 'C45', 'Scotch Game'],
-      ['e4 e5 Nf3 Nf6', 'C42', "Petrov's Defense"],
-      ['e4 e5 Nf3 d6', 'C41', 'Philidor Defense'],
+      ['e4 Nc6 Nf3 d6', 'B00', 'Nimzowitsch Defense: Williams Variation'],
+      ['e4 d5', 'B01', 'Scandinavian Defense'],
+      ['e4 d5 exd5', 'B01', 'Scandinavian Defense'],
+      ['e4 d5 exd5 Qxd5', 'B01', 'Scandinavian Defense: Mieses-Kotroc Variation'],
+      ['e4 d5 exd5 Qxd5 Nc3 Qa5', 'B01', 'Scandinavian Defense: Main Line'],
+      ['e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5', 'B01', 'Scandinavian Defense: Classical'],
+      ['e4 d5 exd5 Qxd5 Nc3 Qd6', 'B01', 'Scandinavian Defense: Gubinsky-Melts'],
+      ['e4 d5 exd5 Qxd5 Nc3 Qd8', 'B01', 'Scandinavian Defense: Valencian Variation'],
+      ['e4 d5 exd5 Nf6', 'B01', 'Scandinavian Defense: Modern Variation'],
+      ['e4 d5 exd5 Nf6 d4 Nxd5', 'B01', 'Scandinavian Defense: Marshall Variation'],
+      ['e4 d5 exd5 Nf6 Bb5+ Bd7', 'B01', 'Scandinavian Defense: Modern Check'],
+      ['e4 d5 e5', 'B01', 'Scandinavian Defense: Advance'],
+      ['e4 Nf6', 'B02', "Alekhine's Defense"],
+      ['e4 Nf6 e5 Nd5', 'B03', "Alekhine's Defense: Normal"],
+      ['e4 Nf6 e5 Nd5 d4 d6', 'B03', "Alekhine's Defense: Modern"],
+      ['e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4', 'B03', "Alekhine's Defense: Four Pawns Attack"],
+      ['e4 d6', 'B07', 'Pirc Defense'],
+      ['e4 d6 d4 Nf6 Nc3 g6', 'B07', 'Pirc Defense: Main Line'],
+      ['e4 d6 d4 Nf6 Nc3 g6 f4', 'B09', 'Pirc Defense: Austrian Attack'],
+      ['e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7', 'B08', 'Pirc Defense: Classical System'],
+      ['e4 g6', 'B06', 'Modern Defense'],
+      ['e4 g6 d4 Bg7 Nc3 d6', 'B06', 'Modern Defense: Standard Line'],
+      ['e4 b6', 'B00', "Owen's Defense"],
+      ['e4 a6', 'B00', "St. George Defense"],
+
+      // Italian, Ruy Lopez, Scotch, Petrov, Vienna, King's Gambit (1. e4 e5)
+      ['e4 e5 Qh5', 'C20', 'Wayward Queen Attack'],
+      ['e4 e5 Qh5 Nc6 Bc4 g6 Qf3', 'C20', 'Wayward Queen Attack: Kiddie Counter'],
       ['e4 e5 Bc4', 'C23', "Bishop's Opening"],
+      ['e4 e5 Bc4 Nf6', 'C24', "Bishop's Opening: Berlin Defense"],
+      ['e4 e5 Bc4 Bc5', 'C23', "Bishop's Opening: Boi Variation"],
       ['e4 e5 Nc3', 'C25', 'Vienna Game'],
+      ['e4 e5 Nc3 Nf6', 'C26', 'Vienna Game: Falkbeer Variation'],
+      ['e4 e5 Nc3 Nf6 f4', 'C29', 'Vienna Gambit'],
+      ['e4 e5 Nc3 Nc6', 'C25', 'Vienna Game: Max Lange Defense'],
+      ['e4 e5 Nc3 Nc6 f4', 'C25', 'Vienna Gambit: Hamppe-Muzio'],
       ['e4 e5 f4', 'C30', "King's Gambit"],
+      ['e4 e5 f4 exf4', 'C33', "King's Gambit Accepted"],
+      ['e4 e5 f4 exf4 Nf3 g5', 'C37', "King's Gambit Accepted: Kieseritzky"],
+      ['e4 e5 f4 Bc5', 'C30', "King's Gambit Declined: Classical"],
+      ['e4 e5 f4 d5', 'C31', "King's Gambit Declined: Falkbeer Countergambit"],
+      ['e4 e5 Nf3', 'C40', "King's Knight Opening"],
+      ['e4 e5 Nf3 f5', 'C40', 'Latvian Gambit'],
+      ['e4 e5 Nf3 d5', 'C40', 'Elephant Gambit'],
+      ['e4 e5 Nf3 d6', 'C41', 'Philidor Defense'],
+      ['e4 e5 Nf3 d6 d4 Nf6', 'C41', 'Philidor Defense: Exchange / Improved'],
+      ['e4 e5 Nf3 d6 d4 exd4 Nxd4', 'C41', 'Philidor Defense: Exchange Variation'],
+      ['e4 e5 Nf3 Nf6', 'C42', "Petrov's Defense"],
+      ['e4 e5 Nf3 Nf6 Nxe5', 'C42', "Petrov's Defense: Classical"],
+      ['e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5', 'C42', "Petrov's Defense: Classical Attack"],
+      ['e4 e5 Nf3 Nf6 d4', 'C43', "Petrov's Defense: Steinitz Attack"],
+      ['e4 e5 Nf3 Nc6', 'C44', "King's Knight Opening"],
+      ['e4 e5 Nf3 Nc6 c3', 'C44', 'Ponziani Opening'],
+      ['e4 e5 Nf3 Nc6 d4', 'C44', 'Scotch Game'],
+      ['e4 e5 Nf3 Nc6 d4 exd4 Nxd4', 'C45', 'Scotch Game'],
+      ['e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5', 'C45', 'Scotch Game: Classical Variation'],
+      ['e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6', 'C45', 'Scotch Game: Schmidt Variation'],
+      ['e4 e5 Nf3 Nc6 Nc3 Nf6', 'C47', 'Four Knights Game'],
+      ['e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5', 'C48', 'Four Knights Game: Spanish Variation'],
+      ['e4 e5 Nf3 Nc6 Nc3 Nf6 d4', 'C47', 'Four Knights Game: Scotch'],
+      ['e4 e5 Nf3 Nc6 Bc4', 'C50', 'Italian Game'],
+      ['e4 e5 Nf3 Nc6 Bc4 Bc5', 'C50', 'Italian Game: Giuoco Piano'],
+      ['e4 e5 Nf3 Nc6 Bc4 Bc5 c3', 'C53', 'Italian Game: Giuoco Piano Main Line'],
+      ['e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3', 'C50', 'Italian Game: Giuoco Pianissimo'],
+      ['e4 e5 Nf3 Nc6 Bc4 Bc5 b4', 'C51', 'Italian Game: Evans Gambit'],
+      ['e4 e5 Nf3 Nc6 Bc4 Nf6', 'C55', 'Italian Game: Two Knights Defense'],
+      ['e4 e5 Nf3 Nc6 Bc4 Nf6 d3', 'C55', 'Two Knights Defense: Modern Bishop Opening'],
+      ['e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5', 'C57', 'Two Knights Defense: Knight Attack'],
+      ['e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7', 'C57', 'Italian Game: Fried Liver Attack'],
+      ['e4 e5 Nf3 Nc6 Bb5', 'C60', 'Ruy Lopez'],
+      ['e4 e5 Nf3 Nc6 Bb5 a6', 'C70', 'Ruy Lopez: Morphy Defense'],
+      ['e4 e5 Nf3 Nc6 Bb5 a6 Bxc6', 'C68', 'Ruy Lopez: Exchange Variation'],
+      ['e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O', 'C84', 'Ruy Lopez: Closed'],
+      ['e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O', 'C92', 'Ruy Lopez: Closed Main Line'],
+      ['e4 e5 Nf3 Nc6 Bb5 Nf6', 'C65', 'Ruy Lopez: Berlin Defense'],
+      ['e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4', 'C67', 'Ruy Lopez: Berlin Defense Open'],
+      ['e4 e5 Nf3 Nc6 Bb5 f5', 'C63', 'Ruy Lopez: Schliemann Defense'],
+
+      // Sicilian Defense (1. e4 c5)
       ['e4 c5', 'B20', 'Sicilian Defense'],
+      ['e4 c5 Nc3', 'B23', 'Sicilian Defense: Closed'],
+      ['e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7', 'B25', 'Sicilian Defense: Closed Fianchetto'],
+      ['e4 c5 c3', 'B22', 'Sicilian Defense: Alapin Variation'],
+      ['e4 c5 c3 d5', 'B22', 'Sicilian Defense: Alapin (2... d5)'],
+      ['e4 c5 c3 Nf6', 'B22', 'Sicilian Defense: Alapin (2... Nf6)'],
+      ['e4 c5 d4 cxd4 c3', 'B21', 'Sicilian Defense: Smith-Morra Gambit'],
+      ['e4 c5 f4', 'B21', 'Sicilian Defense: McDonnell Attack'],
       ['e4 c5 Nf3', 'B27', 'Sicilian Defense'],
-      ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3', 'B56', 'Sicilian Defense: Open'],
+      ['e4 c5 Nf3 Nc6', 'B30', 'Sicilian Defense: Old Sicilian'],
+      ['e4 c5 Nf3 Nc6 Bb5', 'B30', 'Sicilian Defense: Rossolimo Variation'],
       ['e4 c5 Nf3 Nc6 d4 cxd4 Nxd4', 'B32', 'Sicilian Defense: Open'],
-      ['e4 c5 Nf3 e6 d4 cxd4 Nxd4', 'B40', 'Sicilian Defense: French Variation'],
-      ['e4 c5 Nc3', 'B23', 'Closed Sicilian'],
-      ['e4 c5 c3', 'B22', 'Sicilian Alapin'],
+      ['e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6', 'B35', 'Sicilian Defense: Accelerated Dragon'],
+      ['e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5', 'B33', 'Sicilian Defense: Sveshnikov Variation'],
+      ['e4 c5 Nf3 e6', 'B40', 'Sicilian Defense: French Variation'],
+      ['e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6', 'B42', 'Sicilian Defense: Kan Variation'],
+      ['e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6', 'B45', 'Sicilian Defense: Taimanov Variation'],
+      ['e4 c5 Nf3 d6', 'B50', 'Sicilian Defense'],
+      ['e4 c5 Nf3 d6 Bb5+', 'B52', 'Sicilian Defense: Canal-Sokolsky Attack'],
+      ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3', 'B56', 'Sicilian Defense: Open'],
+      ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6', 'B90', 'Sicilian Defense: Najdorf Variation'],
+      ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6', 'B96', 'Sicilian Defense: Najdorf Main Line'],
+      ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6', 'B70', 'Sicilian Defense: Dragon Variation'],
+      ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2', 'B76', 'Sicilian Dragon: Yugoslav Attack'],
+      ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6', 'B80', 'Sicilian Defense: Scheveningen'],
+      ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6', 'B56', 'Sicilian Defense: Classical'],
+
+      // French & Caro-Kann (1. e4 e6 / 1. e4 c6)
       ['e4 e6', 'C00', 'French Defense'],
       ['e4 e6 d4 d5', 'C00', 'French Defense'],
-      ['e4 e6 d4 d5 Nc3', 'C10', 'French Defense: Classical'],
+      ['e4 e6 d4 d5 exd5 exd5', 'C01', 'French Defense: Exchange Variation'],
+      ['e4 e6 d4 d5 e5', 'C02', 'French Defense: Advance Variation'],
+      ['e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3', 'C02', 'French Defense: Advance Main Line'],
+      ['e4 e6 d4 d5 Nd2', 'C03', 'French Defense: Tarrasch Variation'],
+      ['e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7', 'C05', 'French Defense: Tarrasch Closed'],
+      ['e4 e6 d4 d5 Nc3', 'C10', 'French Defense: Paulsen Variation'],
+      ['e4 e6 d4 d5 Nc3 Nf6', 'C11', 'French Defense: Classical'],
+      ['e4 e6 d4 d5 Nc3 Bb4', 'C15', 'French Defense: Winawer Variation'],
       ['e4 c6', 'B10', 'Caro-Kann Defense'],
       ['e4 c6 d4 d5', 'B12', 'Caro-Kann Defense'],
-      ['e4 d5', 'B01', 'Scandinavian Defense'],
-      ['e4 d6', 'B07', 'Pirc Defense'],
-      ['e4 g6', 'B06', 'Modern Defense'],
-      ['e4 Nf6', 'B02', "Alekhine's Defense"],
+      ['e4 c6 d4 d5 e5', 'B12', 'Caro-Kann Defense: Advance Variation'],
+      ['e4 c6 d4 d5 e5 Bf5', 'B12', 'Caro-Kann Defense: Advance Short Variation'],
+      ['e4 c6 d4 d5 exd5 cxd5', 'B13', 'Caro-Kann Defense: Exchange Variation'],
+      ['e4 c6 d4 d5 exd5 cxd5 c4', 'B14', 'Caro-Kann Defense: Panov Attack'],
+      ['e4 c6 d4 d5 Nc3 dxe4 Nxe4', 'B15', 'Caro-Kann Defense: Main Line'],
+      ['e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5', 'B18', 'Caro-Kann Defense: Classical'],
+      ['e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7', 'B17', 'Caro-Kann Defense: Karpov Variation'],
+      ['e4 c6 d4 d5 f3', 'B12', 'Caro-Kann Defense: Fantasy Variation'],
+
+      // Queen's Pawn Openings (1. d4)
       ['d4', 'A40', "Queen's Pawn Opening"],
       ['d4 d5', 'D00', "Queen's Pawn Game"],
-      ['d4 d5 c4', 'D06', "Queen's Gambit"],
-      ['d4 d5 c4 e6', 'D30', "Queen's Gambit Declined"],
-      ['d4 d5 c4 c6', 'D10', 'Slav Defense'],
       ['d4 d5 Bf4', 'D00', 'London System'],
+      ['d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2', 'D02', 'London System: Main Line'],
+      ['d4 d5 Nf3 Nf6 Bf4', 'D02', 'London System'],
+      ['d4 d5 Nf3 Nf6 e3', 'D05', 'Colle System'],
+      ['d4 d5 e4', 'D00', 'Blackmar-Diemer Gambit'],
+      ['d4 d5 c4', 'D06', "Queen's Gambit"],
+      ['d4 d5 c4 dxc4', 'D20', "Queen's Gambit Accepted"],
+      ['d4 d5 c4 dxc4 Nf3 Nf6 e3', 'D26', "Queen's Gambit Accepted: Classical"],
+      ['d4 d5 c4 e5', 'D08', 'Albin Countergambit'],
+      ['d4 d5 c4 c6', 'D10', 'Slav Defense'],
+      ['d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4', 'D15', 'Slav Defense: Main Line'],
+      ['d4 d5 c4 e6', 'D30', "Queen's Gambit Declined"],
+      ['d4 d5 c4 e6 Nc3 Nf6', 'D35', "Queen's Gambit Declined"],
+      ['d4 d5 c4 e6 Nc3 Nf6 Bg5', 'D50', "Queen's Gambit Declined: Modern"],
+      ['d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3', 'D63', "Queen's Gambit Declined: Orthodox"],
+      ['d4 d5 c4 e6 Nf3 Nf6 Nc3 c6', 'D43', 'Semi-Slav Defense'],
       ['d4 Nf6', 'A45', 'Indian Defense'],
+      ['d4 Nf6 Bg5', 'A45', 'Trompowsky Attack'],
+      ['d4 Nf6 Nf3 g6', 'A48', 'London / Torre Attack'],
+      ['d4 Nf6 c4', 'A50', 'Indian Defense'],
+      ['d4 Nf6 c4 e5', 'A52', 'Budapest Gambit'],
+      ['d4 Nf6 c4 c5 d5', 'A60', 'Benoni Defense'],
+      ['d4 Nf6 c4 c5 d5 b5', 'A57', 'Benko Gambit'],
       ['d4 Nf6 c4 e6', 'E00', 'Indian Defense'],
+      ['d4 Nf6 c4 e6 g3 d5 Bg2', 'E04', 'Catalan Opening'],
+      ['d4 Nf6 c4 e6 Nc3 Bb4', 'E20', 'Nimzo-Indian Defense'],
+      ['d4 Nf6 c4 e6 Nf3 b6', 'E12', "Queen's Indian Defense"],
+      ['d4 Nf6 c4 g6 Nc3 d5', 'D85', 'Grunfeld Defense'],
       ['d4 Nf6 c4 g6 Nc3 Bg7', 'E60', "King's Indian Defense"],
+      ['d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5', 'E90', "King's Indian Defense: Classical"],
+      ['d4 f5', 'A80', 'Dutch Defense'],
+      ['d4 f5 g3 Nf6 Bg2 e6', 'A90', 'Dutch Defense: Classical'],
+
+      // Flank Openings (1. c4, 1. Nf3, 1. f4, 1. b3)
       ['c4', 'A10', 'English Opening'],
-      ['Nf3', 'A04', 'Reti Opening']
+      ['c4 e5', 'A20', 'English Opening: Reversed Sicilian'],
+      ['c4 e5 Nc3 Nf6', 'A28', 'English Opening: Four Knights'],
+      ['c4 c5', 'A30', 'English Opening: Symmetrical'],
+      ['c4 Nf6', 'A15', 'English Opening: Anglo-Indian'],
+      ['Nf3', 'A04', 'Reti Opening'],
+      ['Nf3 d5 c4', 'A09', 'Reti Opening: Advance'],
+      ['Nf3 d5 g3', 'A07', "King's Indian Attack"],
+      ['f4', 'A02', "Bird's Opening"],
+      ['b3', 'A01', "Nimzo-Larsen Attack"]
     ];
 
     const ECO_PREFIX_NAMES = {
-      A00: 'Irregular Opening', A04: 'Reti Opening', A10: 'English Opening',
-      A40: "Queen's Pawn Opening", A45: 'Indian Defense', B00: "King's Pawn / Nimzowitsch Defense",
-      B01: 'Scandinavian Defense', B07: 'Pirc Defense', B10: 'Caro-Kann Defense',
-      B20: 'Sicilian Defense', C00: 'French Defense', C20: "King's Pawn Game",
-      C21: 'Center Game', C40: "King's Knight Opening", C44: 'Scotch / Open Game',
-      C50: 'Italian Game', C60: 'Ruy Lopez', D00: "Queen's Pawn Game",
-      D06: "Queen's Gambit", D10: 'Slav Defense', D30: "Queen's Gambit Declined",
-      E00: 'Indian Defense', E60: "King's Indian Defense"
+      A00: 'Irregular Opening', A01: 'Nimzo-Larsen Attack', A02: "Bird's Opening", A04: 'Reti Opening',
+      A10: 'English Opening', A20: 'English Opening', A30: 'Symmetrical English', A40: "Queen's Pawn Opening",
+      A45: 'Indian Defense', A50: 'Indian Defense', A60: 'Benoni Defense', A80: 'Dutch Defense',
+      B00: "King's Pawn / Nimzowitsch Defense", B01: 'Scandinavian Defense', B02: "Alekhine's Defense",
+      B06: 'Modern Defense', B07: 'Pirc Defense', B10: 'Caro-Kann Defense', B12: 'Caro-Kann Defense',
+      B20: 'Sicilian Defense', B22: 'Sicilian Alapin', B30: 'Sicilian Defense', B50: 'Sicilian Defense',
+      B70: 'Sicilian Dragon', B90: 'Sicilian Najdorf', C00: 'French Defense', C02: 'French Advance',
+      C10: 'French Classical', C15: 'French Winawer', C20: "King's Pawn Game", C21: 'Center Game',
+      C23: "Bishop's Opening", C25: 'Vienna Game', C30: "King's Gambit", C40: "King's Knight Opening",
+      C41: 'Philidor Defense', C42: "Petrov's Defense", C44: 'Scotch / Open Game', C45: 'Scotch Game',
+      C47: 'Four Knights Game', C50: 'Italian Game', C55: 'Two Knights Defense', C60: 'Ruy Lopez',
+      C70: 'Ruy Lopez: Morphy', C84: 'Ruy Lopez: Closed', D00: "Queen's Pawn / London System",
+      D06: "Queen's Gambit", D10: 'Slav Defense', D20: "Queen's Gambit Accepted",
+      D30: "Queen's Gambit Declined", D85: 'Grunfeld Defense', E00: 'Catalan / Indian Defense',
+      E20: 'Nimzo-Indian Defense', E60: "King's Indian Defense"
     };
 
     const BOOK_FEN_MAP = new Map();
@@ -2799,9 +3329,16 @@
       if (typeof Chess === 'undefined') return;
       for (const [line, eco, name] of OPENING_LINES) {
         const c = new Chess();
-        for (const t of line.split(/\s+/)) {
-          if (!c.move(t)) break;
-          BOOK_FEN_MAP.set(normFenKey(c.fen()), { eco, name });
+        const tokens = line.split(/\s+/);
+        for (let idx = 0; idx < tokens.length; idx++) {
+          if (!c.move(tokens[idx])) break;
+          const k = normFenKey(c.fen());
+          const depthLen = idx + 1;
+          const prev = BOOK_FEN_MAP.get(k);
+          // Keep the most specific opening name matched along this path depth
+          if (!prev || depthLen >= prev.depth) {
+            BOOK_FEN_MAP.set(k, { eco, name, depth: depthLen });
+          }
         }
       }
     }
@@ -3224,7 +3761,8 @@
           const line = typeof ev.data === 'string' ? ev.data : String(ev.data || '');
           if (!settled) {
             if (line === 'uciok') {
-              worker.postMessage('setoption name Hash value 16');
+              const hashMb = window.innerWidth <= 900 ? 16 : 32;
+              worker.postMessage('setoption name Hash value ' + hashMb);
               worker.postMessage('setoption name Skill Level value 20');
               worker.postMessage('setoption name MultiPV value ' + multiPvCount);
               worker.postMessage('isready');
@@ -3257,10 +3795,14 @@
                           if (onDepthProgress && mpv === 1) onDepthProgress(curD, pvs[1]);
                         }
                       } else if (msg.startsWith('bestmove ')) {
-                        const bm = msg.split(/\s+/)[1] || '';
+                        let bm = msg.split(/\s+/)[1] || '';
+                        if (bm === '(none)') bm = '';
+                        if (pvs[1] && pvs[1].uci && pvs[1].depth >= depth - 1 && bm && bm !== pvs[1].uci) {
+                          bm = pvs[1].uci;
+                        }
                         lineHandler = null;
                         res({
-                          bestMove: bm === '(none)' ? '' : bm,
+                          bestMove: bm,
                           pv1: pvs[1] || { depth, cp: 0, mate: null, uci: bm, pv: bm ? [bm] : [] },
                           pv2: pvs[2] || null,
                           pv3: pvs[3] || null
@@ -3549,7 +4091,7 @@
     }
 
     /* =========================================================================
-       7. TACTICAL & POSITIONAL "WHY THIS MOVE IS BEST" REASONING ENGINE
+       7. DEEP BOARD-AWARE TACTICAL & POSITIONAL GRANDMASTER COACH ENGINE
        ========================================================================= */
     const PIECE_VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
     const PIECE_NAME_TH = {
@@ -3627,6 +4169,108 @@
       }
     }
 
+    function findHangingOrProfitableCaptures(fen) {
+      const results = [];
+      try {
+        const c = new Chess(fen);
+        const caps = c.moves({ verbose: true }).filter(m => m.captured);
+        for (const cap of caps) {
+          const vVal = PIECE_VAL[cap.captured] || 0;
+          const aVal = PIECE_VAL[cap.piece] || 0;
+          const after = new Chess(fen);
+          after.move(cap);
+          const recaps = after.moves({ verbose: true }).filter(r => r.to === cap.to);
+          const undefended = recaps.length === 0;
+          const profit = undefended ? vVal : (vVal - aVal);
+          if (undefended || profit >= 2) {
+            results.push({ cap, undefended, profit, victimVal: vVal });
+          }
+        }
+        results.sort((a, b) => b.profit - a.profit || b.victimVal - a.victimVal);
+      } catch (_) {}
+      return results;
+    }
+
+    function detectPinAlongRays(chessObj, movedSq, moverColor) {
+      try {
+        const grid = chessObj.board();
+        const piece = chessObj.get(movedSq);
+        if (!piece || !['b', 'r', 'q'].includes(piece.type)) return null;
+        const dirs = [];
+        if (piece.type === 'b' || piece.type === 'q') dirs.push([1, 1], [1, -1], [-1, 1], [-1, -1]);
+        if (piece.type === 'r' || piece.type === 'q') dirs.push([1, 0], [-1, 0], [0, 1], [0, -1]);
+        const c0 = movedSq.charCodeAt(0) - 97;
+        const r0 = 8 - parseInt(movedSq[1], 10);
+        const oppColor = moverColor === 'w' ? 'b' : 'w';
+
+        for (const [dr, dc] of dirs) {
+          let first = null;
+          let r = r0 + dr;
+          let c = c0 + dc;
+          while (r >= 0 && r < 8 && c >= 0 && c < 8) {
+            const p = grid[r][c];
+            if (p) {
+              const sq = FILES[c] + RANKS[r];
+              if (!first) {
+                if (p.color !== oppColor) break;
+                first = { type: p.type, sq };
+              } else {
+                if (p.color === oppColor && (p.type === 'k' || (p.type === 'q' && (PIECE_VAL[first.type] || 0) < 9))) {
+                  return { pinnedType: first.type, pinnedSq: first.sq, behindType: p.type, behindSq: sq };
+                }
+                break;
+              }
+            }
+            r += dr;
+            c += dc;
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function simulateNetMaterialShift(fenStart, uciList, perspectiveColor, maxPlies = 3) {
+      try {
+        if (!uciList || !uciList.length) return 0;
+        const sim = new Chess(fenStart);
+        const startMat = getMaterialBalanceForColor(fenStart, perspectiveColor);
+        let ok = 0;
+        for (let k = 0; k < Math.min(maxPlies, uciList.length); k++) {
+          const u = uciList[k];
+          if (!u || u.length < 4) break;
+          if (!sim.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || undefined })) break;
+          ok++;
+        }
+        return ok > 0 ? (getMaterialBalanceForColor(sim.fen(), perspectiveColor) - startMat) : 0;
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    function isPassedPawnMove(chessAfter, mv) {
+      if (!mv || mv.piece !== 'p') return false;
+      const grid = chessAfter.board();
+      const destFile = mv.to.charCodeAt(0) - 97;
+      const destRankIdx = 8 - parseInt(mv.to[1], 10);
+      const oppColor = mv.color === 'w' ? 'b' : 'w';
+      for (let df = -1; df <= 1; df++) {
+        const f = destFile + df;
+        if (f < 0 || f > 7) continue;
+        if (mv.color === 'w') {
+          for (let r = 0; r < destRankIdx; r++) {
+            const p = grid[r][f];
+            if (p && p.type === 'p' && p.color === oppColor) return false;
+          }
+        } else {
+          for (let r = destRankIdx + 1; r < 8; r++) {
+            const p = grid[r][f];
+            if (p && p.type === 'p' && p.color === oppColor) return false;
+          }
+        }
+      }
+      return true;
+    }
+
     function explainWhyBestMoveWorks(fenBefore, bestUci, pv1, pv2, playedMoveObj, postEval) {
       if (!bestUci || bestUci.length < 4) {
         return 'เป็นตำแหน่งที่จบเกมหรือไม่มีตาเดินตามกติกาเพิ่มเติม';
@@ -3644,15 +4288,15 @@
         const afterBestFen = pre.fen();
         const reasons = [];
 
-        // 1. Immediate checkmate or forced checkmate sequence
+        // 1. Immediate checkmate or forced mate
         if (pre.in_checkmate()) {
           return `${bestMv.san} เป็นตารุกฆาตจบเกมทันที! คิงฝ่ายตรงข้ามถูกโจมตีโดยไม่มีช่องหลบและไม่มีหมากเข้ามาขวางหรือกินตัวรุกได้`;
         }
         if (pv1 && pv1.mate !== null && pv1.mate > 0) {
-          reasons.push(`สร้างลำดับบังคับรุกฆาตใน ${pv1.mate} ตา โดยบีบพื้นที่หนีของคิงฝ่ายตรงข้ามจนไม่สามารถป้องกันได้`);
+          reasons.push(`เปิดลำดับบังคับรุกฆาตใน ${pv1.mate} ตา บีบช่องหนีของคิงคู่แข่งจนไร้ทางแก้`);
         }
 
-        // 2. Inspect opponent threats BEFORE our move (parrying mate or rescuing hanging piece)
+        // 2. Defend mate threat or rescue threatened piece
         try {
           const oppPre = new Chess(flipFenActiveTurn(fenBefore));
           const oppThreats = oppPre.moves({ verbose: true });
@@ -3662,32 +4306,47 @@
           } else {
             const threatenedAtOrigin = oppThreats.filter(m => m.to === bestMv.from && m.captured);
             if (threatenedAtOrigin.length > 0 && PIECE_VAL[bestMv.piece] >= 3) {
-              reasons.push(`นำ${PIECE_NAME_TH[bestMv.piece]}ออกจากช่อง ${bestMv.from} ที่กำลังถูกขู่กิน ไปยังตำแหน่งที่ปลอดภัยและยังทำงานได้ดี`);
+              reasons.push(`ถอน${PIECE_NAME_TH[bestMv.piece]}ออกจากช่อง ${bestMv.from} ที่กำลังถูกขู่กิน ไปยังตำแหน่งที่ปลอดภัยและยังคุมพื้นที่ต่อ`);
             }
           }
         } catch (_) {}
 
-        // 3. Direct material gain (undefended capture or winning exchange)
+        // 3. Direct capture / 7th-rank raid / Simplification trade
         const oppRepliesAfterBest = pre.moves({ verbose: true });
         if (bestMv.captured) {
           const capVal = PIECE_VAL[bestMv.captured] || 0;
           const moverVal = PIECE_VAL[bestMv.piece] || 0;
           const canRecapture = oppRepliesAfterBest.some(r => r.to === bestMv.to);
+          const oppMateAfter = pre.in_check() || (pv1 && pv1.mate > 0);
           if (!canRecapture) {
-            reasons.push(`กิน${PIECE_NAME_TH[bestMv.captured]}ที่ไม่มีตัวผูกป้องกันบนช่อง ${bestMv.to} ได้ฟรี (+${capVal} แต้ม)`);
+            reasons.push(`เก็บกิน${PIECE_NAME_TH[bestMv.captured]}ที่ไม่มีตัวผูกป้องกันที่ช่อง ${bestMv.to} ได้ฟรี (+${capVal} แต้ม)`);
           } else if (capVal > moverVal) {
-            reasons.push(`ใช้${PIECE_NAME_TH[bestMv.piece]}กินแลก${PIECE_NAME_TH[bestMv.captured]}ที่ช่อง ${bestMv.to} ได้กำไรค่าหมากชัดเจน (+${capVal - moverVal} แต้ม)`);
+            reasons.push(`ใช้${PIECE_NAME_TH[bestMv.piece]}กินแลก${PIECE_NAME_TH[bestMv.captured]}ที่ ${bestMv.to} ได้กำไรค่าหมากชัดเจน (+${capVal - moverVal} แต้ม)`);
           } else if (capVal === moverVal && capVal >= 3) {
-            reasons.push(`แลก${PIECE_NAME_TH[bestMv.captured]}ที่ช่อง ${bestMv.to} เพื่อลดตัวหมากโจมตีสำคัญของคู่แข่งและรักษาจังหวะนำ`);
+            const matDiff = getMaterialBalanceForColor(fenBefore, mover);
+            if (matDiff >= 2) {
+              reasons.push(`แลก${PIECE_NAME_TH[bestMv.captured]}ที่ ${bestMv.to} เพื่อลดกำลังบุกของฝ่ายตรงข้ามขณะที่เราเป็นต่อด้านจำนวนหมาก`);
+            } else {
+              reasons.push(`กินแลก${PIECE_NAME_TH[bestMv.captured]}ที่ ${bestMv.to} เพื่อเปิดแนวรุกและรักษาจังหวะคุมเกม`);
+            }
+          } else if (oppMateAfter && capVal === 1 && (bestMv.to[1] === '7' || bestMv.to[1] === '2')) {
+            reasons.push(`กวาดเบี้ยแถววิกฤตหน้าคิงที่ ${bestMv.to} เพื่อทลายป้อมคิงและสร้างภัยคุกคามรุกฆาต`);
           }
         }
 
-        // 4. Promotion
+        // 4. Promotion / Passed Pawn Push
         if (bestMv.promotion) {
-          reasons.push(`เลื่อนขั้นเบี้ยเป็น${PIECE_NAME_TH[bestMv.promotion]} เพิ่มอำนาจการบุกอย่างเด็ดขาด`);
+          reasons.push(`เลื่อนขั้นเบี้ยเป็น${PIECE_NAME_TH[bestMv.promotion]} สร้างกำลังหมากชี้ขาดชัยชนะ`);
+        } else if (isPassedPawnMove(pre, bestMv) && ((mover === 'w' && parseInt(bestMv.to[1], 10) >= 5) || (mover === 'b' && parseInt(bestMv.to[1], 10) <= 4))) {
+          reasons.push(`ดันเบี้ยผ่าน (Passed Pawn) ไปยังช่อง ${bestMv.to} กดดันให้คู่แข่งต้องส่งหมากใหญ่มาคอยสกัดการขึ้นควีน`);
         }
 
-        // 5. Fork / Double Attack check from destination square
+        // 5. Fork / Pin detection
+        const pinInfo = detectPinAlongRays(pre, bestMv.to, mover);
+        if (pinInfo) {
+          reasons.push(`ตรึง (Pin) ${PIECE_NAME_TH[pinInfo.pinnedType]}ที่ ${pinInfo.pinnedSq} ติดกับ${PIECE_NAME_TH[pinInfo.behindType]}ที่ ${pinInfo.behindSq} จนขยับลำบาก`);
+        }
+
         try {
           const ourFollowUp = new Chess(flipFenActiveTurn(afterBestFen));
           const attacksFromNewSq = ourFollowUp.moves({ verbose: true }).filter(m => m.from === bestMv.to && m.captured);
@@ -3695,39 +4354,26 @@
           if (pre.in_check()) highValueTargets.push('คิง');
           for (const atk of attacksFromNewSq) {
             const v = PIECE_VAL[atk.captured] || 0;
-            if (v >= 3) {
-              highValueTargets.push(`${PIECE_NAME_TH[atk.captured]}ที่ ${atk.to}`);
-            }
+            if (v >= 3) highValueTargets.push(`${PIECE_NAME_TH[atk.captured]}ที่ ${atk.to}`);
           }
           if (highValueTargets.length >= 2) {
             reasons.push(`สร้างจังหวะโจมตีสองทาง (Fork) ขู่ทั้ง${highValueTargets.slice(0, 2).join(' และ ')} พร้อมกัน`);
-          } else if (highValueTargets.length === 1 && !pre.in_check() && !bestMv.captured) {
-            reasons.push(`เดินเข้ากดดันโจมตี${highValueTargets[0]} ของฝ่ายตรงข้ามโดยตรง`);
+          } else if (highValueTargets.length === 1 && !pre.in_check() && !bestMv.captured && !pinInfo) {
+            reasons.push(`วาง${PIECE_NAME_TH[bestMv.piece]}เข้ากดดัน${highValueTargets[0]} ของคู่แข่งโดยตรง`);
           }
         } catch (_) {}
 
-        // 6. Tactical gain across 3-ply PV (pins, skewers, discovered attacks)
+        // 6. 3-ply Tactical gain along PV1
         if (pv1 && pv1.pv && pv1.pv.length >= 3 && !bestMv.captured) {
-          try {
-            const sim = new Chess(fenBefore);
-            const matStart = getMaterialBalanceForColor(fenBefore, mover);
-            let stepsOk = 0;
-            for (let k = 0; k < Math.min(3, pv1.pv.length); k++) {
-              const u = pv1.pv[k];
-              if (sim.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || undefined })) stepsOk++;
-            }
-            if (stepsOk >= 3) {
-              const matEnd = getMaterialBalanceForColor(sim.fen(), mover);
-              if (matEnd - matStart >= 2) {
-                reasons.push('วางกับดักเชิงแท็กติก (เช่น การตรึงหรือเสียบแนวหมาก) ที่บังคับชิงความได้เปรียบด้านกำลังหมากในตาต่อเนื่อง');
-              }
-            }
-          } catch (_) {}
+          const netShift = simulateNetMaterialShift(fenBefore, pv1.pv, mover, 3);
+          if (netShift >= 2) {
+            reasons.push(`เปิดแนวแท็กติกต่อเนื่องที่บังคับได้กำไรหมาก (+${netShift} แต้ม) ในจังหวะถัดไป`);
+          }
         }
 
-        // 7. Positional & Strategic Principles (Castling, Open File, Center, Check Tempo)
+        // 7. Castling, Open File Rook, Check Tempo, Central Control
         if (bestMv.flags && (bestMv.flags.includes('k') || bestMv.flags.includes('q'))) {
-          reasons.push('นำคิงเข้าป้อมสู่เขตปลอดภัย พร้อมดึงเรือออกมาร่วมควบคุมแถวกลางกระดาน');
+          reasons.push('นำคิงเข้าป้อมปราการปลอดภัย พร้อมเชื่อมต่อเรือเข้าสู่แนวกลางกระดาน');
         } else if (bestMv.piece === 'r' && !bestMv.captured) {
           const destFile = bestMv.to[0];
           const boardGrid = pre.board();
@@ -3738,41 +4384,39 @@
             if (p && p.type === 'p' && p.color === mover) ownPawnOnFile = true;
           }
           if (!ownPawnOnFile) {
-            reasons.push(`ส่งเรือเข้ายึดครองแถวตั้งเปิด (${destFile}-file) เพื่อควบคุมแนวลึกและกดดันแดนหลังของคู่แข่ง`);
+            reasons.push(`ส่งเรือเข้ายึดแถวตั้งเปิด (${destFile}-file) คุมแนวลึกและกดดันแดนหลังคู่แข่ง`);
           }
         }
 
         if (pre.in_check() && !(pv1 && pv1.mate > 0)) {
-          reasons.push('เป็นการรุกคิงเพื่อชิงจังหวะบังคับ (Tempo) บีบให้ฝ่ายตรงข้ามต้องเสียตาเดินแก้การรุกก่อน');
+          reasons.push('รุกคิงเพื่อชิงจังหวะบังคับ (Tempo) ไม่ให้ฝ่ายตรงข้ามได้จัดรูปเกมตอบโต้');
         }
 
         if (reasons.length === 0) {
           const centerSquares = new Set(['d4', 'e4', 'd5', 'e5', 'c4', 'f4', 'c5', 'f5', 'c3', 'f3', 'c6', 'f6']);
           if (centerSquares.has(bestMv.to) && (bestMv.piece === 'n' || bestMv.piece === 'b' || bestMv.piece === 'p')) {
-            reasons.push(`พัฒนา${PIECE_NAME_TH[bestMv.piece]}เข้าควบคุมจุดยุทธศาสตร์กลางกระดานที่ช่อง ${bestMv.to} เพิ่มพื้นที่และประสานงานหมาก`);
+            reasons.push(`พัฒนา${PIECE_NAME_TH[bestMv.piece]}เข้าควบคุมจุดยุทธศาสตร์กลางกระดานที่ช่อง ${bestMv.to} เพิ่มพื้นที่และเชื่อมต่อกำลังหมาก`);
           } else {
-            reasons.push(`${bestMv.san} ช่วยจัดวางตำแหน่งหมากให้รัดกุม รักษาโครงสร้างและไม่เปิดจุดอ่อนให้คู่แข่งโจมตีสวนกลับ`);
+            reasons.push(`เดิน ${bestMv.san} เพื่อจัดวาง${PIECE_NAME_TH[bestMv.piece]}สู่ช่อง ${bestMv.to} เสริมสมดุลโครงสร้างและเตรียมแผนรุกต่อ`);
           }
         }
 
-        // 8. If player played a different suboptimal move, explain what opponent reply punished their actual move!
         if (playedMoveObj && (playedMoveObj.from + playedMoveObj.to !== bestUci.slice(0, 4)) && postEval?.pv1?.uci) {
           const postChess = new Chess(fenBefore);
           postChess.move(playedMoveObj);
           const punishSan = uciToSan(postChess.fen(), postEval.pv1.uci);
           if (punishSan) {
-            reasons.push(`(ต่างจาก ${playedMoveObj.san} ซึ่งเปิดโอกาสให้ฝ่ายตรงข้ามตอบโต้ด้วย ${punishSan})`);
+            reasons.push(`(ต่างจาก ${playedMoveObj.san} ที่เปิดโอกาสให้คู่แข่งลงโทษด้วย ${punishSan})`);
           }
         }
 
-        // 9. Highlight MultiPV superiority when #1 is far ahead of #2
         if (pv1 && pv2) {
           const w1 = winProbFromMoverPerspective(pv1.cp, pv1.mate);
           const w2 = winProbFromMoverPerspective(pv2.cp, pv2.mate);
           const gap = w1 - w2;
           const pv2San = uciToSan(fenBefore, pv2.uci);
-          if (gap >= 15 && pv2San) {
-            reasons.push(`เหนือกว่าทางเลือกรองอย่าง ${pv2San} อย่างชัดเจน (+${gap.toFixed(0)}% โอกาสชนะ)`);
+          if (gap >= 14 && pv2San) {
+            reasons.push(`เหนือกว่าทางเลือกรองอย่าง ${pv2San} อย่างเด่นชัด (+${gap.toFixed(0)}% โอกาสชนะ)`);
           }
         }
 
@@ -3780,6 +4424,156 @@
       } catch (_) {
         return 'เป็นตาเดินที่ให้ค่าประเมินและโอกาสชนะสูงสุดจากการคำนวณของ Stockfish';
       }
+    }
+
+    function buildCoachCommentary({ fenBefore, fenAfter, moveObj, plyIndex, bestUci, bestSan, pv1, pv2, postEval, clsKey, clsMeta, winLoss, pvGap, bookHit, cpLoss }) {
+      const side = moveObj.color;
+      const oppColor = side === 'w' ? 'b' : 'w';
+      const moveNo = Math.floor(plyIndex / 2) + 1 + (side === 'w' ? '.' : '...');
+      const postChess = new Chess(fenAfter);
+      const deliveredMate = postChess.in_checkmate();
+      const oppPv = postEval?.pv1?.pv || [];
+      const oppUci1 = postEval?.bestMove || postEval?.pv1?.uci || '';
+      const oppSan1 = oppUci1 ? uciToSan(fenAfter, oppUci1) : '';
+      let oppMv1 = null;
+      if (oppUci1 && oppUci1.length >= 4) {
+        try {
+          oppMv1 = new Chess(fenAfter).move({
+            from: oppUci1.slice(0, 2),
+            to: oppUci1.slice(2, 4),
+            promotion: oppUci1[4] || undefined
+          });
+        } catch (_) {}
+      }
+
+      const bestUciClean = bestUci || (moveObj.from + moveObj.to + (moveObj.promotion || ''));
+      const whyBest = explainWhyBestMoveWorks(
+        fenBefore,
+        bestUciClean,
+        deliveredMate ? { ...pv1, mate: 1, pv: [bestUciClean] } : pv1,
+        pv2,
+        ['Book', 'Best', 'Brilliant', 'Great'].includes(clsKey) ? null : moveObj,
+        postEval
+      );
+
+      let coachSpeech = '';
+      let bestMoveBoxTitle = '';
+      let bestMoveReason = whyBest;
+      let punishUci = '';
+      let punishPvUci = [];
+      let punishSanLine = '';
+
+      if (deliveredMate) {
+        return {
+          verdictHeadline: `${moveNo} ${moveObj.san} — รุกฆาตจบเกม!`,
+          coachSpeech: `ปิดฉากอย่างเด็ดขาด! ${moveObj.san} โจมตีคิงฝ่ายตรงข้ามโดยไม่มีช่องหนีหรือหมากตัวใดเข้ามาขวางได้`,
+          bestMoveBoxTitle: 'ชัยชนะสมบูรณ์ (Checkmate #):',
+          bestMoveReason: whyBest,
+          punishUci: '',
+          punishPvUci: [],
+          punishSanLine: ''
+        };
+      }
+
+      if (clsKey === 'Book') {
+        const bText = bookHit ? `${bookHit.eco} • ${bookHit.name}` : 'ทฤษฎีมาตรฐาน';
+        return {
+          verdictHeadline: `${moveNo} ${moveObj.san} เป็นตาเดินตามตำรา (Book)`,
+          coachSpeech: `เดินตามทฤษฎีเปิดเกม ${bText} ช่วยพัฒนาหมากและชิงพื้นที่กลางกระดานอย่างเป็นระบบในช่วงต้นเกม`,
+          bestMoveBoxTitle: 'หลักการเปิดเกม:',
+          bestMoveReason: whyBest,
+          punishUci: '',
+          punishPvUci: [],
+          punishSanLine: ''
+        };
+      }
+
+      const preBestChess = new Chess(fenBefore);
+      let bestMv = null;
+      try {
+        bestMv = preBestChess.move({
+          from: bestUciClean.slice(0, 2),
+          to: bestUciClean.slice(2, 4),
+          promotion: bestUciClean[4] || undefined
+        });
+      } catch (_) {}
+
+      const pv2San = pv2?.uci ? uciToSan(fenBefore, pv2.uci) : '';
+
+      if (clsKey === 'Brilliant') {
+        coachSpeech = `ตาเดินอัจฉริยะ!! ${moveObj.san} ยอมเสียสละ${PIECE_NAME_TH[moveObj.piece]}ที่ช่อง ${moveObj.to} เพื่อเปิดแนวรุกชี้ขาด หากคู่แข่งรับของสละจะถูกโจมตีสวนกลับทันที`;
+        bestMoveBoxTitle = `เหตุผลที่ ${moveObj.san} ยอดเยี่ยมอัจฉริยะ:`;
+      } else if (clsKey === 'Great') {
+        coachSpeech = `ตาเดินสำคัญระดับคุณภาพ! ${moveObj.san} เป็นตาเดียวที่รักษาสถานการณ์ไว้ได้${pv2San ? ` (ดีกว่าทางเลือกรอง ${pv2San} ถึง +${pvGap.toFixed(0)}% โอกาสชนะ)` : ''}`;
+        bestMoveBoxTitle = `ทำไม ${moveObj.san} จึงเป็นตาเดียวที่ดีเด่น:`;
+      } else if (clsKey === 'Best') {
+        coachSpeech = `${moveObj.san} คือตาเดินอันดับ 1 ที่เฉียบคมที่สุดในตำแหน่งนี้ — ${whyBest.split(' • ')[0]}`;
+        bestMoveBoxTitle = `รายละเอียดแผนของ ${moveObj.san}:`;
+      } else if (clsKey === 'Excellent') {
+        coachSpeech = `${moveObj.san} เป็นตาเดินคุณภาพสูงมาก รักษาสมดุลและความได้เปรียบได้ดีใกล้เคียง ${bestSan}`;
+        bestMoveBoxTitle = `เปรียบเทียบกับตาอันดับ 1 (${bestSan}):`;
+      } else if (clsKey === 'Good') {
+        coachSpeech = `${moveObj.san} เป็นตาที่เล่นได้สมเหตุสมผล ไม่เสียหายหนัก แม้ ${bestSan} จะสร้างแรงกดดันได้คมกว่าเล็กน้อย`;
+        bestMoveBoxTitle = `เหตุผลที่ ${bestSan} แม่นยำกว่า:`;
+      } else {
+        // Error diagnostics (Inaccuracy, Mistake, Miss, Blunder)
+        punishUci = oppUci1;
+        punishPvUci = oppPv.length ? oppPv : (oppUci1 ? [oppUci1] : []);
+        punishSanLine = pvToSanSequence(fenAfter, punishPvUci, plyIndex + 1, 6);
+
+        const netLossOnReply = simulateNetMaterialShift(fenAfter, punishPvUci, oppColor, 3);
+        const isPieceMovedCapturedNext = oppMv1 && oppMv1.captured && oppMv1.to === moveObj.to;
+        const isOtherPieceCapturedNext = oppMv1 && oppMv1.captured && oppMv1.to !== moveObj.to;
+        const missedFreeCapture = bestMv && bestMv.captured && PIECE_VAL[bestMv.captured] >= 3 && !moveObj.captured;
+
+        if (postEval?.pv1?.mate !== null && postEval.pv1.mate > 0) {
+          coachSpeech = `อันตรายร้ายแรง! การเดิน ${moveObj.san} เปิดช่องให้คู่แข่งบังคับรุกฆาตใน ${postEval.pv1.mate} ตา เริ่มจากการเดิน ${oppSan1 || 'รุกต่อเนื่อง'}`;
+        } else if (pv1?.mate !== null && pv1.mate > 0 && clsKey === 'Miss') {
+          coachSpeech = `น่าเสียดาย! คุณมีโอกาสบังคับรุกฆาตใน ${pv1.mate} ตาด้วย ${bestSan} แต่การเดิน ${moveObj.san} ปล่อยให้คิงฝ่ายตรงข้ามรอดพ้นไปได้`;
+        } else if (isPieceMovedCapturedNext && netLossOnReply >= 1) {
+          coachSpeech = `การเดิน ${moveObj.san} นำ${PIECE_NAME_TH[moveObj.piece]}ไปวางในตา ${moveObj.to} ที่ขาดตัวป้องกัน ทำให้คู่แข่งกินด้วย ${oppSan1} ได้เปรียบทันที`;
+        } else if (netLossOnReply >= 2 && moveObj.captured) {
+          coachSpeech = `การกินด้วย ${moveObj.san} กลายเป็นกับดัก! หลังคู่แข่งเดิน ${oppSan1} ตัวหมากจะถูกล้อมหรือเสียกำลังหมากคืนหนัก (-${netLossOnReply} แต้ม)`;
+        } else if (isOtherPieceCapturedNext) {
+          coachSpeech = `การเดิน ${moveObj.san} ละทิ้งการป้องกันหมากสำคัญ เปิดโอกาสให้คู่แข่งสวนกลับด้วย ${oppSan1} เก็บกิน${PIECE_NAME_TH[oppMv1.captured]}ที่ ${oppMv1.to} ทันที`;
+        } else if (missedFreeCapture) {
+          coachSpeech = `พลาดโอกาสทำคะแนน! คุณมองข้ามจังหวะกิน${PIECE_NAME_TH[bestMv.captured]}ที่ช่อง ${bestMv.to} ด้วย ${bestSan} ซึ่งควรเป็นตาชิงความได้เปรียบ`;
+        } else if (oppMv1 && oppMv1.san.includes('+')) {
+          coachSpeech = `${moveObj.san} เปิดจังหวะให้คู่แข่งชิงรุกคิงด้วย ${oppSan1} บังคับให้เราต้องเป็นฝ่ายตั้งรับและเสียจังหวะเกม`;
+        } else if (netLossOnReply >= 2) {
+          coachSpeech = `${moveObj.san} ทำให้โครงสร้างการป้องกันเกิดจุดโหว่ คู่แข่งสามารถโต้กลับด้วย ${oppSan1} ชิงกำลังหมากหรือพื้นที่สำคัญไปได้`;
+        } else if (clsKey === 'Miss') {
+          coachSpeech = `พลาดจังหวะลงโทษคู่แข่ง! ตา ${bestSan} สามารถกดดันและทำคะแนนได้เด็ดขาดกว่าการเดิน ${moveObj.san}`;
+        } else if (clsKey === 'Inaccuracy') {
+          coachSpeech = `${moveObj.san} ช้าไปหนึ่งจังหวะหรือเปิดช่องเล็กน้อย (เสียโอกาสชนะ ${winLoss.toFixed(1)}%) — ตา ${bestSan} จะคุมเกมได้แน่นกว่า${oppSan1 ? ` ก่อนที่คู่แข่งจะเดิน ${oppSan1}` : ''}`;
+        } else {
+          coachSpeech = `${moveObj.san} เสียความได้เปรียบชัดเจน (${winLoss.toFixed(1)}% Win% ลดลง${cpLoss >= 100 ? ' / เสีย ~' + (cpLoss / 100).toFixed(1) + ' แต้ม' : ''}) คู่แข่งสามารถตอบโต้ด้วย ${oppSan1 || 'การเดินกดดัน'} ทันที`;
+        }
+
+        bestMoveBoxTitle = `ทางที่ดีกว่าคือ ${bestSan}:`;
+      }
+
+      const headlineVerb = clsKey === 'Best'
+        ? 'เป็นตาที่ดีที่สุด'
+        : clsKey === 'Excellent'
+          ? 'ยอดเยี่ยม'
+          : clsKey === 'Good'
+            ? 'ใช้ได้ดี'
+            : clsKey === 'Brilliant'
+              ? 'ยอดเยี่ยมอัจฉริยะ!!'
+              : clsKey === 'Great'
+                ? 'ตาดีเด่น!'
+                : `เป็นตา${clsMeta.labelTh}`;
+
+      return {
+        verdictHeadline: `${moveNo} ${moveObj.san} ${headlineVerb}`,
+        coachSpeech,
+        bestMoveBoxTitle,
+        bestMoveReason,
+        punishUci,
+        punishPvUci,
+        punishSanLine
+      };
     }
 
     /* =========================================================================
@@ -4101,6 +4895,33 @@
         b: Object.fromEntries(CLASSIFICATIONS.map(c => [c.key, 0]))
       };
 
+      const positionEngineLines = fens.map((fenPos, plyIdx) => {
+        const stPos = states[plyIdx];
+        const evPos = rawEvals[plyIdx];
+        if (!evPos || stPos.inCheckmate || stPos.inDraw) return [];
+        const lines = [];
+        for (const [rankIdx, pvItem] of [evPos.pv1, evPos.pv2, evPos.pv3].filter(Boolean).entries()) {
+          if (!pvItem.uci) continue;
+          const san1 = uciToSan(fenPos, pvItem.uci);
+          const cpW = scoreToWhiteCp(stPos.turn, pvItem.cp, pvItem.mate);
+          const mSign = stPos.turn === 'w' ? 1 : -1;
+          const mW = (pvItem.mate !== null && pvItem.mate !== undefined) ? mSign * pvItem.mate : null;
+          lines.push({
+            rank: rankIdx + 1,
+            uci: pvItem.uci,
+            san: san1,
+            evalText: formatEvalDisplay(cpW, mW, null),
+            whiteAdv: cpW >= 0,
+            pvUci: pvItem.pv || [pvItem.uci],
+            lineSan: pvToSanSequence(fenPos, pvItem.pv || [pvItem.uci], plyIdx, 6)
+          });
+        }
+        return lines;
+      });
+
+      let openingEndPly = Math.min(moves.length, 16);
+      let midEndPly = moves.length;
+
       for (let i = 0; i < moves.length; i++) {
         const mv = moves[i];
         const side = mv.color;
@@ -4135,11 +4956,18 @@
         const winLoss = isEngineTopChoice ? 0 : Math.max(0, wBefore - wAfter);
         const pvGap = Math.max(0, wBefore - wPv2);
 
+        const moverCpPre = side === 'w' ? positionWhiteEvals[i].whiteCp : -positionWhiteEvals[i].whiteCp;
+        const moverCpPost = side === 'w' ? positionWhiteEvals[i + 1].whiteCp : -positionWhiteEvals[i + 1].whiteCp;
+        const cpLoss = isEngineTopChoice
+          ? 0
+          : Math.max(0, Math.min(600, Math.max(-900, Math.min(900, moverCpPre)) - Math.max(-900, Math.min(900, moverCpPost))));
+
         const bookHit = i < 16 ? BOOK_FEN_MAP.get(normFenKey(fens[i + 1])) : null;
         let isBookMove = false;
-        if (stillInBook && bookHit && winLoss < 25) {
+        if (stillInBook && bookHit && winLoss < 22) {
           isBookMove = true;
           outOfBookStreak = 0;
+          openingEndPly = Math.max(openingEndPly, i + 1);
         } else {
           outOfBookStreak++;
           if (outOfBookStreak >= 2 || i >= 10) stillInBook = false;
@@ -4147,56 +4975,68 @@
 
         let legalCount = 2;
         try { legalCount = new Chess(fens[i]).moves().length; } catch (_) {}
+        const preStaticLead = getMaterialBalanceForColor(fens[i], side);
 
         let clsKey = 'Good';
         if (isBookMove) {
           clsKey = 'Book';
         } else if (
-          !deliveredMate &&
-          winLoss <= 2.5 &&
-          wAfter >= 46 &&
-          wBefore <= 90 &&
+          (preStaticLead < 6 || (pv1.mate !== null && pv1.mate > 0 && pv1.mate <= 3)) &&
+          legalCount >= 2 &&
+          (isEngineTopChoice || winLoss <= 2.8) &&
+          wAfter >= 45 &&
+          (wBefore <= 92 || (pv1.mate !== null && pv1.mate > 0) || deliveredMate) &&
           isPieceSacrifice(fens[i], mv, fens[i + 1])
         ) {
           clsKey = 'Brilliant';
         } else if (
           !deliveredMate &&
           legalCount >= 2 &&
-          (isEngineTopChoice || winLoss <= 1.5) &&
-          pvGap >= 18 &&
-          wAfter >= 35 &&
-          wBefore <= 93
+          (isEngineTopChoice || winLoss <= 1.8) &&
+          wAfter >= 34 &&
+          (
+            (pvGap >= 14.5 && (wBefore <= 92 || (pv1.mate !== null && pv1.mate > 0 && (!pv2 || pv2.mate === null)))) ||
+            (prevWasError && pvGap >= 11 && wAfter >= 58)
+          )
         ) {
           clsKey = 'Great';
-        } else if (isEngineTopChoice) {
+        } else if (isEngineTopChoice || (winLoss <= 0.45 && cpLoss <= 8 && pv1.mate === null)) {
           clsKey = 'Best';
-        } else if (winLoss <= 2.5) {
+        } else if (winLoss <= 2.8) {
           clsKey = 'Excellent';
-        } else if (winLoss <= 5.5) {
+        } else if (
+          winLoss <= 6.2 ||
+          (moverCpPre >= 700 && moverCpPost >= 520 && pv1.mate === null && (postEval?.pv1?.mate ?? null) === null && winLoss <= 10)
+        ) {
           clsKey = 'Good';
-        } else if (winLoss <= 11.0) {
+        } else if (winLoss < 10.5 && !(cpLoss >= 165 && moverCpPre >= -400 && moverCpPre <= 500)) {
           clsKey = 'Inaccuracy';
         } else {
           const missedForcedMate = (
-            pv1.mate !== null && pv1.mate > 0 && pv1.mate <= 9 &&
+            pv1.mate !== null && pv1.mate > 0 && pv1.mate <= 8 &&
             (postEval?.pv1?.mate === null || postEval?.pv1?.mate >= 0) &&
-            wAfter < 88
+            wAfter >= 28 && wAfter < 92
           );
           const missedTacticalPunishment = (
             prevWasError &&
             wBefore >= 65 &&
-            pvGap >= 15 &&
-            winLoss >= 15 &&
-            wAfter >= 18
+            pvGap >= 12 &&
+            winLoss >= 11.5 &&
+            wAfter >= 28
           );
           const walkedIntoMate = (
             (pv1.mate === null || pv1.mate > 0) &&
-            wBefore >= 16 &&
-            postEval?.pv1?.mate !== null && postEval.pv1.mate > 0 && postEval.pv1.mate <= 5
+            wBefore >= 12 &&
+            postEval?.pv1?.mate !== null && postEval.pv1.mate > 0 && postEval.pv1.mate <= 7
+          );
+          const hungMajorMaterial = (
+            cpLoss >= 280 &&
+            moverCpPre >= -450 &&
+            moverCpPost < 350
           );
 
-          if (missedForcedMate || missedTacticalPunishment) clsKey = 'Miss';
-          else if (winLoss > 22.0 || walkedIntoMate) clsKey = 'Blunder';
+          if (walkedIntoMate || winLoss >= 20.0 || hungMajorMaterial) clsKey = 'Blunder';
+          else if (missedForcedMate || missedTacticalPunishment) clsKey = 'Miss';
           else clsKey = 'Mistake';
         }
 
@@ -4205,17 +5045,11 @@
         const acc = clsKey === 'Book' ? 100 : moveAccuracyFromWinLoss(winLoss);
         accBuckets[side].push(acc);
         winBuckets[side].push(wBefore);
-
-        // Track centipawn loss (clamped 0..600 for standard ACPL calculation) & game phase accuracy
-        const moverCpPre = side === 'w' ? positionWhiteEvals[i].whiteCp : -positionWhiteEvals[i].whiteCp;
-        const moverCpPost = side === 'w' ? positionWhiteEvals[i + 1].whiteCp : -positionWhiteEvals[i + 1].whiteCp;
-        const cpLoss = isEngineTopChoice
-          ? 0
-          : Math.max(0, Math.min(600, Math.max(-900, Math.min(900, moverCpPre)) - Math.max(-900, Math.min(900, moverCpPost))));
         cpLossBuckets[side].push(cpLoss);
 
         const nonKingCount = (fens[i].split(' ')[0].match(/[qrbnQRBN]/g) || []).length;
         const phaseKey = i < 16 ? 'open' : (nonKingCount <= 4 ? 'end' : 'mid');
+        if (phaseKey === 'end' && midEndPly === moves.length) midEndPly = i;
         phaseAccBuckets[side][phaseKey].push(acc);
 
         counts[side][clsKey]++;
@@ -4226,60 +5060,59 @@
         let textTh = '';
 
         if (deliveredMate) {
-          textEn = `${mv.san} is the best move — Checkmate!`;
+          textEn = `${mv.san} — Checkmate!`;
           textTh = `${moveNoLabel}${mv.san} รุกฆาตจบเกมอย่างเด็ดขาด!`;
         } else if (clsKey === 'Book') {
           textEn = `${mv.san} is a book move (${bookHit ? bookHit.name : 'Opening Theory'}).`;
           textTh = `เดินตามทฤษฎีเปิดเกม (${bookHit ? bookHit.eco + ' - ' + bookHit.name : 'มาตรฐาน'})`;
         } else if (clsKey === 'Brilliant') {
-          textEn = `${mv.san} is a brilliant piece sacrifice!!`;
-          textTh = `เสียสละหมากอย่างเฉียบคมโดยไม่เสียความได้เปรียบ!`;
+          textEn = `${mv.san} is a brilliant move!!`;
+          textTh = `เสียสละหมากอย่างเฉียบคมโดยไม่เสียความได้เปรียบ`;
         } else if (clsKey === 'Great') {
-          textEn = `${mv.san} is a great move — the only move that maintains the position!`;
+          textEn = `${mv.san} is a great move!`;
           textTh = `ตาเดียวที่ดีเด่นในจังหวะวิกฤต เหนือกว่าทางเลือกอื่นอย่างชัดเจน`;
         } else if (clsKey === 'Best') {
           textEn = `${mv.san} is the best move.`;
           textTh = `เดินตรงกับตาอันดับ 1 ที่ Stockfish คำนวณไว้`;
         } else if (clsKey === 'Excellent') {
-          textEn = `${mv.san} is an excellent move. Best was ${bestSan}.`;
+          textEn = `${mv.san} is excellent. Best was ${bestSan}.`;
           textTh = `ตาเดินคุณภาพสูงมาก รักษาค่าประเมินได้ใกล้เคียง ${bestSan}`;
         } else if (clsKey === 'Good') {
-          textEn = `${mv.san} is a good move. Best was ${bestSan}.`;
+          textEn = `${mv.san} is good. Best was ${bestSan}.`;
           textTh = `ตาเดินใช้ได้ดี แม้ ${bestSan} จะให้ผลลัพธ์แม่นยำกว่าเล็กน้อย`;
         } else if (clsKey === 'Inaccuracy') {
           textEn = `${mv.san} is an inaccuracy. Best was ${bestSan}.`;
-          textTh = `เสียจังหวะเล็กน้อย (โอกาสชนะลดลง ${winLoss.toFixed(1)}%) ตาที่ดีที่สุดคือ ${bestSan}`;
+          textTh = `เสียจังหวะเล็กน้อย (โอกาสชนะลดลง ${winLoss.toFixed(1)}%) ควรเดิน ${bestSan}`;
         } else if (clsKey === 'Miss') {
-          if (pv1.mate > 0) {
-            textEn = `${mv.san} is a miss. Missed forced mate in ${pv1.mate} with ${bestSan}.`;
-            textTh = `พลาดโอกาสรุกฆาตใน ${pv1.mate} ตา! หากเดิน ${bestSan} จะบังคับชนะได้ทันที`;
-          } else {
-            textEn = `${mv.san} is a miss. Best was ${bestSan} to punish the opponent's error.`;
-            textTh = `พลาดโอกาสทำคะแนนสำคัญหลังฝ่ายตรงข้ามเดินพลาด! ตาที่ควรเดินคือ ${bestSan}`;
-          }
+          textEn = `${mv.san} is a miss. Best was ${bestSan}.`;
+          textTh = `พลาดโอกาสสำคัญ! ควรเดิน ${bestSan}`;
         } else if (clsKey === 'Mistake') {
           textEn = `${mv.san} is a mistake. Best was ${bestSan}.`;
-          textTh = `เดินพลาดทำให้เสียเปรียบชัดเจน (โอกาสชนะลดลง ${winLoss.toFixed(1)}%) ควรเดิน ${bestSan}`;
+          textTh = `เดินพลาดทำให้เสียเปรียบชัดเจน ควรเดิน ${bestSan}`;
         } else {
-          if (postEval?.pv1?.mate > 0) {
-            textEn = `${mv.san} is a blunder. Allows forced mate in ${postEval.pv1.mate}! Best was ${bestSan}.`;
-            textTh = `พลาดร้ายแรง! เปิดช่องให้ฝ่ายตรงข้ามบังคับรุกฆาตใน ${postEval.pv1.mate} ตา (ควรเดิน ${bestSan})`;
-          } else {
-            textEn = `${mv.san} is a blunder. Best was ${bestSan}.`;
-            textTh = `ตาเดินพลาดร้ายแรง เสียความได้เปรียบอย่างหนัก (โอกาสชนะลดลง ${winLoss.toFixed(1)}%) ตาที่ดีที่สุดคือ ${bestSan}`;
-          }
+          textEn = `${mv.san} is a blunder. Best was ${bestSan}.`;
+          textTh = `ตาเดินพลาดร้ายแรง ตาที่ดีที่สุดคือ ${bestSan}`;
         }
 
         const effectivePvList = (deliveredMate || matchedShortestMate) ? [playedUci] : (pv1.pv || [bestUci]);
         const pvSanLine = pvToSanSequence(fens[i], effectivePvList, i, 6);
-        const whyBest = explainWhyBestMoveWorks(
-          fens[i],
+        const coach = buildCoachCommentary({
+          fenBefore: fens[i],
+          fenAfter: fens[i + 1],
+          moveObj: mv,
+          plyIndex: i,
           bestUci,
-          (deliveredMate || matchedShortestMate) ? { ...pv1, mate: pv1.mate || 1, pv: effectivePvList } : pv1,
+          bestSan,
+          pv1,
           pv2,
-          isEngineTopChoice ? null : mv,
-          postEval
-        );
+          postEval,
+          clsKey,
+          clsMeta,
+          winLoss,
+          pvGap,
+          bookHit,
+          cpLoss
+        });
 
         moveReviews.push({
           ply: i + 1,
@@ -4293,15 +5126,21 @@
           clsMeta,
           bestUci,
           bestSan,
+          altGoodUci: (pv2 && wBefore - wPv2 <= 2.2) ? pv2.uci : '',
           pvUci: effectivePvList,
           isEngineTopChoice,
           deliveredMate,
           winBefore: wBefore,
           winAfter: wAfter,
           winLoss,
+          cpLoss,
           accuracy: acc,
           pvSanLine,
-          whyBest,
+          whyBest: coach.bestMoveReason,
+          coach,
+          punishUci: coach.punishUci,
+          punishPvUci: coach.punishPvUci,
+          punishSanLine: coach.punishSanLine,
           textEn,
           textTh,
           whiteEvalBefore: positionWhiteEvals[i],
@@ -4317,25 +5156,31 @@
       const whiteAcpl = Math.round(avgOf(cpLossBuckets.w) ?? 0);
       const blackAcpl = Math.round(avgOf(cpLossBuckets.b) ?? 0);
 
-      function estimateGameRating(accVal, acplVal, eloHeader) {
-        const perfCurve = Math.round(250 + (accVal ** 1.38) * 3.9 - acplVal * 1.15);
-        const clampedPerf = Math.max(100, Math.min(2850, perfCurve));
+      function estimateGameRating(accVal, acplVal, eloHeader, blunderCount, totalMovesSide) {
+        const blunderRate = totalMovesSide > 0 ? (blunderCount / totalMovesSide) : 0;
+        const perfCurve = Math.round(230 + (accVal ** 1.38) * 3.85 - acplVal * 1.1 - blunderRate * 260);
+        const clampedPerf = Math.max(100, Math.min(2900, perfCurve));
         const baseElo = parseInt(eloHeader, 10);
+        let rawRating = clampedPerf;
         if (!Number.isNaN(baseElo) && baseElo > 0) {
-          // Anchor around player's actual Elo (+/- ~450 swing based on game accuracy, like Game Review Rating)
-          const delta = Math.round((accVal - 62) * 8.5 - (acplVal - 95) * 0.9);
-          return Math.max(100, Math.min(2900, baseElo + Math.max(-400, Math.min(550, delta))));
+          // Gently anchor to player Elo + performance delta, rounded to nearest 50 like Chess.com Game Rating
+          const perfWeight = 0.55;
+          const anchorDelta = Math.round((accVal - 60) * 8.0 - (acplVal - 95) * 0.85 - blunderRate * 180);
+          const anchored = baseElo + Math.max(-450, Math.min(600, anchorDelta));
+          rawRating = perfWeight * anchored + (1 - perfWeight) * clampedPerf;
         }
-        return clampedPerf;
+        const bounded = Math.max(100, Math.min(2900, rawRating));
+        return Math.max(100, Math.round(bounded / 50) * 50);
       }
 
       function phaseGrade(arr) {
         const m = avgOf(arr);
         if (m === null) return '--';
-        if (m >= 88) return 'ยอดเยี่ยม';
-        if (m >= 74) return 'ดี';
-        if (m >= 56) return 'ปานกลาง';
-        return 'พลาดบ่อย';
+        const pct = Math.round(m);
+        if (m >= 88) return `${pct}% • ยอดเยี่ยม`;
+        if (m >= 74) return `${pct}% • ดี`;
+        if (m >= 56) return `${pct}% • ปานกลาง`;
+        return `${pct}% • พลาดบ่อย`;
       }
 
       // Identify biggest turning point ply (largest winLoss swing)
@@ -4349,15 +5194,18 @@
       return {
         isFenReview: false,
         positionWhiteEvals,
+        positionEngineLines,
         moveReviews,
         fasterMates,
         counts,
+        openingEndPly: Math.min(openingEndPly, moves.length),
+        midEndPly: Math.max(Math.min(openingEndPly + 2, moves.length), midEndPly),
         whiteAccuracy,
         blackAccuracy,
         whiteAcpl,
         blackAcpl,
-        whiteGameRating: estimateGameRating(whiteAccuracy, whiteAcpl, parsedGame.headers?.WhiteElo),
-        blackGameRating: estimateGameRating(blackAccuracy, blackAcpl, parsedGame.headers?.BlackElo),
+        whiteGameRating: estimateGameRating(whiteAccuracy, whiteAcpl, parsedGame.headers?.WhiteElo, counts.w.Blunder, accBuckets.w.length),
+        blackGameRating: estimateGameRating(blackAccuracy, blackAcpl, parsedGame.headers?.BlackElo, counts.b.Blunder, accBuckets.b.length),
         phases: {
           w: { open: phaseGrade(phaseAccBuckets.w.open), mid: phaseGrade(phaseAccBuckets.w.mid), end: phaseGrade(phaseAccBuckets.w.end) },
           b: { open: phaseGrade(phaseAccBuckets.b.open), mid: phaseGrade(phaseAccBuckets.b.mid), end: phaseGrade(phaseAccBuckets.b.end) }
@@ -4383,6 +5231,26 @@
       keyAnimToken: 0,
       isKeyAnimating: false,
       keyAnimTargetPly: null,
+      reviewTab: 'report',       // 'report' | 'moves'
+      userPinnedReportTab: false,
+
+      // Interactive Retry Mistake state (Mode 1)
+      retry: {
+        active: false,
+        targetPly: 0,
+        fenStart: '',
+        currentFen: '',
+        lastMove: null,
+        bestUci: '',
+        bestSan: '',
+        altGoodUci: '',
+        selectedSq: null,
+        legalTargets: [],
+        solved: false,
+        locked: false,
+        hintShown: false,
+        feedback: ''
+      },
 
       // Variation / Faster Mate Simulation state (steppable with arrows!)
       sim: {
@@ -4654,12 +5522,16 @@
       let lastMove = null;
       let mvReview = null;
       let isInteractiveBot = (state.mode === 'bot');
-      if (boardWrapper) boardWrapper.classList.toggle('bot-drag-mode', isInteractiveBot);
+      let isInteractiveRetry = (state.mode === 'review' && state.retry.active && !state.retry.solved && !state.retry.locked);
+      if (boardWrapper) boardWrapper.classList.toggle('bot-drag-mode', isInteractiveBot || isInteractiveRetry);
 
       if (state.mode === 'bot' && state.bot.chess) {
         activeFen = state.bot.chess.fen();
         const hist = state.bot.moveHistory;
         if (hist.length > 0) lastMove = hist[hist.length - 1];
+      } else if (state.retry.active) {
+        activeFen = state.retry.currentFen || state.retry.fenStart;
+        lastMove = state.retry.lastMove;
       } else if (state.sim.active && state.sim.fens.length > 0) {
         activeFen = state.sim.fens[state.sim.step];
         if (state.sim.step > 0) lastMove = state.sim.moves[state.sim.step - 1];
@@ -4681,9 +5553,11 @@
         turn: chessObj.turn()
       };
       const grid = chessObj.board();
+      const activeSelectedSq = isInteractiveBot ? state.bot.selectedSq : (isInteractiveRetry ? state.retry.selectedSq : null);
+      const activeLegalTargets = isInteractiveBot ? state.bot.legalTargets : (isInteractiveRetry ? state.retry.legalTargets : []);
       const legalTargetMap = new Map();
-      if (isInteractiveBot && state.bot.selectedSq) {
-        for (const m of state.bot.legalTargets) {
+      if ((isInteractiveBot || isInteractiveRetry) && activeSelectedSq) {
+        for (const m of activeLegalTargets) {
           legalTargetMap.set(m.to, m);
         }
       }
@@ -4698,15 +5572,19 @@
           const isLight = (boardR + boardC) % 2 === 0;
 
           const sqDiv = document.createElement('div');
-          sqDiv.className = 'sq ' + (isLight ? 'light' : 'dark') + (isInteractiveBot ? ' interactive' : '');
+          sqDiv.className = 'sq ' + (isLight ? 'light' : 'dark') + ((isInteractiveBot || isInteractiveRetry) ? ' interactive' : '');
           sqDiv.dataset.square = sqName;
 
           if (lastMove && (lastMove.from === sqName || lastMove.to === sqName)) {
             sqDiv.classList.add('hl-move');
-            if (state.sim.active) sqDiv.classList.add('hl-sim-variation');
+            if (state.sim.active || state.retry.active) sqDiv.classList.add('hl-sim-variation');
           }
 
-          if (isInteractiveBot && state.bot.selectedSq === sqName) {
+          if (state.retry.active && state.retry.hintShown && state.retry.bestUci && state.retry.bestUci.slice(0, 2) === sqName) {
+            sqDiv.classList.add('hl-retry-hint');
+          }
+
+          if ((isInteractiveBot || isInteractiveRetry) && activeSelectedSq === sqName) {
             sqDiv.classList.add('hl-selected');
           }
 
@@ -4736,8 +5614,8 @@
             sqDiv.appendChild(wrap);
           }
 
-          // Legal move indicators in AI Bot mode
-          if (isInteractiveBot && legalTargetMap.has(sqName)) {
+          // Legal move indicators in Interactive Bot or Retry Mode
+          if ((isInteractiveBot || isInteractiveRetry) && legalTargetMap.has(sqName)) {
             const ind = document.createElement('div');
             ind.className = piece ? 'legal-ring' : 'legal-dot';
             sqDiv.appendChild(ind);
@@ -4745,10 +5623,23 @@
 
           if (isInteractiveBot) {
             sqDiv.addEventListener('click', () => handleBotSquareClick(sqName));
+          } else if (isInteractiveRetry) {
+            sqDiv.addEventListener('click', () => handleRetrySquareClick(sqName));
+          }
+
+          // Retry Solved badge
+          if (state.mode === 'review' && state.retry.active && state.retry.solved && lastMove && lastMove.to === sqName) {
+            const b = document.createElement('div');
+            b.className = 'board-cls-badge bg-best';
+            b.innerHTML = SVG_UI.star;
+            b.title = 'Best Move!';
+            b.style.top = `calc(${row * 12.5}% - 6px)`;
+            b.style.left = `calc(${(col + 1) * 12.5}% - 19px)`;
+            badgeLayer.appendChild(b);
           }
 
           // Review mode square corner badge
-          if (state.mode === 'review' && !state.sim.active && mvReview && lastMove && lastMove.to === sqName) {
+          if (state.mode === 'review' && !state.sim.active && !state.retry.active && mvReview && lastMove && lastMove.to === sqName) {
             const b = document.createElement('div');
             b.className = 'board-cls-badge ' + mvReview.clsMeta.css;
             b.innerHTML = mvReview.clsMeta.iconHtml;
@@ -4773,13 +5664,17 @@
         }
       }
 
-      // Draw Arrows
+      // Draw Arrows (including Dual Best Move Green + Refutation Red Arrows!)
       if (state.showBestArrow) {
         if (state.mode === 'bot') {
           const calc = state.bot.lastCalc;
           if (calc && calc.bestUci) {
             if (calc.pv2?.uci) drawArrowOnSvg(arrowSvg, calc.pv2.uci.slice(0, 2), calc.pv2.uci.slice(2, 4), '#5c8bb0', 0.42, 0.78);
             drawArrowOnSvg(arrowSvg, calc.bestUci.slice(0, 2), calc.bestUci.slice(2, 4), '#1baca6', 0.88, 1);
+          }
+        } else if (state.retry.active) {
+          if (state.retry.solved && state.retry.bestUci) {
+            drawArrowOnSvg(arrowSvg, state.retry.bestUci.slice(0, 2), state.retry.bestUci.slice(2, 4), '#76b82a', 0.85, 1);
           }
         } else if (state.sim.active) {
           if (state.sim.step < state.sim.moves.length) {
@@ -4793,8 +5688,11 @@
             drawArrowOnSvg(arrowSvg, fa.bestUci.slice(0, 2), fa.bestUci.slice(2, 4), '#76b82a', 0.88, 1);
           } else if (state.currentPly > 0) {
             const rev = state.review.moveReviews[state.currentPly - 1];
+            if (rev && !rev.isEngineTopChoice && rev.clsKey !== 'Book' && rev.punishUci && ['Blunder', 'Mistake', 'Miss'].includes(rev.clsKey)) {
+              drawArrowOnSvg(arrowSvg, rev.punishUci.slice(0, 2), rev.punishUci.slice(2, 4), '#fa412d', 0.56, 0.76);
+            }
             if (rev?.bestUci) {
-              drawArrowOnSvg(arrowSvg, rev.bestUci.slice(0, 2), rev.bestUci.slice(2, 4), '#76b82a', rev.isEngineTopChoice ? 0.72 : 0.88, 1);
+              drawArrowOnSvg(arrowSvg, rev.bestUci.slice(0, 2), rev.bestUci.slice(2, 4), '#76b82a', (rev.isEngineTopChoice || rev.clsKey === 'Book') ? 0.52 : 0.90, 1);
             }
           } else if (state.currentPly === 0 && state.review.moveReviews.length > 0) {
             const rev0 = state.review.moveReviews[0];
@@ -4982,6 +5880,18 @@
         return;
       }
 
+      if (state.retry.active) {
+        badge.style.display = 'inline-flex';
+        badge.className = 'move-cls-pill ' + (state.retry.solved ? 'bg-best' : 'bg-mistake');
+        badge.innerHTML = state.retry.solved ? SVG_UI.star : SVG_UI.mistake;
+        textEl.textContent = state.retry.solved
+          ? `แก้ตาพลาดสำเร็จ! (${state.retry.bestSan})`
+          : `โหมดลองเดินแก้ใหม่ — หาตาที่ดีกว่าให้เจอ!`;
+        detailEl.textContent = state.retry.feedback || `ลากหรือแตะหมากบนกระดานเพื่อเดินตาที่ดีที่สุด`;
+        detailEl.classList.add('visible');
+        return;
+      }
+
       if (state.sim.active) {
         badge.style.display = 'inline-flex';
         badge.className = 'move-cls-pill bg-brilliant';
@@ -5039,7 +5949,7 @@
         textEl.textContent = rev.isEngineTopChoice
           ? `${moveNo} ${rev.san} (${rev.clsMeta.labelTh})`
           : `${moveNo} ${rev.san} (${rev.clsMeta.labelTh} — ดีสุดคือ ${rev.bestSan})`;
-        const extraWhy = rev.whyBest || rev.textTh || '';
+        const extraWhy = rev.coach?.coachSpeech || rev.whyBest || rev.textTh || '';
         detailEl.textContent = `แม่นยำ ${rev.accuracy.toFixed(0)}% (ชนะ ${rev.winBefore.toFixed(0)}% -> ${rev.winAfter.toFixed(0)}%)${extraWhy ? ' • ' + extraWhy : ''}`;
         detailEl.classList.add('visible');
       } else {
@@ -5049,10 +5959,11 @@
     }
 
     /* =========================================================================
-       12. VARIATION / FASTER MATE INTERACTIVE SIMULATOR
+       12. VARIATION / FASTER MATE & INTERACTIVE RETRY MISTAKE SIMULATOR
        ========================================================================= */
     function startVariationSimulation(fenStart, uciList, label) {
       if (!fenStart || !uciList || !uciList.length) return;
+      exitRetryMistake(true);
       const tmp = new Chess(fenStart);
       const fens = [tmp.fen()];
       const moves = [];
@@ -5076,6 +5987,8 @@
         moves,
         step: 1 // Jump straight to showing move 1 played, steppable with arrows
       };
+      document.getElementById('btnSimHint').style.display = 'none';
+      document.getElementById('btnSimReveal').style.display = 'none';
       document.getElementById('simBannerText').textContent = `${state.sim.label} (กดลูกศรซ้าย/ขวาใต้กระดานเพื่อดูทีละตา)`;
       document.getElementById('simBanner').classList.add('visible');
       playChessSound(moves[0].captured ? 'capture' : 'move');
@@ -5085,11 +5998,158 @@
     }
 
     function exitVariationSimulation() {
-      if (!state.sim.active) return;
-      state.sim.active = false;
-      document.getElementById('simBanner').classList.remove('visible');
+      if (state.sim.active) {
+        state.sim.active = false;
+        document.getElementById('simBanner').classList.remove('visible');
+        renderBoard();
+        updateNavButtons();
+      }
+      if (state.retry.active) {
+        exitRetryMistake(false);
+      }
+    }
+
+    function startRetryMistake(ply) {
+      if (!state.game || !state.review || ply <= 0 || ply > state.game.moves.length) return;
+      cancelKeyMovePlayback();
+      if (state.sim.active) {
+        state.sim.active = false;
+      }
+      const rev = state.review.moveReviews[ply - 1];
+      if (!rev) return;
+
+      const fenStart = state.game.fens[ply - 1];
+      const playedMv = state.game.moves[ply - 1];
+      state.currentPly = ply;
+      state.retry = {
+        active: true,
+        targetPly: ply,
+        fenStart,
+        currentFen: fenStart,
+        lastMove: ply >= 2 ? state.game.moves[ply - 2] : null,
+        bestUci: rev.bestUci,
+        bestSan: rev.bestSan,
+        altGoodUci: rev.altGoodUci || '',
+        selectedSq: null,
+        legalTargets: [],
+        solved: false,
+        locked: false,
+        hintShown: false,
+        feedback: `ลากหรือแตะเดินหาตาที่ดีที่สุดแทน ${rev.san}`
+      };
+
+      document.getElementById('simBannerText').textContent = `โหมดลองเดินแก้ตาพลาด: แทน ${rev.san} — เดินหมากบนกระดานได้เลย`;
+      document.getElementById('btnSimHint').style.display = 'inline-flex';
+      document.getElementById('btnSimReveal').style.display = 'inline-flex';
+      document.getElementById('simBanner').classList.add('visible');
+
+      playChessSound('move');
       renderBoard();
+      highlightActiveMoveCell();
+      updateExplainCard();
       updateNavButtons();
+      animatePieceMoves(buildMoveAnimSpec(playedMv, true), 220);
+    }
+
+    function exitRetryMistake(silent = false) {
+      if (!state.retry.active) return;
+      state.retry.active = false;
+      state.retry.selectedSq = null;
+      state.retry.legalTargets = [];
+      state.retry.locked = false;
+      document.getElementById('btnSimHint').style.display = 'none';
+      document.getElementById('btnSimReveal').style.display = 'none';
+      if (!state.sim.active) {
+        document.getElementById('simBanner').classList.remove('visible');
+      }
+      document.getElementById('promoModal').classList.remove('visible');
+      if (!silent) {
+        renderBoard();
+        updateExplainCard();
+        updateNavButtons();
+      }
+    }
+
+    function executeRetryMoveUci(uci, skipSlide = false) {
+      if (!state.retry.active || state.retry.solved || state.retry.locked || !uci || uci.length < 4) return false;
+      const c = new Chess(state.retry.fenStart);
+      const mv = c.move({
+        from: uci.slice(0, 2),
+        to: uci.slice(2, 4),
+        promotion: uci.length > 4 ? uci[4].toLowerCase() : undefined
+      });
+      if (!mv) return false;
+
+      const playedUci = mv.from + mv.to + (mv.promotion || '');
+      const isMatch = (playedUci === state.retry.bestUci) || (state.retry.altGoodUci && playedUci === state.retry.altGoodUci);
+
+      state.retry.currentFen = c.fen();
+      state.retry.lastMove = mv;
+      state.retry.selectedSq = null;
+      state.retry.legalTargets = [];
+
+      const rev = state.review?.moveReviews?.[state.retry.targetPly - 1];
+
+      if (isMatch) {
+        state.retry.solved = true;
+        playChessSound('promote');
+        state.retry.feedback = `ถูกต้องยอดเยี่ยม! ${mv.san} คือตาที่ดีที่สุด${rev?.whyBest ? ' — ' + rev.whyBest : ''}`;
+        document.getElementById('btnSimHint').style.display = 'none';
+        document.getElementById('btnSimReveal').style.display = 'none';
+        document.getElementById('simBannerText').textContent = `แก้ตาพลาดสำเร็จด้วย ${mv.san}! กด "กลับสู่กระดานหลัก" หรือเลื่อนดูตาถัดไปได้`;
+        renderBoard();
+        updateExplainCard();
+        updateNavButtons();
+        if (!skipSlide) animatePieceMoves(buildMoveAnimSpec(mv, false), 210);
+      } else {
+        state.retry.locked = true;
+        playChessSound(soundTypeForMove(mv, { inCheckmate: c.in_checkmate(), inCheck: c.in_check() }));
+        state.retry.feedback = `${mv.san} ยังไม่ใช่ตาที่ดีที่สุด ลองสังเกตหมากที่ไม่มีตัวป้องกันหรือกด "คำใบ้" แล้วลองอีกครั้ง!`;
+        renderBoard();
+        updateExplainCard();
+        if (!skipSlide) animatePieceMoves(buildMoveAnimSpec(mv, false), 200);
+        setTimeout(() => {
+          if (!state.retry.active || state.retry.solved) return;
+          state.retry.locked = false;
+          state.retry.currentFen = state.retry.fenStart;
+          state.retry.lastMove = state.retry.targetPly >= 2 ? state.game.moves[state.retry.targetPly - 2] : null;
+          renderBoard();
+          animatePieceMoves(buildMoveAnimSpec(mv, true), 180);
+        }, 850);
+      }
+      return true;
+    }
+
+    function handleRetrySquareClick(sqName) {
+      if (suppressNextBotClick) {
+        suppressNextBotClick = false;
+        return;
+      }
+      if (!state.retry.active || state.retry.solved || state.retry.locked) return;
+      const c = new Chess(state.retry.currentFen || state.retry.fenStart);
+      const turnColor = c.turn();
+
+      if (state.retry.selectedSq) {
+        const matching = state.retry.legalTargets.filter(m => m.to === sqName);
+        if (matching.length > 0) {
+          if (matching.some(m => m.promotion)) {
+            openPromotionModal(state.retry.selectedSq, sqName, turnColor, false);
+            return;
+          }
+          executeRetryMoveUci(state.retry.selectedSq + sqName, false);
+          return;
+        }
+      }
+
+      const piece = c.get(sqName);
+      if (piece && piece.color === turnColor) {
+        state.retry.selectedSq = sqName;
+        state.retry.legalTargets = c.moves({ square: sqName, verbose: true });
+      } else {
+        state.retry.selectedSq = null;
+        state.retry.legalTargets = [];
+      }
+      renderBoard();
     }
 
     /* =========================================================================
@@ -5153,7 +6213,23 @@
       document.getElementById('totalMovesLabel').textContent = Math.ceil(state.game.moves.length / 2) + ' ตา (' + state.game.moves.length + ' ply)';
 
       document.getElementById('evalGraphSection').style.display = '';
-      document.getElementById('reviewSplitGrid').style.display = '';
+      document.getElementById('reviewSubtabs').style.display = '';
+    }
+
+    function switchReviewSubtab(tabName, isUserExplicit = false) {
+      if (tabName !== 'report' && tabName !== 'moves') return;
+      state.reviewTab = tabName;
+      if (isUserExplicit) {
+        state.userPinnedReportTab = (tabName === 'report');
+      }
+      const isReport = tabName === 'report';
+      document.getElementById('btnTabReport').classList.toggle('active', isReport);
+      document.getElementById('btnTabReport').setAttribute('aria-selected', String(isReport));
+      document.getElementById('btnTabMoves').classList.toggle('active', !isReport);
+      document.getElementById('btnTabMoves').setAttribute('aria-selected', String(!isReport));
+      document.getElementById('reportPane').classList.toggle('active', isReport);
+      document.getElementById('movesPane').classList.toggle('active', !isReport);
+      if (!isReport) highlightActiveMoveCell();
     }
 
     function renderSummaryBreakdown() {
@@ -5162,9 +6238,16 @@
 
       const sumWhiteAcc = document.getElementById('sumWhiteAcc');
       const sumBlackAcc = document.getElementById('sumBlackAcc');
+      const btnStartKey = document.getElementById('btnStartKeyReview');
+      sumWhiteAcc.classList.remove('acc-winner');
+      sumBlackAcc.classList.remove('acc-winner');
+
       if (state.review && !state.review.isFenReview) {
         sumWhiteAcc.textContent = state.review.whiteAccuracy.toFixed(1) + '%';
         sumBlackAcc.textContent = state.review.blackAccuracy.toFixed(1) + '%';
+        if (state.review.whiteAccuracy > state.review.blackAccuracy + 0.5) sumWhiteAcc.classList.add('acc-winner');
+        else if (state.review.blackAccuracy > state.review.whiteAccuracy + 0.5) sumBlackAcc.classList.add('acc-winner');
+
         document.getElementById('statWhiteRating').textContent = String(state.review.whiteGameRating);
         document.getElementById('statBlackRating').textContent = String(state.review.blackGameRating);
         document.getElementById('statWhiteAcpl').textContent = state.review.whiteAcpl + ' cp';
@@ -5175,6 +6258,7 @@
         document.getElementById('statBlackMid').textContent = state.review.phases.b.mid;
         document.getElementById('statWhiteEnd').textContent = state.review.phases.w.end;
         document.getElementById('statBlackEnd').textContent = state.review.phases.b.end;
+        if (btnStartKey) btnStartKey.disabled = false;
       } else {
         sumWhiteAcc.textContent = '--';
         sumBlackAcc.textContent = '--';
@@ -5182,6 +6266,7 @@
          'statWhiteOpen', 'statBlackOpen', 'statWhiteMid', 'statBlackMid', 'statWhiteEnd', 'statBlackEnd'].forEach(id => {
           document.getElementById(id).textContent = '--';
         });
+        if (btnStartKey) btnStartKey.disabled = true;
       }
 
       for (const cls of CLASSIFICATIONS) {
@@ -5190,28 +6275,67 @@
 
         const row = document.createElement('div');
         row.className = 'cls-row';
-        row.title = `คลิกเพื่อกระโดดไปยังตาที่เป็น ${cls.labelEn} (${cls.labelTh})`;
 
         const wSpan = document.createElement('span');
         wSpan.className = 'cls-count' + (wCount === 0 ? ' zero' : '');
         wSpan.style.color = wCount > 0 ? cls.color : '';
         wSpan.textContent = (state.review && !state.review.isFenReview) ? String(wCount) : '-';
+        if (wCount > 0) {
+          wSpan.title = `ข้ามไปตา ${cls.labelEn} ของหมากขาว`;
+          wSpan.addEventListener('click', (e) => { e.stopPropagation(); jumpToNextClassification(cls.key, 'w'); });
+        }
 
         const center = document.createElement('div');
         center.className = 'cls-center-label';
         center.innerHTML = `<span class="mini-cls-dot ${cls.css}">${cls.iconHtml}</span><span>${cls.labelEn}</span>`;
+        center.title = `คลิกเพื่อข้ามไปตา ${cls.labelEn} (${cls.labelTh})`;
+        center.addEventListener('click', () => jumpToNextClassification(cls.key, null));
 
         const bSpan = document.createElement('span');
         bSpan.className = 'cls-count' + (bCount === 0 ? ' zero' : '');
         bSpan.style.color = bCount > 0 ? cls.color : '';
         bSpan.textContent = (state.review && !state.review.isFenReview) ? String(bCount) : '-';
+        if (bCount > 0) {
+          bSpan.title = `ข้ามไปตา ${cls.labelEn} ของหมากดำ`;
+          bSpan.addEventListener('click', (e) => { e.stopPropagation(); jumpToNextClassification(cls.key, 'b'); });
+        }
 
         row.appendChild(wSpan);
         row.appendChild(center);
         row.appendChild(bSpan);
-        row.addEventListener('click', () => jumpToNextClassification(cls.key));
         container.appendChild(row);
       }
+    }
+
+    function renderEngineLinesCard() {
+      const card = document.getElementById('engineLinesCard');
+      const list = document.getElementById('engineLinesList');
+      if (!card || !list) return;
+      if (!state.review || state.review.isFenReview || !state.review.positionEngineLines || !state.game) {
+        card.style.display = 'none';
+        return;
+      }
+      const lines = state.review.positionEngineLines[state.currentPly] || [];
+      if (!lines.length) {
+        card.style.display = 'none';
+        return;
+      }
+      card.style.display = 'flex';
+      list.innerHTML = '';
+      const fenPos = state.game.fens[state.currentPly];
+      lines.forEach((lineObj) => {
+        const row = document.createElement('div');
+        row.className = 'engine-line-row';
+        row.title = 'คลิกเพื่อจำลองสายการเดินนี้บนกระดาน';
+        row.innerHTML = `
+          <span class="engine-line-eval ${lineObj.whiteAdv ? '' : 'dark-adv'}">${lineObj.evalText}</span>
+          <span class="engine-line-pv">${lineObj.lineSan || lineObj.san}</span>
+        `;
+        row.addEventListener('click', () => {
+          startVariationSimulation(fenPos, lineObj.pvUci, `สาย Stockfish #${lineObj.rank}: ${lineObj.san} (${lineObj.evalText})`);
+        });
+        list.appendChild(row);
+      });
     }
 
     function renderFasterCheckmateCard() {
@@ -5292,12 +6416,13 @@
       });
     }
 
-    function jumpToNextClassification(clsKey) {
+    function jumpToNextClassification(clsKey, sideFilter = null) {
       if (!state.review || state.review.isFenReview) return;
       cancelKeyMovePlayback();
       exitVariationSimulation();
-      const matching = state.review.moveReviews.filter(r => r.clsKey === clsKey);
+      const matching = state.review.moveReviews.filter(r => r.clsKey === clsKey && (!sideFilter || r.side === sideFilter));
       if (!matching.length) return;
+      switchReviewSubtab('moves', false);
       const next = matching.find(r => r.ply > state.currentPly) || matching[0];
       goToPly(next.ply, true);
     }
@@ -5388,74 +6513,60 @@
     }
 
     function updateExplainCard() {
-      const card = document.getElementById('moveExplainCard');
+      const bubble = document.getElementById('coachBubble');
       const icon = document.getElementById('explainIcon');
+      const verdictDot = document.getElementById('explainVerdictDot');
       const headline = document.getElementById('explainHeadline');
       const evalPill = document.getElementById('explainEvalPill');
-      const textEn = document.getElementById('explainTextEn');
-      const textTh = document.getElementById('explainTextTh');
+      const coachSpeech = document.getElementById('explainCoachSpeech');
+      const textSub = document.getElementById('explainTextSub');
       const whyBox = document.getElementById('whyBestBox');
       const whyTitle = document.getElementById('whyBestTitle');
       const whyBody = document.getElementById('whyBestBody');
       const pvRow = document.getElementById('explainPvRow');
       const pvCode = document.getElementById('explainPvCode');
       const btnSimPv = document.getElementById('btnSimulatePv');
+      const btnShowRef = document.getElementById('btnShowRefutation');
+      const btnRetry = document.getElementById('btnRetryMistake');
       const plyLabel = document.getElementById('plyCounterLabel');
+      const metricsStrip = document.getElementById('explainMetricsStrip');
 
       const totalPlies = state.game ? state.game.moves.length : 0;
       plyLabel.textContent = `ตาที่ ${state.currentPly} / ${totalPlies}`;
+      whyBox.classList.remove('is-warning');
+      if (btnShowRef) btnShowRef.style.display = 'none';
+      if (btnRetry) btnRetry.style.display = 'none';
 
       if (!state.game) return;
 
-      // Standalone FEN mode explanation
-      if (state.game.isFenPosition) {
-        card.style.borderLeftColor = 'var(--accent-green)';
-        icon.className = 'explain-icon-circle bg-best';
-        icon.innerHTML = SVG_UI.star;
-
-        if (!state.review) {
-          headline.textContent = 'โหลดตำแหน่ง FEN สำเร็จ — พร้อมวิเคราะห์';
-          evalPill.textContent = '--';
-          textEn.textContent = 'กดปุ่ม Analyze ด้านบนเพื่อให้ Stockfish หาตาที่ดีที่สุดและเส้นทางรุกฆาตที่เร็วที่สุด';
-          textTh.textContent = state.game.fens[0];
-          whyBox.style.display = 'none';
-          pvRow.style.display = 'none';
-        } else {
-          const fa = state.review.fenAnalysis;
-          const ev0 = state.review.positionWhiteEvals[0];
-          headline.textContent = fa.bestSan
-            ? `ตาเดินที่ดีที่สุดในตำแหน่งนี้: ${fa.bestSan}`
-            : 'ตำแหน่งจบเกม (ไม่มีตาเดินต่อ)';
-          evalPill.textContent = formatEvalDisplay(ev0.whiteCp, ev0.whiteMate, ev0.terminalText);
-          textEn.textContent = fa.bestSan
-            ? `Best move is ${fa.bestSan} (${fa.bestUci.slice(0, 2)} -> ${fa.bestUci.slice(2, 4)}).`
-            : 'Game is already over in this FEN position.';
-          textTh.textContent = fa.pv2?.uci
-            ? `ตัวเลือกรองอันดับ 2: ${uciToSan(state.game.fens[0], fa.pv2.uci)}`
-            : '';
-
-          whyBox.style.display = fa.whyBest ? 'block' : 'none';
-          whyTitle.textContent = `ทำไม ${fa.bestSan || 'ตานี้'} ถึงดีที่สุด:`;
-          whyBody.textContent = fa.whyBest;
-
-          if (fa.pvSanLine) {
-            pvRow.style.display = 'flex';
-            pvCode.textContent = 'แนวทางต่อเนื่อง: ' + fa.pvSanLine;
-            btnSimPv.style.display = 'inline-flex';
-            btnSimPv.textContent = `จำลองแนวทางดีที่สุด (${fa.bestSan})`;
-            btnSimPv.onclick = () => startVariationSimulation(state.game.fens[0], fa.pvUci, `จำลองแนวทางดีที่สุด (${fa.bestSan})`);
-          } else {
-            pvRow.style.display = 'none';
-          }
-        }
+      // Active Retry Mistake Coach Bubble
+      if (state.retry.active && state.review && state.retry.targetPly > 0) {
+        const rev = state.review.moveReviews[state.retry.targetPly - 1];
+        bubble.style.borderTopColor = state.retry.solved ? 'var(--cls-best)' : '#e58f2a';
+        icon.className = 'explain-icon-circle ' + (state.retry.solved ? 'bg-best' : 'bg-mistake');
+        icon.innerHTML = state.retry.solved ? SVG_UI.star : SVG_UI.mistake;
+        verdictDot.className = 'explain-verdict-dot ' + (state.retry.solved ? 'bg-best' : 'bg-mistake');
+        verdictDot.innerHTML = state.retry.solved ? SVG_UI.star : SVG_UI.mistake;
+        headline.textContent = state.retry.solved
+          ? `ยอดเยี่ยม! แก้เป็น ${state.retry.bestSan} สำเร็จ`
+          : `ลองเดินแก้ใหม่แทน ${rev.san}`;
+        evalPill.textContent = rev.clsMeta.textTag;
+        metricsStrip.classList.remove('visible');
+        coachSpeech.textContent = state.retry.feedback;
+        textSub.textContent = state.retry.solved
+          ? 'คุณเลือกเดินตาที่แข็งแกร่งที่สุดตาม Stockfish ได้สำเร็จ!'
+          : 'ลากหรือแตะตัวหมากบนกระดาน หรือกดปุ่มคำใบ้/เฉลยที่แถบด้านบนกระดาน';
+        whyBox.style.display = 'none';
+        pvRow.style.display = 'none';
         return;
       }
 
       if (state.currentPly === 0) {
-        const metricsStrip = document.getElementById('explainMetricsStrip');
-        card.style.borderLeftColor = 'var(--accent-green)';
+        bubble.style.borderTopColor = 'var(--accent-green)';
         icon.className = 'explain-icon-circle bg-best';
         icon.innerHTML = SVG_UI.book;
+        verdictDot.className = 'explain-verdict-dot bg-book';
+        verdictDot.innerHTML = SVG_UI.book;
         headline.textContent = state.game.ecoCode ? `${state.game.ecoCode} • ${state.game.openingName}` : state.game.openingName;
         const ev0 = state.review?.positionWhiteEvals?.[0];
         evalPill.textContent = ev0 ? formatEvalDisplay(ev0.whiteCp, ev0.whiteMate, null) : '+0.20';
@@ -5465,66 +6576,70 @@
 
         if (state.review) {
           metricsStrip.classList.add('visible');
-          document.getElementById('metricMoveAcc').textContent = `ระดับการเล่น: ${wName} ~${state.review.whiteGameRating} | ${bName} ~${state.review.blackGameRating}`;
+          document.getElementById('metricMoveAcc').textContent = `Game Rating: ${wName} ~${state.review.whiteGameRating} | ${bName} ~${state.review.blackGameRating}`;
           document.getElementById('metricWinShift').textContent = `ACPL: ขาว ${state.review.whiteAcpl} cp | ดำ ${state.review.blackAcpl} cp`;
-          textEn.textContent = `วิเคราะห์ครบทั้ง ${state.game.moves.length} ครึ่งตาแล้ว • Accuracy: ${wName} ${state.review.whiteAccuracy.toFixed(1)}% vs ${bName} ${state.review.blackAccuracy.toFixed(1)}%`;
-          textTh.textContent = state.game.headers.Termination || state.game.headers.Result || '';
+          coachSpeech.textContent = `วิเคราะห์ครบ ${state.game.moves.length} ครึ่งตาแล้ว — ${wName} แม่นยำ ${state.review.whiteAccuracy.toFixed(1)}% vs ${bName} ${state.review.blackAccuracy.toFixed(1)}%`;
+          textSub.textContent = state.game.headers.Termination || state.game.headers.Result || '';
 
           whyBox.style.display = 'block';
-          whyTitle.textContent = 'สรุปภาพรวมและจุดเปลี่ยนของเกม (Coach Overview):';
+          whyTitle.textContent = 'บทสรุปจากโค้ชและจุดเปลี่ยนของเกม (Coach Summary):';
           const tp = state.review.keyTurningPoint;
           if (tp) {
             const tpNo = Math.floor((tp.ply - 1) / 2) + 1 + (tp.side === 'w' ? '.' : '...');
-            whyBody.textContent = `เปิดเกมแบบ ${state.game.openingName} • จุดเปลี่ยนสำคัญที่สุดเกิดขึ้นที่ตา ${tpNo} ${tp.san} (${tp.clsMeta.labelTh} โอกาสชนะแกว่ง ${tp.winLoss.toFixed(0)}% — ตาที่ดีที่สุดคือ ${tp.bestSan})`;
+            whyBody.textContent = `เปิดเกมแบบ ${state.game.openingName} • จุดเปลี่ยนสำคัญอยู่ที่ตา ${tpNo} ${tp.san} (${tp.clsMeta.labelTh} โอกาสชนะแกว่ง ${tp.winLoss.toFixed(0)}% — ตาดีสุดคือ ${tp.bestSan})`;
             pvRow.style.display = 'flex';
-            pvCode.textContent = `จุดเปลี่ยนสำคัญ: ตาที่ ${tpNo} ${tp.san}`;
+            pvCode.textContent = `จุดเปลี่ยนเกม: ${tpNo} ${tp.san}`;
             btnSimPv.style.display = 'inline-flex';
-            btnSimPv.textContent = `กระโดดไปดูจุดเปลี่ยน (${tpNo} ${tp.san})`;
+            btnSimPv.textContent = `ไปดูจุดเปลี่ยน (${tpNo} ${tp.san})`;
             btnSimPv.onclick = () => goToPly(tp.ply, true);
           } else {
-            whyBody.textContent = `ทั้งสองฝ่ายรักษามาตรฐานการเล่นได้ดีตลอด ${Math.ceil(state.game.moves.length / 2)} ตา โดยไม่มีจังหวะพลาดพลิกเกมรุนแรง`;
+            whyBody.textContent = `ทั้งสองฝ่ายควบคุมจังหวะเกมได้สม่ำเสมอตลอด ${Math.ceil(state.game.moves.length / 2)} ตา`;
             pvRow.style.display = 'none';
           }
         } else {
           metricsStrip.classList.remove('visible');
-          textEn.textContent = 'กดปุ่มลูกศรขวาใต้กระดานเพื่อเดินดูหมาก หรือกด Analyze เพื่อเริ่มวิเคราะห์ทุกตา';
-          textTh.textContent = `${wName} พบ ${bName} • ${state.game.headers.Termination || state.game.headers.Result || ''}`;
+          coachSpeech.textContent = `${wName} พบ ${bName} — กดลูกศรใต้กระดานเพื่อไล่ดูตาเดิน หรือกด Analyze เพื่อเริ่มวิเคราะห์ระดับมืออาชีพ`;
+          textSub.textContent = state.game.headers.Termination || state.game.headers.Result || '';
           whyBox.style.display = 'none';
           pvRow.style.display = 'none';
         }
         return;
       }
 
-      const metricsStrip = document.getElementById('explainMetricsStrip');
       const mv = state.game.moves[state.currentPly - 1];
       const moveNo = Math.floor((state.currentPly - 1) / 2) + 1 + (mv.color === 'w' ? '.' : '...');
 
       if (!state.review) {
         metricsStrip.classList.remove('visible');
-        card.style.borderLeftColor = 'var(--text-muted)';
+        bubble.style.borderTopColor = '#7d7a72';
         icon.className = 'explain-icon-circle';
         icon.style.background = '#55524d';
         icon.textContent = mv.color === 'w' ? 'W' : 'B';
+        verdictDot.className = 'explain-verdict-dot';
+        verdictDot.style.background = '#55524d';
+        verdictDot.textContent = mv.color === 'w' ? 'W' : 'B';
         headline.textContent = `${moveNo} ${mv.san}`;
         evalPill.textContent = state.game.states[state.currentPly].inCheckmate ? 'Checkmate #' : 'รอวิเคราะห์';
-        textEn.textContent = state.game.states[state.currentPly].inCheckmate
+        coachSpeech.textContent = state.game.states[state.currentPly].inCheckmate
           ? `${mv.san} รุกฆาตจบเกม (${state.game.headers.Result || ''})`
-          : 'กดปุ่ม Analyze เพื่อให้ Stockfish คำนวณเหตุผลเชิงลึกและแนวทางรุกฆาต';
-        textTh.textContent = '';
+          : 'กดปุ่ม Analyze เพื่อให้ Stockfish และโค้ชวิเคราะห์เหตุผลเชิงกลยุทธ์และหาจังหวะพลาด';
+        textSub.textContent = '';
         whyBox.style.display = 'none';
         pvRow.style.display = 'none';
         return;
       }
 
       icon.style.background = '';
+      verdictDot.style.background = '';
       const rev = state.review.moveReviews[state.currentPly - 1];
-      card.style.borderLeftColor = rev.clsMeta.color;
+      const coach = rev.coach || {};
+      bubble.style.borderTopColor = rev.clsMeta.color;
       icon.className = 'explain-icon-circle ' + rev.clsMeta.css;
       icon.innerHTML = rev.clsMeta.iconHtml;
+      verdictDot.className = 'explain-verdict-dot ' + rev.clsMeta.css;
+      verdictDot.innerHTML = rev.clsMeta.iconHtml;
 
-      headline.textContent = rev.deliveredMate
-        ? `${moveNo} ${rev.san} — รุกฆาต! (${rev.clsMeta.labelEn})`
-        : `${moveNo} ${rev.san} • ${rev.clsMeta.labelTh} (${rev.clsMeta.labelEn})`;
+      headline.textContent = coach.verdictHeadline || `${moveNo} ${rev.san} • ${rev.clsMeta.labelTh}`;
 
       const evBefore = rev.whiteEvalBefore;
       const evAfter = rev.whiteEvalAfter;
@@ -5534,26 +6649,48 @@
 
       metricsStrip.classList.add('visible');
       document.getElementById('metricMoveAcc').textContent = `ความแม่นยำตานี้ ${rev.accuracy.toFixed(0)}%`;
-      document.getElementById('metricWinShift').textContent = `โอกาสชนะ ${rev.winBefore.toFixed(0)}% -> ${rev.winAfter.toFixed(0)}%`;
-      textEn.textContent = rev.textEn;
-      textTh.textContent = rev.textTh;
+      document.getElementById('metricWinShift').textContent = rev.clsKey === 'Book'
+        ? 'Book Theory'
+        : `Win% ${rev.winBefore.toFixed(0)}% -> ${rev.winAfter.toFixed(0)}%`;
 
-      // Always show WHY the best move is best!
+      coachSpeech.textContent = coach.coachSpeech || rev.textTh;
+      textSub.textContent = rev.textEn;
+
+      const isErr = ['Inaccuracy', 'Mistake', 'Miss', 'Blunder'].includes(rev.clsKey);
       whyBox.style.display = 'block';
-      whyTitle.textContent = rev.isEngineTopChoice
-        ? `ทำไม ${rev.san} ถึงเป็นตาที่ดีที่สุด:`
-        : `ทำไม ${rev.bestSan} ถึงเป็นตาที่ดีที่สุดแทนที่จะเดิน ${rev.san}:`;
-      whyBody.textContent = rev.whyBest;
+      whyBox.classList.toggle('is-warning', ['Mistake', 'Miss', 'Blunder'].includes(rev.clsKey));
+      whyTitle.textContent = coach.bestMoveBoxTitle || (rev.isEngineTopChoice ? `รายละเอียดแผนของ ${rev.san}:` : `ทางที่ดีกว่าคือ ${rev.bestSan}:`);
+      whyBody.textContent = coach.bestMoveReason || rev.whyBest;
 
-      if (rev.pvSanLine && !rev.deliveredMate) {
+      const preFen = state.game.fens[state.currentPly - 1];
+      const postFen = state.game.fens[state.currentPly];
+      const hasPv = Boolean(rev.pvSanLine && !rev.deliveredMate);
+      const hasRefutation = Boolean(isErr && rev.punishPvUci && rev.punishPvUci.length > 0 && !rev.deliveredMate);
+
+      if (hasPv || isErr) {
         pvRow.style.display = 'flex';
-        pvCode.textContent = 'แนวทางที่ดีที่สุด: ' + rev.pvSanLine;
-        btnSimPv.style.display = 'inline-flex';
-        btnSimPv.textContent = rev.isEngineTopChoice
-          ? `จำลองภาคต่อ (${rev.bestSan})`
-          : `ลองเดินตาดีที่สุด (${rev.bestSan})`;
-        const preFen = state.game.fens[state.currentPly - 1];
-        btnSimPv.onclick = () => startVariationSimulation(preFen, rev.pvUci, `จำลองตาที่ดีที่สุด: ${rev.bestSan}`);
+        pvCode.textContent = hasPv ? ('แนวทางดีสุด: ' + rev.pvSanLine) : '';
+        pvCode.style.display = hasPv ? 'inline-block' : 'none';
+
+        if (hasPv) {
+          btnSimPv.style.display = 'inline-flex';
+          btnSimPv.textContent = rev.isEngineTopChoice ? `จำลองภาคต่อ (${rev.bestSan})` : `ดูแนวทางดีสุด (${rev.bestSan})`;
+          btnSimPv.onclick = () => startVariationSimulation(preFen, rev.pvUci, `จำลองตาที่ดีที่สุด: ${rev.bestSan}`);
+        } else {
+          btnSimPv.style.display = 'none';
+        }
+
+        if (hasRefutation && btnShowRef) {
+          btnShowRef.style.display = 'inline-flex';
+          const refSan = uciToSan(postFen, rev.punishPvUci[0]);
+          btnShowRef.textContent = `ดูการลงโทษ (${refSan})`;
+          btnShowRef.onclick = () => startVariationSimulation(postFen, rev.punishPvUci, `วิธีลงโทษตา ${rev.san}: ${rev.punishSanLine || refSan}`);
+        }
+
+        if (isErr && !state.game.isFenPosition && btnRetry) {
+          btnRetry.style.display = 'inline-flex';
+          btnRetry.onclick = () => startRetryMistake(state.currentPly);
+        }
       } else {
         pvRow.style.display = 'none';
       }
@@ -5622,6 +6759,32 @@
       }
       ctx.stroke();
 
+      // Phase dividers (Opening / Middlegame / Endgame)
+      if (state.review.openingEndPly && state.review.openingEndPly < n - 2) {
+        const ox = xOf(state.review.openingEndPly);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.moveTo(ox, 0);
+        ctx.lineTo(ox, h);
+        ctx.stroke();
+        ctx.restore();
+      }
+      if (state.review.midEndPly && state.review.midEndPly < n - 2 && state.review.midEndPly > state.review.openingEndPly + 2) {
+        const mx = xOf(state.review.midEndPly);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.moveTo(mx, 0);
+        ctx.lineTo(mx, h);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       for (const rev of state.review.moveReviews) {
         if (['Blunder', 'Miss', 'Mistake', 'Brilliant', 'Great'].includes(rev.clsKey)) {
           const x = xOf(rev.ply);
@@ -5680,6 +6843,14 @@
         syncPair('btnPrev', 'btnPanelPrev', state.sim.step <= 0);
         syncPair('btnNext', 'btnPanelNext', state.sim.step >= maxStep);
         syncPair('btnLast', 'btnPanelLast', state.sim.step >= maxStep);
+        document.getElementById('btnNextKey').disabled = true;
+        return;
+      }
+      if (state.retry.active) {
+        syncPair('btnFirst', 'btnPanelFirst', false);
+        syncPair('btnPrev', 'btnPanelPrev', false);
+        syncPair('btnNext', 'btnPanelNext', false);
+        syncPair('btnLast', 'btnPanelLast', false);
         document.getElementById('btnNextKey').disabled = true;
         return;
       }
@@ -5750,6 +6921,7 @@
 
     function goToPly(targetPly, withSound = false, animOpts = null) {
       if (!state.game) return Promise.resolve();
+      exitRetryMistake(true);
       if (!(animOpts && animOpts.fromKeyAnim)) {
         cancelKeyMovePlayback();
       }
@@ -5757,6 +6929,10 @@
       const maxPly = state.game.moves.length;
       const clamped = Math.max(0, Math.min(maxPly, targetPly));
       state.currentPly = clamped;
+
+      if (clamped > 0 && state.review && state.reviewTab === 'report' && !state.userPinnedReportTab) {
+        switchReviewSubtab('moves', false);
+      }
 
       if (withSound && clamped > 0) {
         const mv = state.game.moves[clamped - 1];
@@ -5768,6 +6944,7 @@
 
       renderBoard();
       highlightActiveMoveCell();
+      renderEngineLinesCard();
       updateExplainCard();
       drawEvalGraph();
       updateNavButtons();
@@ -5857,6 +7034,7 @@
     function jumpToNextKeyMove() {
       if (!state.review || state.review.isFenReview) return;
       exitVariationSimulation();
+      state.userPinnedReportTab = false;
 
       // Lock strictly to OUR color at the bottom of the board
       const ourColor = getOurBoardColor();
@@ -5992,12 +7170,13 @@
       updateProgressUI(0);
 
       try {
-        await Promise.all(poolInfo.workers.map(async (workerInstance) => {
-          while (true) {
+        const workerCount = poolInfo.workers.length;
+        const chunkSize = Math.ceil(totalPositions / workerCount);
+        await Promise.all(poolInfo.workers.map(async (workerInstance, wIdx) => {
+          const startPos = wIdx * chunkSize;
+          const endPos = Math.min(totalPositions, startPos + chunkSize);
+          for (let idx = startPos; idx < endPos; idx++) {
             if (myToken !== state.runToken) return;
-            const idx = nextIdx++;
-            if (idx >= totalPositions) return;
-
             const st = parsed.states[idx];
             if (st.inCheckmate || st.inDraw) {
               rawEvals[idx] = { bestMove: '', pv1: { depth, cp: 0, mate: st.inCheckmate ? 0 : null, uci: '', pv: [] }, pv2: null };
@@ -6031,12 +7210,14 @@
       progressSec.classList.remove('visible');
 
       state.review = classifyAllMoves(parsed, rawEvals);
+      state.userPinnedReportTab = false;
       document.getElementById('summaryDepthTag').textContent = `Depth ${depth}`;
       document.getElementById('inputDrawer').classList.add('collapsed');
 
       renderSummaryBreakdown();
       renderFasterCheckmateCard();
       renderMoveList();
+      switchReviewSubtab('report', false);
       playChessSound('promote');
       goToPly(0, false);
       if (window.innerWidth <= 1060) {
@@ -6421,7 +7602,15 @@
         suppressNextBotClick = true;
         setTimeout(() => { suppressNextBotClick = false; }, 160);
 
-        if (!committed || state.mode !== 'bot' || !state.bot.chess || state.bot.thinking) {
+        if (!committed || state.mode !== activeDrag.mode) {
+          renderBoard();
+          return;
+        }
+        if (activeDrag.mode === 'bot' && (!state.bot.chess || state.bot.thinking)) {
+          renderBoard();
+          return;
+        }
+        if (activeDrag.mode === 'retry' && (!state.retry.active || state.retry.solved || state.retry.locked)) {
           renderBoard();
           return;
         }
@@ -6433,7 +7622,11 @@
             openPromotionModal(activeDrag.fromSq, dropSq, activeDrag.turnColor, true);
             return;
           }
-          executeBotMoveUci(activeDrag.fromSq + dropSq, false, true);
+          if (activeDrag.mode === 'bot') {
+            executeBotMoveUci(activeDrag.fromSq + dropSq, false, true);
+          } else {
+            executeRetryMoveUci(activeDrag.fromSq + dropSq, true);
+          }
           return;
         }
 
@@ -6444,15 +7637,25 @@
       const onPointerCancel = (e) => finishDrag(e, false);
 
       boardEl.addEventListener('pointerdown', (e) => {
-        if (state.mode !== 'bot' || !state.bot.chess || state.bot.thinking) return;
-        const c = state.bot.chess;
-        if (c.game_over()) return;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
 
-        const turnColor = c.turn();
-        const autoPlay = document.getElementById('chkBotAutoPlay').checked;
-        if (autoPlay && turnColor !== state.bot.opponentColor) return;
+        let activeMode = null;
+        let c = null;
+        if (state.mode === 'bot' && state.bot.chess && !state.bot.thinking) {
+          c = state.bot.chess;
+          if (c.game_over()) return;
+          const autoPlay = document.getElementById('chkBotAutoPlay').checked;
+          if (autoPlay && c.turn() !== state.bot.opponentColor) return;
+          activeMode = 'bot';
+        } else if (state.mode === 'review' && state.retry.active && !state.retry.solved && !state.retry.locked) {
+          c = new Chess(state.retry.currentFen || state.retry.fenStart);
+          if (c.game_over()) return;
+          activeMode = 'retry';
+        } else {
+          return;
+        }
 
+        const turnColor = c.turn();
         const sqEl = e.target.closest('.sq');
         const fromSq = sqEl?.dataset.square;
         if (!fromSq) return;
@@ -6463,8 +7666,9 @@
         const legalMoves = c.moves({ square: fromSq, verbose: true });
         if (!legalMoves.length) return;
 
-        showBotError(null);
+        if (activeMode === 'bot') showBotError(null);
         botDrag = {
+          mode: activeMode,
           pointerId: e.pointerId,
           pointerType: e.pointerType || 'mouse',
           fromSq,
@@ -6538,7 +7742,11 @@
         btn.innerHTML = CBURNETT_SVG[color + p.toUpperCase()];
         btn.addEventListener('click', () => {
           modal.classList.remove('visible');
-          executeBotMoveUci(fromSq + toSq + p, false, skipSlide);
+          if (state.mode === 'review' && state.retry.active) {
+            executeRetryMoveUci(fromSq + toSq + p, skipSlide);
+          } else {
+            executeBotMoveUci(fromSq + toSq + p, false, skipSlide);
+          }
         });
         choices.appendChild(btn);
       }
@@ -6631,6 +7839,8 @@
 
     function initApp() {
       buildOpeningBook();
+      const portraitEl = document.getElementById('coachPortrait');
+      if (portraitEl) portraitEl.innerHTML = SVG_UI.coachAvatar;
 
       const pgnInput = document.getElementById('pgnInput');
       pgnInput.value = '';
@@ -6745,6 +7955,30 @@
       });
 
       document.getElementById('btnExitSim').addEventListener('click', exitVariationSimulation);
+
+      document.getElementById('btnTabReport').addEventListener('click', () => switchReviewSubtab('report', true));
+      document.getElementById('btnTabMoves').addEventListener('click', () => switchReviewSubtab('moves', true));
+      document.getElementById('btnStartKeyReview').addEventListener('click', () => {
+        switchReviewSubtab('moves', false);
+        jumpToNextKeyMove();
+      });
+
+      document.getElementById('btnSimHint').addEventListener('click', () => {
+        if (!state.retry.active || state.retry.solved || !state.retry.bestUci) return;
+        state.retry.hintShown = true;
+        const fromSq = state.retry.bestUci.slice(0, 2);
+        const c = new Chess(state.retry.fenStart);
+        const p = c.get(fromSq);
+        const pName = p ? PIECE_NAME_TH[p.type] : 'หมาก';
+        state.retry.feedback = `คำใบ้: ลองขยับ${pName}ที่ช่อง ${fromSq} (ไฮไลต์สีทองบนกระดาน)`;
+        renderBoard();
+        updateExplainCard();
+      });
+
+      document.getElementById('btnSimReveal').addEventListener('click', () => {
+        if (!state.retry.active || state.retry.solved || !state.retry.bestUci) return;
+        executeRetryMoveUci(state.retry.bestUci, false);
+      });
 
       // Send current Review position into AI Master Bot
       document.getElementById('btnOpenInBot').addEventListener('click', () => {
@@ -6929,7 +8163,7 @@
         } else if (e.key === 'End' || e.key === 'ArrowDown') {
           e.preventDefault();
           stepNavLast();
-        } else if (e.key === 'Escape' && state.sim.active) {
+        } else if (e.key === 'Escape' && (state.sim.active || state.retry.active)) {
           e.preventDefault();
           exitVariationSimulation();
         } else if (e.key === 'f' || e.key === 'F') {
