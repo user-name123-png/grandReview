@@ -5379,15 +5379,33 @@
       return state.flipped ? 'b' : 'w';
     }
 
+    function getOurKeyMoves() {
+      if (!state.review || state.review.isFenReview) return [];
+      const ourColor = getOurBoardColor();
+      const keySet = new Set(['Brilliant', 'Great', 'Miss', 'Mistake', 'Blunder']);
+      let list = state.review.moveReviews.filter(r => r.side === ourColor && keySet.has(r.clsKey));
+      if (!list.length) {
+        list = state.review.moveReviews.filter(r => r.side === ourColor && r.clsKey === 'Inaccuracy');
+      }
+      return list;
+    }
+
     function syncNextKeyButtonLabel() {
       const lbl = document.getElementById('nextKeyLabel');
       const btn = document.getElementById('btnNextKey');
       if (!lbl || !btn) return;
       const isWhite = getOurBoardColor() === 'w';
       lbl.textContent = isWhite ? 'ตาสำคัญ (ขาว)' : 'ตาสำคัญ (ดำ)';
-      btn.title = isWhite
-        ? 'กระโดดไปยังตาสำคัญของฝั่งขาว (ด้านล่างกระดาน) พร้อมอนิเมชั่น ช้า-เร็ว-ช้า'
-        : 'กระโดดไปยังตาสำคัญของฝั่งดำ (ด้านล่างกระดาน) พร้อมอนิเมชั่น ช้า-เร็ว-ช้า';
+      const keyList = getOurKeyMoves();
+      const basePly = (state.isKeyAnimating && state.keyAnimTargetPly !== null) ? state.keyAnimTargetPly : state.currentPly;
+      const hasNext = keyList.some(r => r.ply > basePly);
+      if (state.review && !state.review.isFenReview && keyList.length > 0 && !hasNext) {
+        btn.title = `ดูครบทุกตาสำคัญของฝั่ง${isWhite ? 'ขาว' : 'ดำ'}แล้ว`;
+      } else {
+        btn.title = isWhite
+          ? 'กระโดดไปยังตาสำคัญของฝั่งขาว (ด้านล่างกระดาน) พร้อมอนิเมชั่น ช้า-เร็ว-ช้า'
+          : 'กระโดดไปยังตาสำคัญของฝั่งดำ (ด้านล่างกระดาน) พร้อมอนิเมชั่น ช้า-เร็ว-ช้า';
+      }
     }
 
     function cancelKeyMovePlayback() {
@@ -6859,7 +6877,10 @@
       syncPair('btnPrev', 'btnPanelPrev', !total || state.currentPly <= 0);
       syncPair('btnNext', 'btnPanelNext', !total || state.currentPly >= total);
       syncPair('btnLast', 'btnPanelLast', !total || state.currentPly >= total);
-      document.getElementById('btnNextKey').disabled = !state.review || state.review.isFenReview;
+      const keyList = getOurKeyMoves();
+      const keyBasePly = (state.isKeyAnimating && state.keyAnimTargetPly !== null) ? state.keyAnimTargetPly : state.currentPly;
+      const hasNextKey = keyList.some(r => r.ply > keyBasePly);
+      document.getElementById('btnNextKey').disabled = !state.review || state.review.isFenReview || !hasNextKey;
     }
 
     function stepNavFirst() {
@@ -7027,6 +7048,8 @@
           state.isKeyAnimating = false;
           state.keyAnimTargetPly = null;
           if (btnKey) btnKey.classList.remove('key-playing');
+          updateNavButtons();
+          syncNextKeyButtonLabel();
         }
       }
     }
@@ -7036,23 +7059,27 @@
       exitVariationSimulation();
       state.userPinnedReportTab = false;
 
-      // Lock strictly to OUR color at the bottom of the board
+      // Lock strictly to OUR color at the bottom of the board and stop at the last key move (never loop)
       const ourColor = getOurBoardColor();
-      const keySet = new Set(['Brilliant', 'Great', 'Miss', 'Mistake', 'Blunder']);
-      let list = state.review.moveReviews.filter(r => r.side === ourColor && keySet.has(r.clsKey));
-      if (!list.length) {
-        list = state.review.moveReviews.filter(r => r.side === ourColor && r.clsKey === 'Inaccuracy');
-      }
+      const list = getOurKeyMoves();
       if (!list.length) {
         const textEl = document.getElementById('liveStripText');
         if (textEl) {
           textEl.textContent = `ฝั่ง${ourColor === 'w' ? 'ขาว' : 'ดำ'}ไม่มีตาสำคัญหรือจุดพลาดเด่นในเกมนี้`;
         }
+        updateNavButtons();
+        syncNextKeyButtonLabel();
         return;
       }
 
       const basePly = (state.isKeyAnimating && state.keyAnimTargetPly !== null) ? state.keyAnimTargetPly : state.currentPly;
-      const next = list.find(r => r.ply > basePly) || list[0];
+      const next = list.find(r => r.ply > basePly);
+      if (!next) {
+        cancelKeyMovePlayback();
+        updateNavButtons();
+        syncNextKeyButtonLabel();
+        return;
+      }
       animateSlowFastSlowToPly(next.ply);
     }
 
@@ -8005,6 +8032,7 @@
         state.flipped = !state.flipped;
         playChessSound('move');
         renderBoard();
+        updateNavButtons();
       };
       document.getElementById('btnFlipPrimary').addEventListener('click', toggleFlip);
       document.getElementById('btnFlipBot').addEventListener('click', toggleFlip);
