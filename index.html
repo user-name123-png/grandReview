@@ -317,6 +317,18 @@
       border-color: rgba(27, 172, 166, 0.45);
     }
 
+    .status-pill.draw-pill {
+      background: rgba(168, 165, 160, 0.2);
+      color: #dedad2;
+      border-color: rgba(168, 165, 160, 0.48);
+    }
+
+    .status-pill.resign-pill {
+      background: rgba(224, 47, 36, 0.2);
+      color: #ffb3ad;
+      border-color: rgba(224, 47, 36, 0.48);
+    }
+
     .captured-row {
       display: flex;
       align-items: center;
@@ -671,6 +683,44 @@
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.52), 0 0 0 2px #fff;
     }
 
+    .board-win-badge,
+    .board-draw-badge,
+    .board-resign-badge {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.52), 0 0 0 2px #fff;
+      animation: popBadge 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .board-win-badge {
+      background: #81b64c;
+    }
+
+    .board-draw-badge {
+      background: #6c6a66;
+    }
+
+    .board-resign-badge {
+      background: #c8372d;
+    }
+
+    .board-win-badge svg,
+    .board-resign-badge svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .board-draw-badge svg {
+      width: 16px;
+      height: 16px;
+    }
+
     /* Promotion Chooser Overlay */
     .promo-modal {
       display: none;
@@ -839,8 +889,26 @@
     /* DIRECT UNDER-BOARD NAVIGATION CONTROLS (Mobile & Desktop Thumb Bar!) */
     .under-board-controls {
       display: grid;
-      grid-template-columns: repeat(4, 1fr) auto auto;
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
+    }
+
+    .key-nav-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .key-nav-row .ctrl-btn {
+      min-width: 0;
+      padding: 0 9px;
+      white-space: nowrap;
+    }
+
+    .key-nav-row .ctrl-btn span {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .ctrl-btn {
@@ -2386,10 +2454,15 @@
       }
 
       #reviewBoardNav.under-board-controls {
-        grid-template-columns: repeat(4, minmax(36px, 1fr)) minmax(104px, auto) 40px;
+        grid-template-columns: repeat(5, minmax(36px, 1fr));
         gap: 5px;
       }
 
+      .key-nav-row {
+        gap: 5px;
+      }
+
+      #btnPrevKey,
       #btnNextKey {
         padding: 0 7px;
         font-size: 11px;
@@ -2593,13 +2666,19 @@
         <button type="button" class="ctrl-btn" id="btnLast" title="ไปตาสุดท้าย (End)">
           <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
         </button>
-        <button type="button" class="ctrl-btn accent-amber" id="btnNextKey" title="กระโดดไปยังตาสำคัญของฝั่งที่อยู่ด้านล่างกระดาน">
-          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <span id="nextKeyLabel">ตาสำคัญ (ขาว)</span>
-        </button>
         <button type="button" class="ctrl-btn" id="btnFlipPrimary" title="พลิกกระดาน (F)">
           <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
         </button>
+        <div class="key-nav-row">
+          <button type="button" class="ctrl-btn accent-amber" id="btnPrevKey" title="ย้อนกลับไปยังตาสำคัญก่อนหน้าของฝั่งที่อยู่ด้านล่างกระดาน">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polygon points="20 3 13 12 20 21 20 3" fill="currentColor" fill-opacity="0.22"/></svg>
+            <span id="prevKeyLabel">ตาสำคัญก่อนหน้า (ขาว)</span>
+          </button>
+          <button type="button" class="ctrl-btn accent-amber" id="btnNextKey" title="กระโดดไปยังตาสำคัญถัดไปของฝั่งที่อยู่ด้านล่างกระดาน">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span id="nextKeyLabel">ตาสำคัญถัดไป (ขาว)</span>
+          </button>
+        </div>
       </nav>
 
       <!-- AI BOT UNDER-BOARD ACTION BAR (Shown when in AI Master Bot Mode) -->
@@ -3086,6 +3165,9 @@
       blunder:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 8.2a2.6 2.6 0 0 1 5.1.8c0 1.8-2.5 2.2-2.5 4.2"/><circle cx="7.8" cy="17.9" r="1.15" fill="currentColor" stroke="none"/><path d="M13.6 8.2a2.6 2.6 0 0 1 5.1.8c0 1.8-2.5 2.2-2.5 4.2"/><circle cx="16.2" cy="17.9" r="1.15" fill="currentColor" stroke="none"/></svg>',
       coachAvatar: '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="22" fill="#2d3e20" stroke="#81b64c" stroke-width="1.5"/><path d="M16 14l4 4 4-6 4 6 4-4-1.8 6.2H17.8L16 14z" fill="#f7c631"/><path d="M18 36c0-4.8 2.6-8.4 6-10.2 3.4 1.8 6 5.4 6 10.2v2H18v-2z" fill="#f2f1ec"/><circle cx="24" cy="24.5" r="5.5" fill="#f2f1ec"/><path d="M20.5 23.8c1-1.3 5.8-1.3 7 0" stroke="#2d3e20" stroke-width="1.4" stroke-linecap="round"/><path d="M15 39.5h18" stroke="#81b64c" stroke-width="2.2" stroke-linecap="round"/></svg>',
       crown:       '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>',
+      drawIcon:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 4.8v6.2"/><path d="M4.7 6.3l1.5-1.5"/><path d="M4.8 11h2.8"/><line x1="16.2" y1="5.2" x2="7.8" y2="18.8"/><path d="M14.2 13.8c0-1.1.9-1.9 2.1-1.9 1.2 0 2.1.8 2.1 1.9 0 1.3-1.4 2.3-4.2 4.7h4.4"/></svg>',
+      resignFlag:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 20.5V4"/><path d="M5.5 4.2h11.5l-2.3 4.3L17 12.8H5.5" fill="currentColor" fill-opacity="0.3"/></svg>',
+      timeoutClock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><polyline points="12 7.5 12 12 15 13.8"/></svg>',
       external:    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
       volOn:       '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>',
       volOff:      '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
@@ -5383,28 +5465,38 @@
       if (!state.review || state.review.isFenReview) return [];
       const ourColor = getOurBoardColor();
       const keySet = new Set(['Brilliant', 'Great', 'Miss', 'Mistake', 'Blunder']);
-      let list = state.review.moveReviews.filter(r => r.side === ourColor && keySet.has(r.clsKey));
+      let list = state.review.moveReviews.filter(r => r.side === ourColor && (keySet.has(r.clsKey) || r.deliveredMate));
       if (!list.length) {
-        list = state.review.moveReviews.filter(r => r.side === ourColor && r.clsKey === 'Inaccuracy');
+        list = state.review.moveReviews.filter(r => r.side === ourColor && (r.clsKey === 'Inaccuracy' || r.deliveredMate));
       }
       return list;
     }
 
     function syncNextKeyButtonLabel() {
-      const lbl = document.getElementById('nextKeyLabel');
-      const btn = document.getElementById('btnNextKey');
-      if (!lbl || !btn) return;
+      const lblNext = document.getElementById('nextKeyLabel');
+      const btnNext = document.getElementById('btnNextKey');
+      const lblPrev = document.getElementById('prevKeyLabel');
+      const btnPrev = document.getElementById('btnPrevKey');
+      if (!lblNext || !btnNext) return;
       const isWhite = getOurBoardColor() === 'w';
-      lbl.textContent = isWhite ? 'ตาสำคัญ (ขาว)' : 'ตาสำคัญ (ดำ)';
+      const sideLabel = isWhite ? 'ขาว' : 'ดำ';
+      lblNext.textContent = `ตาสำคัญถัดไป (${sideLabel})`;
+      if (lblPrev) lblPrev.textContent = `ตาสำคัญก่อนหน้า (${sideLabel})`;
       const keyList = getOurKeyMoves();
       const basePly = (state.isKeyAnimating && state.keyAnimTargetPly !== null) ? state.keyAnimTargetPly : state.currentPly;
+      const hasPrev = keyList.some(r => r.ply < basePly);
       const hasNext = keyList.some(r => r.ply > basePly);
       if (state.review && !state.review.isFenReview && keyList.length > 0 && !hasNext) {
-        btn.title = `ดูครบทุกตาสำคัญของฝั่ง${isWhite ? 'ขาว' : 'ดำ'}แล้ว`;
+        btnNext.title = `ดูครบทุกตาสำคัญของฝั่ง${sideLabel}แล้ว`;
       } else {
-        btn.title = isWhite
-          ? 'กระโดดไปยังตาสำคัญของฝั่งขาว (ด้านล่างกระดาน) พร้อมอนิเมชั่น ช้า-เร็ว-ช้า'
-          : 'กระโดดไปยังตาสำคัญของฝั่งดำ (ด้านล่างกระดาน) พร้อมอนิเมชั่น ช้า-เร็ว-ช้า';
+        btnNext.title = `กระโดดไปยังตาสำคัญถัดไปของฝั่ง${sideLabel} (ด้านล่างกระดาน) พร้อมอนิเมชั่น ช้า-เร็ว-ช้า`;
+      }
+      if (btnPrev) {
+        if (state.review && !state.review.isFenReview && keyList.length > 0 && !hasPrev) {
+          btnPrev.title = `ไม่มีตาสำคัญก่อนหน้าของฝั่ง${sideLabel}แล้ว`;
+        } else {
+          btnPrev.title = `ย้อนกลับไปยังตาสำคัญก่อนหน้าของฝั่ง${sideLabel} (ด้านล่างกระดาน) พร้อมอนิเมชั่น ช้า-เร็ว-ช้า`;
+        }
       }
     }
 
@@ -5412,8 +5504,10 @@
       state.keyAnimToken++;
       state.isKeyAnimating = false;
       state.keyAnimTargetPly = null;
-      const btn = document.getElementById('btnNextKey');
-      if (btn) btn.classList.remove('key-playing');
+      const btnNext = document.getElementById('btnNextKey');
+      const btnPrev = document.getElementById('btnPrevKey');
+      if (btnNext) btnNext.classList.remove('key-playing');
+      if (btnPrev) btnPrev.classList.remove('key-playing');
     }
 
     function clearActivePieceAnimations() {
@@ -5526,6 +5620,57 @@
       });
     }
 
+    function getBoardOutcomeBadges(curState) {
+      const badges = { w: null, b: null };
+      if (!curState) return badges;
+
+      if (curState.inCheckmate) {
+        const loser = curState.turn;
+        const winner = loser === 'w' ? 'b' : 'w';
+        badges[loser] = { className: 'board-mate-badge', html: '#', title: 'Checkmate (รุกฆาต)' };
+        badges[winner] = { className: 'board-win-badge', html: SVG_UI.crown, title: 'ชนะ (Checkmate)' };
+        return badges;
+      }
+
+      if (curState.inDraw) {
+        const drawSpec = { className: 'board-draw-badge', html: SVG_UI.drawIcon, title: 'เสมอ (1/2 - 1/2)' };
+        badges.w = drawSpec;
+        badges.b = drawSpec;
+        return badges;
+      }
+
+      const isAtGameEnd = (
+        state.mode === 'review' &&
+        !state.sim.active &&
+        !state.retry.active &&
+        state.game &&
+        !state.game.isFenPosition &&
+        state.currentPly === state.game.states.length - 1
+      );
+      if (!isAtGameEnd) return badges;
+
+      const h = state.game.headers || {};
+      const result = (h.Result || '').trim();
+      const term = (h.Termination || '').toLowerCase();
+      const isTimeout = term.includes('time') || term.includes('flag');
+
+      if (result === '1/2-1/2') {
+        const drawSpec = { className: 'board-draw-badge', html: SVG_UI.drawIcon, title: 'เสมอ (1/2 - 1/2)' };
+        badges.w = drawSpec;
+        badges.b = drawSpec;
+      } else if (result === '1-0' || result === '0-1') {
+        const winner = result === '1-0' ? 'w' : 'b';
+        const loser = winner === 'w' ? 'b' : 'w';
+        badges[winner] = { className: 'board-win-badge', html: SVG_UI.crown, title: 'ชนะ' };
+        badges[loser] = {
+          className: 'board-resign-badge',
+          html: isTimeout ? SVG_UI.timeoutClock : SVG_UI.resignFlag,
+          title: isTimeout ? 'แพ้ (หมดเวลา)' : 'ยอมแพ้'
+        };
+      }
+      return badges;
+    }
+
     function renderBoard() {
       clearActivePieceAnimations();
       const boardEl = document.getElementById('chessboard');
@@ -5570,6 +5715,7 @@
         inDraw: chessObj.in_draw() || chessObj.in_stalemate(),
         turn: chessObj.turn()
       };
+      const outcomeBadges = getBoardOutcomeBadges(curState);
       const grid = chessObj.board();
       const activeSelectedSq = isInteractiveBot ? state.bot.selectedSq : (isInteractiveRetry ? state.retry.selectedSq : null);
       const activeLegalTargets = isInteractiveBot ? state.bot.legalTargets : (isInteractiveRetry ? state.retry.legalTargets : []);
@@ -5667,15 +5813,23 @@
             badgeLayer.appendChild(b);
           }
 
-          // Checkmate '#' badge on mated King
-          if (curState.inCheckmate && piece && piece.type === 'k' && piece.color === curState.turn) {
-            const mb = document.createElement('div');
-            mb.className = 'board-mate-badge';
-            mb.textContent = '#';
-            mb.title = 'Checkmate (รุกฆาต)';
-            mb.style.top = `calc(${row * 12.5}% - 6px)`;
-            mb.style.left = `calc(${(col + 1) * 12.5}% - 19px)`;
-            badgeLayer.appendChild(mb);
+          // Outcome badge on Kings (Checkmate '#', Winner crown, Draw '1/2', Resign flag / Timeout clock)
+          if (piece && piece.type === 'k') {
+            const ob = outcomeBadges[piece.color];
+            if (ob) {
+              const hasClsBadgeOnSq = Boolean(
+                state.mode === 'review' && !state.sim.active && !state.retry.active && mvReview && lastMove && lastMove.to === sqName
+              );
+              const mb = document.createElement('div');
+              mb.className = ob.className;
+              mb.innerHTML = ob.html;
+              mb.title = ob.title;
+              mb.style.top = `calc(${row * 12.5}% - 6px)`;
+              mb.style.left = hasClsBadgeOnSq
+                ? `calc(${col * 12.5}% - 6px)`
+                : `calc(${(col + 1) * 12.5}% - 19px)`;
+              badgeLayer.appendChild(mb);
+            }
           }
 
           boardEl.appendChild(sqDiv);
@@ -5733,13 +5887,18 @@
 
       if (state.mode === 'bot') {
         const aiIsWhite = state.bot.opponentColor === 'b';
+        const botMate = Boolean(curState?.inCheckmate);
+        const botDraw = Boolean(curState?.inDraw);
+        const botWinner = botMate ? (curState.turn === 'w' ? 'b' : 'w') : null;
         whiteData = {
           name: aiIsWhite ? 'ฝั่งเรา (Stockfish AI)' : 'อีกฝ่าย (Opponent)',
           elo: aiIsWhite ? '(Max)' : '',
           initial: aiIsWhite ? 'AI' : 'OP',
           isWhite: true,
-          pillHtml: aiIsWhite ? 'AI ฝั่งเรา' : 'ฝ่ายตรงข้าม',
-          pillClass: aiIsWhite ? 'status-pill ai-role' : 'status-pill',
+          pillHtml: botWinner === 'w'
+            ? `${SVG_UI.crown}<span>ชนะ (Checkmate)</span>`
+            : (botDraw ? `${SVG_UI.drawIcon}<span>เสมอ</span>` : (aiIsWhite ? 'AI ฝั่งเรา' : 'ฝ่ายตรงข้าม')),
+          pillClass: botWinner === 'w' ? 'status-pill' : (botDraw ? 'status-pill draw-pill' : (aiIsWhite ? 'status-pill ai-role' : 'status-pill')),
           capturedHtml: mat.whiteCapHtml,
           diff: mat.diff > 0 ? '+' + mat.diff : '',
           acc: null
@@ -5749,8 +5908,10 @@
           elo: !aiIsWhite ? '(Max)' : '',
           initial: !aiIsWhite ? 'AI' : 'OP',
           isWhite: false,
-          pillHtml: !aiIsWhite ? 'AI ฝั่งเรา' : 'ฝ่ายตรงข้าม',
-          pillClass: !aiIsWhite ? 'status-pill ai-role' : 'status-pill',
+          pillHtml: botWinner === 'b'
+            ? `${SVG_UI.crown}<span>ชนะ (Checkmate)</span>`
+            : (botDraw ? `${SVG_UI.drawIcon}<span>เสมอ</span>` : (!aiIsWhite ? 'AI ฝั่งเรา' : 'ฝ่ายตรงข้าม')),
+          pillClass: botWinner === 'b' ? 'status-pill' : (botDraw ? 'status-pill draw-pill' : (!aiIsWhite ? 'status-pill ai-role' : 'status-pill')),
           capturedHtml: mat.blackCapHtml,
           diff: mat.diff < 0 ? '+' + Math.abs(mat.diff) : '',
           acc: null
@@ -5759,17 +5920,43 @@
         const h = state.game?.headers || {};
         const whiteName = h.White || 'White';
         const blackName = h.Black || 'Black';
-        const result = h.Result || '';
-        const isMateEnd = (h.Termination || '').toLowerCase().includes('checkmate') ||
-          (state.game && state.game.states[state.game.states.length - 1]?.inCheckmate);
+        const result = (h.Result || '').trim();
+        const term = (h.Termination || '').toLowerCase();
+        const lastGameState = (state.game && state.game.states.length > 0) ? state.game.states[state.game.states.length - 1] : null;
+        const isMateEnd = term.includes('checkmate') || Boolean(lastGameState?.inCheckmate);
+        const isTimeoutEnd = term.includes('time') || term.includes('flag');
+        const isResignEnd = term.includes('resign');
+        const isDrawEnd = result === '1/2-1/2' || Boolean(lastGameState?.inDraw);
+
+        const buildOutcomePill = (side) => {
+          if (isDrawEnd && result !== '1-0' && result !== '0-1') {
+            return { html: `${SVG_UI.drawIcon}<span>เสมอ</span>`, cls: 'status-pill draw-pill' };
+          }
+          const sideWon = (side === 'w' && result === '1-0') || (side === 'b' && result === '0-1');
+          const sideLost = (side === 'w' && result === '0-1') || (side === 'b' && result === '1-0');
+          if (sideWon) {
+            const note = isMateEnd ? ' (Checkmate)' : (isTimeoutEnd ? ' (หมดเวลา)' : (isResignEnd ? ' (คู่ต่อสู้ยอมแพ้)' : ''));
+            return { html: `${SVG_UI.crown}<span>ชนะ${note}</span>`, cls: 'status-pill' };
+          }
+          if (sideLost && !isMateEnd) {
+            return {
+              html: `${isTimeoutEnd ? SVG_UI.timeoutClock : SVG_UI.resignFlag}<span>${isTimeoutEnd ? 'หมดเวลา' : 'ยอมแพ้'}</span>`,
+              cls: 'status-pill resign-pill'
+            };
+          }
+          return { html: '', cls: 'status-pill' };
+        };
+
+        const whitePill = buildOutcomePill('w');
+        const blackPill = buildOutcomePill('b');
 
         whiteData = {
           name: whiteName,
           elo: h.WhiteElo ? `(${h.WhiteElo})` : '',
           initial: (whiteName[0] || 'W').toUpperCase(),
           isWhite: true,
-          pillHtml: result === '1-0' ? `${SVG_UI.crown}<span>ชนะ${isMateEnd ? ' (Checkmate)' : ''}</span>` : (result === '1/2-1/2' ? 'เสมอ' : ''),
-          pillClass: 'status-pill',
+          pillHtml: whitePill.html,
+          pillClass: whitePill.cls,
           capturedHtml: mat.whiteCapHtml,
           diff: mat.diff > 0 ? '+' + mat.diff : '',
           acc: (state.review && !state.review.isFenReview) ? state.review.whiteAccuracy.toFixed(1) + '%' : null
@@ -5779,8 +5966,8 @@
           elo: h.BlackElo ? `(${h.BlackElo})` : '',
           initial: (blackName[0] || 'B').toUpperCase(),
           isWhite: false,
-          pillHtml: result === '0-1' ? `${SVG_UI.crown}<span>ชนะ${isMateEnd ? ' (Checkmate)' : ''}</span>` : (result === '1/2-1/2' ? 'เสมอ' : ''),
-          pillClass: 'status-pill',
+          pillHtml: blackPill.html,
+          pillClass: blackPill.cls,
           capturedHtml: mat.blackCapHtml,
           diff: mat.diff < 0 ? '+' + Math.abs(mat.diff) : '',
           acc: (state.review && !state.review.isFenReview) ? state.review.blackAccuracy.toFixed(1) + '%' : null
@@ -6804,7 +6991,7 @@
       }
 
       for (const rev of state.review.moveReviews) {
-        if (['Blunder', 'Miss', 'Mistake', 'Brilliant', 'Great'].includes(rev.clsKey)) {
+        if (['Blunder', 'Miss', 'Mistake', 'Brilliant', 'Great'].includes(rev.clsKey) || rev.deliveredMate) {
           const x = xOf(rev.ply);
           const y = yOf(pts[rev.ply]);
           ctx.beginPath();
@@ -6861,7 +7048,7 @@
         syncPair('btnPrev', 'btnPanelPrev', state.sim.step <= 0);
         syncPair('btnNext', 'btnPanelNext', state.sim.step >= maxStep);
         syncPair('btnLast', 'btnPanelLast', state.sim.step >= maxStep);
-        document.getElementById('btnNextKey').disabled = true;
+        syncPair('btnPrevKey', 'btnNextKey', true);
         return;
       }
       if (state.retry.active) {
@@ -6869,7 +7056,7 @@
         syncPair('btnPrev', 'btnPanelPrev', false);
         syncPair('btnNext', 'btnPanelNext', false);
         syncPair('btnLast', 'btnPanelLast', false);
-        document.getElementById('btnNextKey').disabled = true;
+        syncPair('btnPrevKey', 'btnNextKey', true);
         return;
       }
       const total = (state.game && !state.game.isFenPosition) ? state.game.moves.length : 0;
@@ -6879,7 +7066,10 @@
       syncPair('btnLast', 'btnPanelLast', !total || state.currentPly >= total);
       const keyList = getOurKeyMoves();
       const keyBasePly = (state.isKeyAnimating && state.keyAnimTargetPly !== null) ? state.keyAnimTargetPly : state.currentPly;
+      const hasPrevKey = keyList.some(r => r.ply < keyBasePly);
       const hasNextKey = keyList.some(r => r.ply > keyBasePly);
+      const prevKeyEl = document.getElementById('btnPrevKey');
+      if (prevKeyEl) prevKeyEl.disabled = !state.review || state.review.isFenReview || !hasPrevKey;
       document.getElementById('btnNextKey').disabled = !state.review || state.review.isFenReview || !hasNextKey;
     }
 
@@ -6983,28 +7173,27 @@
       return Promise.resolve();
     }
 
-    async function animateSlowFastSlowToPly(targetPly) {
+    async function animateSlowFastSlowToPly(targetPly, activeBtnId = 'btnNextKey') {
       if (!state.game || !state.review) return;
+      if (targetPly === state.currentPly) return;
       const myToken = ++state.keyAnimToken;
       state.isKeyAnimating = true;
       state.keyAnimTargetPly = targetPly;
-      const btnKey = document.getElementById('btnNextKey');
+      const btnPrevKey = document.getElementById('btnPrevKey');
+      const btnNextKey = document.getElementById('btnNextKey');
+      if (btnPrevKey) btnPrevKey.classList.remove('key-playing');
+      if (btnNextKey) btnNextKey.classList.remove('key-playing');
+      const btnKey = document.getElementById(activeBtnId);
       if (btnKey) btnKey.classList.add('key-playing');
 
       const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
       try {
-        // If target is behind current position (wrapping around), reset cleanly to ply 0 or near-start first
-        if (targetPly <= state.currentPly) {
-          const resetBase = targetPly > 12 ? Math.max(0, targetPly - 10) : 0;
-          await goToPly(resetBase, false, { noAnim: true, fromKeyAnim: true });
-          await sleep(160);
-          if (myToken !== state.keyAnimToken) return;
-        }
-
         const steps = [];
-        for (let p = state.currentPly + 1; p <= targetPly; p++) {
-          steps.push(p);
+        if (targetPly > state.currentPly) {
+          for (let p = state.currentPly + 1; p <= targetPly; p++) steps.push(p);
+        } else {
+          for (let p = state.currentPly - 1; p >= targetPly; p--) steps.push(p);
         }
         const K = steps.length;
         if (K === 0) return;
@@ -7018,7 +7207,7 @@
           } else if (K === 2) {
             dur = j === 0 ? 320 : 460;
           } else {
-            // Bell-curve Slow -> Fast -> Slow cadence across all intermediate moves
+            // Bell-curve Slow -> Fast -> Slow cadence across all intermediate moves (forward or reverse)
             const u = j / (K - 1);
             const slowness = 0.5 * (1 + Math.cos(2 * Math.PI * u));
             const minMs = K > 16 ? 88 : (K > 8 ? 105 : 135);
@@ -7047,11 +7236,46 @@
         if (myToken === state.keyAnimToken) {
           state.isKeyAnimating = false;
           state.keyAnimTargetPly = null;
-          if (btnKey) btnKey.classList.remove('key-playing');
+          if (btnPrevKey) btnPrevKey.classList.remove('key-playing');
+          if (btnNextKey) btnNextKey.classList.remove('key-playing');
           updateNavButtons();
           syncNextKeyButtonLabel();
         }
       }
+    }
+
+    function jumpToPrevKeyMove() {
+      if (!state.review || state.review.isFenReview) return;
+      exitVariationSimulation();
+      state.userPinnedReportTab = false;
+
+      const ourColor = getOurBoardColor();
+      const list = getOurKeyMoves();
+      if (!list.length) {
+        const textEl = document.getElementById('liveStripText');
+        if (textEl) {
+          textEl.textContent = `ฝั่ง${ourColor === 'w' ? 'ขาว' : 'ดำ'}ไม่มีตาสำคัญหรือจุดพลาดเด่นในเกมนี้`;
+        }
+        updateNavButtons();
+        syncNextKeyButtonLabel();
+        return;
+      }
+
+      const basePly = (state.isKeyAnimating && state.keyAnimTargetPly !== null) ? state.keyAnimTargetPly : state.currentPly;
+      let prev = null;
+      for (let i = list.length - 1; i >= 0; i--) {
+        if (list[i].ply < basePly) {
+          prev = list[i];
+          break;
+        }
+      }
+      if (!prev) {
+        cancelKeyMovePlayback();
+        updateNavButtons();
+        syncNextKeyButtonLabel();
+        return;
+      }
+      animateSlowFastSlowToPly(prev.ply, 'btnPrevKey');
     }
 
     function jumpToNextKeyMove() {
@@ -7080,7 +7304,7 @@
         syncNextKeyButtonLabel();
         return;
       }
-      animateSlowFastSlowToPly(next.ply);
+      animateSlowFastSlowToPly(next.ply, 'btnNextKey');
     }
 
     /* =========================================================================
@@ -8025,6 +8249,7 @@
       document.getElementById('btnPanelPrev').addEventListener('click', stepNavPrev);
       document.getElementById('btnPanelNext').addEventListener('click', stepNavNext);
       document.getElementById('btnPanelLast').addEventListener('click', stepNavLast);
+      document.getElementById('btnPrevKey').addEventListener('click', jumpToPrevKeyMove);
       document.getElementById('btnNextKey').addEventListener('click', jumpToNextKeyMove);
 
       const toggleFlip = () => {
