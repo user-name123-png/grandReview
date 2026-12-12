@@ -3027,9 +3027,9 @@
       <!-- Secondary Board Utility Strip -->
       <div class="board-toolbar board-aligned">
         <div class="tool-group">
-          <button type="button" class="chip-btn active" id="btnToggleArrow">
+          <button type="button" class="chip-btn active" id="btnToggleArrow" title="เปิด/ปิดลูกศรทั้งหมดบนกระดาน (Best Move / คาดการณ์ตาต่อไป / การลงโทษ)">
             <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            <span>ลูกศร Best Move</span>
+            <span>ลูกศรแนะนำ</span>
           </button>
           <button type="button" class="chip-btn active" id="btnToggleSound">
             <svg class="svg-ic" id="soundIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
@@ -3400,10 +3400,6 @@
             <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer;">
               <input type="checkbox" id="chkBotAutoPlay" checked style="accent-color:#1baca6;width:15px;height:15px;" />
               <span>เดินหมากฝั่งเราให้อัตโนมัติ</span>
-            </label>
-            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer;">
-              <input type="checkbox" id="chkBotShowPremove" checked style="accent-color:#b91c1c;width:15px;height:15px;" />
-              <span>แสดงลูกศรคาดการณ์ตาต่อไป (แดงเข้ม/แดงอ่อน)</span>
             </label>
           </div>
         </div>
@@ -5804,7 +5800,6 @@
         ponderId: 0,
         lastCalc: null,          // { bestUci, bestSan, pv1, pv2, pv3, whyBest, whiteCp, whiteMate, whiteWinProb }
         premove: null,           // { uci, san, from, to, oppExpectedUci, oppExpectedSan, confidencePct, level, reasonTh, isPondering, sourceFen }
-        showPremoveArrow: true,
         moveHistory: [],
         fensHistory: [INITIAL_FEN]
       }
@@ -6287,32 +6282,33 @@
         }
       }
 
-      // Draw Arrows (including Dual Best Move Green + Refutation / AI Premove Red Arrows!)
-      if (state.mode === 'bot') {
-        const calc = state.bot.lastCalc;
-        const hasCurrentBest = Boolean(state.showBestArrow && calc && calc.bestUci && calc.fenEvaluated === activeFen);
-        if (hasCurrentBest) {
-          if (calc.pv2?.uci) drawArrowOnSvg(arrowSvg, calc.pv2.uci.slice(0, 2), calc.pv2.uci.slice(2, 4), '#5c8bb0', 0.42, 0.78);
-          drawArrowOnSvg(arrowSvg, calc.bestUci.slice(0, 2), calc.bestUci.slice(2, 4), '#1baca6', 0.88, 1);
-        }
-        const pm = state.bot.premove;
-        if (state.bot.showPremoveArrow && pm && pm.from && pm.to && !curState.inCheckmate && !curState.inDraw) {
-          const sameAsBest = hasCurrentBest && calc.bestUci.slice(0, 4) === pm.from + pm.to;
-          if (!sameAsBest) {
-            const isHigh = pm.level === 'high';
-            drawArrowOnSvg(
-              arrowSvg,
-              pm.from,
-              pm.to,
-              isHigh ? '#b91c1c' : '#f87171',
-              isHigh ? 0.94 : 0.56,
-              isHigh ? 1.04 : 0.86,
-              isHigh ? 'premove-high' : 'premove-low'
-            );
+      // Draw Arrows (Unified under state.showBestArrow across Review, Bot, Simulation & Retry!)
+      if (state.showBestArrow) {
+        if (state.mode === 'bot') {
+          const calc = state.bot.lastCalc;
+          const hasCurrentBest = Boolean(calc && calc.bestUci && calc.fenEvaluated === activeFen);
+          if (hasCurrentBest) {
+            if (calc.pv2?.uci) drawArrowOnSvg(arrowSvg, calc.pv2.uci.slice(0, 2), calc.pv2.uci.slice(2, 4), '#5c8bb0', 0.42, 0.78);
+            drawArrowOnSvg(arrowSvg, calc.bestUci.slice(0, 2), calc.bestUci.slice(2, 4), '#1baca6', 0.88, 1);
           }
-        }
-      } else if (state.showBestArrow) {
-        if (state.retry.active) {
+          const pm = state.bot.premove;
+          const isOppTurn = curState.turn === state.bot.opponentColor;
+          if (isOppTurn && pm && pm.from && pm.to && !curState.inCheckmate && !curState.inDraw) {
+            const sameAsBest = hasCurrentBest && calc.bestUci.slice(0, 4) === pm.from + pm.to;
+            if (!sameAsBest) {
+              const isHigh = pm.level === 'high';
+              drawArrowOnSvg(
+                arrowSvg,
+                pm.from,
+                pm.to,
+                isHigh ? '#b91c1c' : '#f87171',
+                isHigh ? 0.94 : 0.56,
+                isHigh ? 1.04 : 0.86,
+                isHigh ? 'premove-high' : 'premove-low'
+              );
+            }
+          }
+        } else if (state.retry.active) {
           if (state.retry.solved && state.retry.bestUci) {
             drawArrowOnSvg(arrowSvg, state.retry.bestUci.slice(0, 2), state.retry.bestUci.slice(2, 4), '#76b82a', 0.85, 1);
           }
@@ -8044,10 +8040,11 @@
       const pm = state.bot.premove;
       if (
         state.mode !== 'bot' ||
-        !state.bot.showPremoveArrow ||
+        !state.showBestArrow ||
         !pm ||
         !pm.san ||
         !state.bot.chess ||
+        state.bot.chess.turn() !== state.bot.opponentColor ||
         state.bot.chess.game_over()
       ) {
         box.classList.remove('visible', 'conf-high', 'conf-low');
@@ -8346,6 +8343,8 @@
         const moverWin = winProbFromMoverPerspective(res.pv1?.cp ?? 0, res.pv1?.mate ?? null);
         const whiteWinProb = aiColor === 'w' ? moverWin : (100 - moverWin);
 
+        const premoveSeed = computeBotPremoveFromOurCalc(fenNow, res, aiColor, null);
+
         state.bot.lastCalc = {
           fenEvaluated: fenNow,
           bestUci,
@@ -8357,11 +8356,10 @@
           whiteCp,
           whiteMate,
           whiteWinProb,
-          moverWin
+          moverWin,
+          premoveSeed
         };
-
-        const premoveSeed = computeBotPremoveFromOurCalc(fenNow, res, aiColor, null);
-        state.bot.premove = premoveSeed;
+        state.bot.premove = null;
 
         // Render evaluation & candidates UI
         const evalStr = formatEvalDisplay(whiteCp, whiteMate, null);
@@ -8426,11 +8424,13 @@
       state.bot.selectedSq = null;
       state.bot.legalTargets = [];
 
-      if (isAiExecuted && state.bot.premove) {
+      const isNowOppTurn = state.bot.chess.turn() === state.bot.opponentColor;
+      const seed = state.bot.lastCalc?.premoveSeed;
+      if (isNowOppTurn && seed && state.bot.lastCalc?.bestUci?.slice(0, 4) === uci.slice(0, 4)) {
         const aiColor = state.bot.opponentColor === 'b' ? 'w' : 'b';
-        const pieceCheck = state.bot.chess.get(state.bot.premove.from);
+        const pieceCheck = state.bot.chess.get(seed.from);
         if (pieceCheck && pieceCheck.color === aiColor) {
-          state.bot.premove.sourceFen = state.bot.chess.fen();
+          state.bot.premove = { ...seed, sourceFen: state.bot.chess.fen() };
         } else {
           state.bot.premove = null;
         }
@@ -9055,29 +9055,30 @@
 
       // Dual Arrows matching renderBoard()
       const arrows = [];
-      if (state.mode === 'bot') {
-        const calc = state.bot.lastCalc;
-        const hasCurrentBest = Boolean(state.showBestArrow && calc && calc.bestUci && calc.fenEvaluated === activeFen);
-        if (hasCurrentBest) {
-          if (calc.pv2?.uci) arrows.push({ from: calc.pv2.uci.slice(0, 2), to: calc.pv2.uci.slice(2, 4), color: '#5c8bb0', alpha: 0.42, scale: 0.78 });
-          arrows.push({ from: calc.bestUci.slice(0, 2), to: calc.bestUci.slice(2, 4), color: '#1baca6', alpha: 0.88, scale: 1 });
-        }
-        const pm = state.bot.premove;
-        if (state.bot.showPremoveArrow && pm && pm.from && pm.to && !curState.inCheckmate && !curState.inDraw) {
-          const sameAsBest = hasCurrentBest && calc.bestUci.slice(0, 4) === pm.from + pm.to;
-          if (!sameAsBest) {
-            const isHigh = pm.level === 'high';
-            arrows.push({
-              from: pm.from,
-              to: pm.to,
-              color: isHigh ? '#b91c1c' : '#f87171',
-              alpha: isHigh ? 0.94 : 0.56,
-              scale: isHigh ? 1.04 : 0.86
-            });
+      if (state.showBestArrow) {
+        if (state.mode === 'bot') {
+          const calc = state.bot.lastCalc;
+          const hasCurrentBest = Boolean(calc && calc.bestUci && calc.fenEvaluated === activeFen);
+          if (hasCurrentBest) {
+            if (calc.pv2?.uci) arrows.push({ from: calc.pv2.uci.slice(0, 2), to: calc.pv2.uci.slice(2, 4), color: '#5c8bb0', alpha: 0.42, scale: 0.78 });
+            arrows.push({ from: calc.bestUci.slice(0, 2), to: calc.bestUci.slice(2, 4), color: '#1baca6', alpha: 0.88, scale: 1 });
           }
-        }
-      } else if (state.showBestArrow) {
-        if (state.retry.active) {
+          const pm = state.bot.premove;
+          const isOppTurn = curState.turn === state.bot.opponentColor;
+          if (isOppTurn && pm && pm.from && pm.to && !curState.inCheckmate && !curState.inDraw) {
+            const sameAsBest = hasCurrentBest && calc.bestUci.slice(0, 4) === pm.from + pm.to;
+            if (!sameAsBest) {
+              const isHigh = pm.level === 'high';
+              arrows.push({
+                from: pm.from,
+                to: pm.to,
+                color: isHigh ? '#b91c1c' : '#f87171',
+                alpha: isHigh ? 0.94 : 0.56,
+                scale: isHigh ? 1.04 : 0.86
+              });
+            }
+          }
+        } else if (state.retry.active) {
           if (state.retry.solved && state.retry.bestUci) {
             arrows.push({ from: state.retry.bestUci.slice(0, 2), to: state.retry.bestUci.slice(2, 4), color: '#76b82a', alpha: 0.85, scale: 1 });
           }
@@ -10197,6 +10198,7 @@
       document.getElementById('btnToggleArrow').addEventListener('click', (e) => {
         state.showBestArrow = !state.showBestArrow;
         e.currentTarget.classList.toggle('active', state.showBestArrow);
+        updateBotPremoveUi();
         renderBoard();
       });
 
@@ -10355,12 +10357,6 @@
             executeBotMoveUci(state.bot.lastCalc.bestUci, true);
           }
         }
-      });
-
-      document.getElementById('chkBotShowPremove').addEventListener('change', (e) => {
-        state.bot.showPremoveArrow = Boolean(e.target.checked);
-        updateBotPremoveUi();
-        renderBoard();
       });
 
       const submitOppSan = () => {
