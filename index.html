@@ -518,6 +518,69 @@
       box-shadow: inset 0 0 0 3px rgba(27, 172, 166, 0.8);
     }
 
+    .sq.light.hl-premove-from { background-color: #f48c84 !important; }
+    .sq.dark.hl-premove-from  { background-color: #d35a52 !important; }
+    .sq.light.hl-premove-to   { background-color: #f0655c !important; }
+    .sq.dark.hl-premove-to    { background-color: #cf443b !important; }
+    .sq.hl-premove-selected {
+      background-color: #f0655c !important;
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.72);
+    }
+
+    .premove-dot {
+      width: 26%;
+      height: 26%;
+      border-radius: 50%;
+      background: rgba(217, 45, 32, 0.5);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .premove-ring {
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      border: 4.5px solid rgba(217, 45, 32, 0.54);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .piece-wrap.premove-origin-dim {
+      opacity: 0.28;
+    }
+
+    .piece-wrap.premove-ghost-piece {
+      position: absolute;
+      inset: 6%;
+      width: 88%;
+      height: 88%;
+      opacity: 0.78;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 6px rgba(185, 28, 28, 0.45));
+    }
+
+    .premove-order-badge {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #991b1b;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      pointer-events: none;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.48), 0 0 0 1.5px #ffffff;
+    }
+
     .sq.hl-sim-variation {
       box-shadow: inset 0 0 0 3.5px rgba(27, 172, 166, 0.9);
     }
@@ -1311,6 +1374,58 @@
     .swatch-light-red {
       background: #f87171;
       opacity: 0.8;
+    }
+
+    .user-premove-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: rgba(185, 28, 28, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.56);
+      color: #ffe5e5;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .user-premove-bar.visible {
+      display: flex;
+    }
+
+    .user-premove-bar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .user-premove-bar-left span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-queue-ai-premove {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      background: rgba(185, 28, 28, 0.28);
+      color: #ffe5e5;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-queue-ai-premove:hover {
+      background: rgba(185, 28, 28, 0.45);
+      border-color: rgba(254, 202, 202, 0.72);
     }
 
     /* Right Column Panels */
@@ -3005,6 +3120,15 @@
         </div>
       </nav>
 
+      <!-- User Interactive Premove Queue Bar (Mode 2 - Opponent's Turn) -->
+      <div class="user-premove-bar board-aligned" id="userPremoveBar" role="status" aria-live="polite">
+        <div class="user-premove-bar-left">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span id="userPremoveBarText">เดินล่วงหน้า (Premove): --</span>
+        </div>
+        <button type="button" class="chip-btn" id="btnCancelUserPremoves" style="padding:3px 9px;font-size:11px;border-color:rgba(248,113,113,0.5);color:#ffd4d4;">ยกเลิก (คลิกขวา)</button>
+      </div>
+
       <!-- AI BOT UNDER-BOARD ACTION BAR (Shown when in AI Master Bot Mode) -->
       <nav class="under-board-controls board-aligned" id="botBoardNav" style="display:none;grid-template-columns:1fr 1fr 1fr auto;" aria-label="ควบคุมกระดานโหมด AI">
         <button type="button" class="ctrl-btn" id="btnBotUndo">
@@ -3438,6 +3562,10 @@
             </div>
             <div class="bot-premove-move" id="botPremoveMoveText">--</div>
             <div class="bot-premove-reason" id="botPremoveReason"></div>
+            <button type="button" class="btn-queue-ai-premove" id="btnQueueAiPremove" title="ตั้งตาคาดการณ์นี้เป็นการเดินล่วงหน้า (Premove) ทันที">
+              <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>ตั้งเป็นเดินล่วงหน้า (Premove ตานี้)</span>
+            </button>
             <div class="bot-premove-legend">
               <span class="premove-swatch"><i class="swatch-dark-red"></i>แดงเข้ม = มั่นใจควรเดิน</span>
               <span class="premove-swatch"><i class="swatch-light-red"></i>แดงอ่อน = ยังไม่มั่นใจ (ขึ้นอยู่กับอีกฝ่าย)</span>
@@ -5800,6 +5928,9 @@
         ponderId: 0,
         lastCalc: null,          // { bestUci, bestSan, pv1, pv2, pv3, whyBest, whiteCp, whiteMate, whiteWinProb }
         premove: null,           // { uci, san, from, to, oppExpectedUci, oppExpectedSan, confidencePct, level, reasonTh, isPondering, sourceFen }
+        userPremoves: [],        // Array of queued { from, to, promotion, pieceKey }
+        premoveSelectedSq: null,
+        premoveTargets: [],
         moveHistory: [],
         fensHistory: [INITIAL_FEN]
       }
@@ -6172,6 +6303,16 @@
         }
       }
 
+      const isBotOppTurn = isInteractiveBot && curState.turn === state.bot.opponentColor && !curState.inCheckmate && !curState.inDraw;
+      const aiBotColor = state.bot.opponentColor === 'b' ? 'w' : 'b';
+      const userPmList = isBotOppTurn ? (state.bot.userPremoves || []) : [];
+      const pmInfo = userPmList.length > 0
+        ? computeBotPhantomPieces(chessObj, aiBotColor, userPmList)
+        : { originDimmedSet: new Set(), phantomDestMap: new Map(), fromSet: new Set(), toOrderMap: new Map() };
+      const activePremoveTargetSet = (isBotOppTurn && state.bot.premoveSelectedSq)
+        ? new Set(state.bot.premoveTargets || [])
+        : new Set();
+
       for (let row = 0; row < 8; row++) {
         for (let col = 0; col < 8; col++) {
           const boardR = state.flipped ? 7 - row : row;
@@ -6190,12 +6331,17 @@
             if (state.sim.active || state.retry.active) sqDiv.classList.add('hl-sim-variation');
           }
 
+          if (pmInfo.fromSet.has(sqName)) sqDiv.classList.add('hl-premove-from');
+          if (pmInfo.toOrderMap.has(sqName)) sqDiv.classList.add('hl-premove-to');
+
           if (state.retry.active && state.retry.hintShown && state.retry.bestUci && state.retry.bestUci.slice(0, 2) === sqName) {
             sqDiv.classList.add('hl-retry-hint');
           }
 
           if ((isInteractiveBot || isInteractiveRetry) && activeSelectedSq === sqName) {
             sqDiv.classList.add('hl-selected');
+          } else if (isBotOppTurn && state.bot.premoveSelectedSq === sqName) {
+            sqDiv.classList.add('hl-premove-selected');
           }
 
           const piece = grid[boardR][boardC];
@@ -6219,9 +6365,24 @@
           if (piece) {
             const key = piece.color + piece.type.toUpperCase();
             const wrap = document.createElement('div');
-            wrap.className = 'piece-wrap';
+            wrap.className = 'piece-wrap' + (pmInfo.originDimmedSet.has(sqName) ? ' premove-origin-dim' : '');
             wrap.innerHTML = CBURNETT_SVG[key] || '';
             sqDiv.appendChild(wrap);
+          }
+
+          const ghostPm = pmInfo.phantomDestMap.get(sqName);
+          if (ghostPm) {
+            const gWrap = document.createElement('div');
+            gWrap.className = 'piece-wrap premove-ghost-piece';
+            gWrap.innerHTML = CBURNETT_SVG[ghostPm.pieceKey] || '';
+            sqDiv.appendChild(gWrap);
+          }
+
+          if (userPmList.length > 1 && pmInfo.toOrderMap.has(sqName)) {
+            const ord = document.createElement('span');
+            ord.className = 'premove-order-badge';
+            ord.textContent = String(pmInfo.toOrderMap.get(sqName));
+            sqDiv.appendChild(ord);
           }
 
           // Legal move indicators in Interactive Bot or Retry Mode
@@ -6229,6 +6390,10 @@
             const ind = document.createElement('div');
             ind.className = piece ? 'legal-ring' : 'legal-dot';
             sqDiv.appendChild(ind);
+          } else if (isBotOppTurn && activePremoveTargetSet.has(sqName)) {
+            const pInd = document.createElement('div');
+            pInd.className = (piece || ghostPm) ? 'premove-ring' : 'premove-dot';
+            sqDiv.appendChild(pInd);
           }
 
           if (isInteractiveBot) {
@@ -7979,6 +8144,9 @@
       state.bot.pendingPromotion = null;
       state.bot.lastCalc = null;
       state.bot.premove = null;
+      state.bot.userPremoves = [];
+      state.bot.premoveSelectedSq = null;
+      state.bot.premoveTargets = [];
       state.bot.moveHistory = [];
       state.bot.fensHistory = [check.fen];
 
@@ -7990,11 +8158,211 @@
       document.getElementById('btnOppWhite').classList.toggle('active', opponentColor === 'w');
       document.getElementById('promoModal').classList.remove('visible');
 
+      updateUserPremoveBarUi();
       updateBotPremoveUi();
       renderBotMoveList();
       renderBoard();
       syncBotStatusAndTriggerAiIfTurn();
       return true;
+    }
+
+    function computeBotPhantomPieces(chessObj, aiColor, userPremoves = []) {
+      const phantomMap = new Map(); // sq -> lowercase piece type ('p','n','b','r','q','k')
+      const grid = chessObj.board();
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = grid[r][c];
+          if (p && p.color === aiColor) {
+            phantomMap.set(FILES[c] + RANKS[r], p.type);
+          }
+        }
+      }
+
+      const originDimmedSet = new Set();
+      const phantomDestMap = new Map();
+      const fromSet = new Set();
+      const toOrderMap = new Map();
+
+      (userPremoves || []).forEach((pm, idx) => {
+        const typeAtFrom = phantomMap.get(pm.from);
+        if (!typeAtFrom) return;
+        const nextType = pm.promotion ? pm.promotion.toLowerCase() : typeAtFrom;
+        phantomMap.delete(pm.from);
+        phantomMap.set(pm.to, nextType);
+        fromSet.add(pm.from);
+        toOrderMap.set(pm.to, idx + 1);
+
+        // Dim original board piece if this move originates on an occupied real square
+        const realPiece = chessObj.get(pm.from);
+        if (realPiece && realPiece.color === aiColor) {
+          originDimmedSet.add(pm.from);
+        }
+        // Clear any previous phantom piece sitting on pm.from
+        phantomDestMap.delete(pm.from);
+        phantomDestMap.set(pm.to, { pieceKey: aiColor + nextType.toUpperCase(), order: idx + 1 });
+      });
+
+      return { phantomMap, originDimmedSet, phantomDestMap, fromSet, toOrderMap };
+    }
+
+    function getChessComPremoveTargets(chessObj, fromSq, aiColor, phantomMap = null) {
+      if (!chessObj || !fromSq || fromSq.length < 2) return [];
+      const mapToUse = phantomMap || computeBotPhantomPieces(chessObj, aiColor, state.bot.userPremoves).phantomMap;
+      const pType = mapToUse.get(fromSq);
+      if (!pType) return [];
+
+      const fIdx = fromSq.charCodeAt(0) - 97;
+      const rIdx = 8 - parseInt(fromSq[1], 10);
+      if (fIdx < 0 || fIdx > 7 || rIdx < 0 || rIdx > 7) return [];
+
+      const targets = new Set();
+      const addSq = (f, r) => {
+        if (f >= 0 && f <= 7 && r >= 0 && r <= 7) {
+          const sq = FILES[f] + RANKS[r];
+          if (sq !== fromSq) targets.add(sq);
+        }
+      };
+
+      const addRays = (dirs) => {
+        for (const [df, dr] of dirs) {
+          let cf = fIdx + df;
+          let cr = rIdx + dr;
+          while (cf >= 0 && cf <= 7 && cr >= 0 && cr <= 7) {
+            targets.add(FILES[cf] + RANKS[cr]);
+            cf += df;
+            cr += dr;
+          }
+        }
+      };
+
+      if (pType === 'p') {
+        const dir = aiColor === 'w' ? -1 : 1; // board row decreases toward rank 8 for White
+        const startRow = aiColor === 'w' ? 6 : 1;
+        addSq(fIdx, rIdx + dir);
+        if (rIdx === startRow) addSq(fIdx, rIdx + dir * 2);
+        addSq(fIdx - 1, rIdx + dir);
+        addSq(fIdx + 1, rIdx + dir);
+      } else if (pType === 'n') {
+        const jumps = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+        jumps.forEach(([df, dr]) => addSq(fIdx + df, rIdx + dr));
+      } else if (pType === 'b') {
+        addRays([[-1, -1], [-1, 1], [1, -1], [1, 1]]);
+      } else if (pType === 'r') {
+        addRays([[-1, 0], [1, 0], [0, -1], [0, 1]]);
+      } else if (pType === 'q') {
+        addRays([[-1, -1], [-1, 1], [1, -1], [1, 1], [-1, 0], [1, 0], [0, -1], [0, 1]]);
+      } else if (pType === 'k') {
+        for (let df = -1; df <= 1; df++) {
+          for (let dr = -1; dr <= 1; dr++) {
+            if (df !== 0 || dr !== 0) addSq(fIdx + df, rIdx + dr);
+          }
+        }
+        // Allow Chess.com-style premove castling if castling rights still remain
+        const castlingRights = (chessObj.fen().split(' ')[2] || '');
+        if (aiColor === 'w' && fromSq === 'e1') {
+          if (castlingRights.includes('K')) addSq(6, 7); // g1
+          if (castlingRights.includes('Q')) addSq(2, 7); // c1
+        } else if (aiColor === 'b' && fromSq === 'e8') {
+          if (castlingRights.includes('k')) addSq(6, 0); // g8
+          if (castlingRights.includes('q')) addSq(2, 0); // c8
+        }
+      }
+      return Array.from(targets);
+    }
+
+    function updateUserPremoveBarUi() {
+      const bar = document.getElementById('userPremoveBar');
+      const txt = document.getElementById('userPremoveBarText');
+      if (!bar || !txt) return;
+      const q = state.bot.userPremoves || [];
+      if (state.mode !== 'bot' || q.length === 0 || !state.bot.chess || state.bot.chess.game_over()) {
+        bar.classList.remove('visible');
+        return;
+      }
+      const listStr = q.map(m => `${m.from}->${m.to}`).join(', ');
+      txt.textContent = `เดินล่วงหน้า (${q.length}): ${listStr}`;
+      bar.classList.add('visible');
+    }
+
+    function clearUserPremoves(silent = false) {
+      state.bot.userPremoves = [];
+      state.bot.premoveSelectedSq = null;
+      state.bot.premoveTargets = [];
+      updateUserPremoveBarUi();
+      if (!silent) renderBoard();
+    }
+
+    function queueUserPremove(fromSq, toSq) {
+      if (state.mode !== 'bot' || !state.bot.chess || state.bot.chess.game_over()) return false;
+      const c = state.bot.chess;
+      if (c.turn() !== state.bot.opponentColor) return false;
+
+      const aiColor = state.bot.opponentColor === 'b' ? 'w' : 'b';
+      const info = computeBotPhantomPieces(c, aiColor, state.bot.userPremoves);
+      const targets = getChessComPremoveTargets(c, fromSq, aiColor, info.phantomMap);
+      if (!targets.includes(toSq)) return false;
+
+      const pType = info.phantomMap.get(fromSq);
+      let promo = undefined;
+      if (pType === 'p' && ((aiColor === 'w' && toSq[1] === '8') || (aiColor === 'b' && toSq[1] === '1'))) {
+        promo = 'q';
+      }
+
+      if (state.bot.userPremoves.length >= 5) {
+        state.bot.userPremoves.pop();
+      }
+      const finalType = promo ? promo : pType;
+      state.bot.userPremoves.push({
+        from: fromSq,
+        to: toSq,
+        promotion: promo,
+        pieceKey: aiColor + finalType.toUpperCase()
+      });
+      state.bot.selectedSq = null;
+      state.bot.legalTargets = [];
+      state.bot.premoveSelectedSq = null;
+      state.bot.premoveTargets = [];
+
+      playChessSound('move');
+      updateUserPremoveBarUi();
+      renderBoard();
+      return true;
+    }
+
+    function tryExecuteQueuedUserPremove() {
+      if (state.mode !== 'bot' || !state.bot.chess || state.bot.chess.game_over()) return false;
+      const q = state.bot.userPremoves;
+      if (!q || q.length === 0) return false;
+
+      const c = state.bot.chess;
+      const aiColor = state.bot.opponentColor === 'b' ? 'w' : 'b';
+      if (c.turn() !== aiColor) return false;
+
+      const nextPm = q.shift();
+      const legalMoves = c.moves({ square: nextPm.from, verbose: true }).filter(m => m.from === nextPm.from && m.to === nextPm.to);
+      let chosen = null;
+      if (legalMoves.length > 0) {
+        chosen = legalMoves.find(m => m.promotion === (nextPm.promotion || 'q')) || legalMoves[0];
+      }
+
+      if (!chosen) {
+        // Chess.com rule: if queued premove is illegal on opponent's reply, cancel entire premove queue
+        clearUserPremoves(true);
+        const subEl = document.getElementById('botBestMoveSub');
+        if (subEl) {
+          subEl.textContent = `ยกเลิกเดินล่วงหน้า (${nextPm.from} -> ${nextPm.to}) เนื่องจากไม่ถูกกติกาในตาปัจจุบัน — AI กำลังคำนวณตาใหม่`;
+        }
+        return false;
+      }
+
+      updateUserPremoveBarUi();
+      const uci = chosen.from + chosen.to + (chosen.promotion || '');
+      const ok = executeBotMoveUci(uci, true, false);
+      if (ok) {
+        document.getElementById('botBestMoveSan').textContent = `${chosen.san} (เดินล่วงหน้า)`;
+        document.getElementById('botBestMoveSub').textContent = `เดินล่วงหน้า (Premove) จาก ${chosen.from} ไป ${chosen.to} ทันที — ตอนนี้รอตาเดินของอีกฝ่าย`;
+      }
+      return ok;
     }
 
     function renderBotMoveList() {
@@ -8267,6 +8635,7 @@
         state.bot.thinking = false;
         state.bot.ponderId++;
         state.bot.premove = null;
+        clearUserPremoves(true);
         btnConfirm.style.display = 'none';
         btnPlayUnder.disabled = true;
         updateBotPremoveUi();
@@ -8289,18 +8658,24 @@
         btnConfirm.style.display = 'none';
         btnPlayUnder.disabled = true;
         const oppColorTh = state.bot.opponentColor === 'w' ? 'หมากขาว' : 'หมากดำ';
-        turnBadge.textContent = `ตาของอีกฝ่าย (${oppColorTh}) — รอบันทึกตาคู่แข่ง`;
+        turnBadge.textContent = `ตาของอีกฝ่าย (${oppColorTh}) — เดินล่วงหน้าฝั่งเราได้ทันที`;
         if (!state.bot.lastCalc) {
           heroSan.textContent = 'รออีกฝ่ายเดิน';
-          heroSub.textContent = `แตะหมากของอีกฝ่าย (${oppColorTh}) บนกระดาน หรือพิมพ์ SAN ด้านล่าง`;
+          heroSub.textContent = `เดินหมากของอีกฝ่าย (${oppColorTh}) หรือลากหมากฝั่งเราเพื่อตั้งเดินล่วงหน้า (Premove)`;
         }
         const seedForPos = (state.bot.premove && state.bot.premove.sourceFen === c.fen()) ? state.bot.premove : null;
         if (!seedForPos) {
           state.bot.premove = null;
           updateBotPremoveUi();
         }
+        updateUserPremoveBarUi();
         renderBoard();
         ponderBotNextMove(seedForPos);
+        return;
+      }
+
+      // If user queued an authentic Chess.com premove during opponent's turn, try executing it immediately!
+      if (tryExecuteQueuedUserPremove()) {
         return;
       }
 
@@ -8479,9 +8854,12 @@
         boardEl.querySelectorAll('.dragging-source').forEach(el => el.classList.remove('dragging-source'));
         boardEl.querySelectorAll('.hl-drop-target').forEach(el => el.classList.remove('hl-drop-target'));
         boardEl.querySelectorAll('.drag-legal-ind').forEach(el => el.remove());
-        if (botDrag && !state.bot.selectedSq) {
+        if (botDrag) {
           const origSq = boardEl.querySelector(`.sq[data-square="${botDrag.fromSq}"]`);
-          if (origSq) origSq.classList.remove('hl-selected');
+          if (origSq) {
+            if (!state.bot.selectedSq) origSq.classList.remove('hl-selected');
+            if (!state.bot.premoveSelectedSq) origSq.classList.remove('hl-premove-selected');
+          }
         }
       }
       if (botDrag && botDrag.ghostEl && botDrag.ghostEl.parentNode) {
@@ -8493,6 +8871,14 @@
       const boardEl = document.getElementById('chessboard');
       if (!boardEl || boardEl.dataset.dragBound) return;
       boardEl.dataset.dragBound = '1';
+
+      // Chess.com UX: Right-click anywhere on the board in Mode 2 cancels queued premoves
+      boardEl.addEventListener('contextmenu', (e) => {
+        if (state.mode === 'bot' && (state.bot.userPremoves.length > 0 || state.bot.premoveSelectedSq)) {
+          e.preventDefault();
+          clearUserPremoves();
+        }
+      });
 
       const onPointerMove = (e) => {
         if (!botDrag || e.pointerId !== botDrag.pointerId) return;
@@ -8507,19 +8893,33 @@
 
           const origSqEl = boardEl.querySelector(`.sq[data-square="${botDrag.fromSq}"]`);
           if (origSqEl) {
-            origSqEl.classList.add('hl-selected');
-            const pw = origSqEl.querySelector('.piece-wrap');
+            origSqEl.classList.add(botDrag.isPremove ? 'hl-premove-selected' : 'hl-selected');
+            const pw = botDrag.isPremove
+              ? (origSqEl.querySelector('.premove-ghost-piece') || origSqEl.querySelector('.piece-wrap'))
+              : origSqEl.querySelector('.piece-wrap');
             if (pw) pw.classList.add('dragging-source');
           }
 
-          // Show legal target hints without full DOM rebuild
+          // Show legal or Chess.com premove target hints without full DOM rebuild
           boardEl.querySelectorAll('.drag-legal-ind').forEach(el => el.remove());
-          for (const m of botDrag.legalMoves) {
-            const targetEl = boardEl.querySelector(`.sq[data-square="${m.to}"]`);
-            if (targetEl && !targetEl.querySelector('.legal-dot, .legal-ring')) {
-              const ind = document.createElement('div');
-              ind.className = (m.captured ? 'legal-ring' : 'legal-dot') + ' drag-legal-ind';
-              targetEl.appendChild(ind);
+          if (botDrag.isPremove) {
+            for (const tSq of botDrag.legalSet) {
+              const targetEl = boardEl.querySelector(`.sq[data-square="${tSq}"]`);
+              if (targetEl && !targetEl.querySelector('.premove-dot, .premove-ring')) {
+                const hasAnyPiece = Boolean(targetEl.querySelector('.piece-wrap'));
+                const ind = document.createElement('div');
+                ind.className = (hasAnyPiece ? 'premove-ring' : 'premove-dot') + ' drag-legal-ind';
+                targetEl.appendChild(ind);
+              }
+            }
+          } else {
+            for (const m of botDrag.legalMoves) {
+              const targetEl = boardEl.querySelector(`.sq[data-square="${m.to}"]`);
+              if (targetEl && !targetEl.querySelector('.legal-dot, .legal-ring')) {
+                const ind = document.createElement('div');
+                ind.className = (m.captured ? 'legal-ring' : 'legal-dot') + ' drag-legal-ind';
+                targetEl.appendChild(ind);
+              }
             }
           }
 
@@ -8587,6 +8987,10 @@
 
         const dropSq = squareFromClientPoint(e.clientX, e.clientY, activeDrag.pointerType === 'touch');
         if (dropSq && activeDrag.legalSet.has(dropSq)) {
+          if (activeDrag.isPremove) {
+            queueUserPremove(activeDrag.fromSq, dropSq);
+            return;
+          }
           const matchingMoves = activeDrag.legalMoves.filter(m => m.to === dropSq);
           if (matchingMoves.some(m => m.promotion)) {
             openPromotionModal(activeDrag.fromSq, dropSq, activeDrag.turnColor, true);
@@ -8631,21 +9035,41 @@
         if (!fromSq) return;
 
         const piece = c.get(fromSq);
-        if (!piece || piece.color !== turnColor) return;
+        let isPremoveDrag = false;
+        let dragPieceKey = '';
+        let legalMoves = [];
+        let legalSet = null;
 
-        const legalMoves = c.moves({ square: fromSq, verbose: true });
-        if (!legalMoves.length) return;
+        if (piece && piece.color === turnColor) {
+          dragPieceKey = piece.color + piece.type.toUpperCase();
+          legalMoves = c.moves({ square: fromSq, verbose: true });
+          if (!legalMoves.length) return;
+          legalSet = new Set(legalMoves.map(m => m.to));
+        } else if (activeMode === 'bot' && turnColor === state.bot.opponentColor) {
+          const aiColor = state.bot.opponentColor === 'b' ? 'w' : 'b';
+          const info = computeBotPhantomPieces(c, aiColor, state.bot.userPremoves);
+          const pType = info.phantomMap.get(fromSq);
+          if (!pType) return;
+          const pmTargets = getChessComPremoveTargets(c, fromSq, aiColor, info.phantomMap);
+          if (!pmTargets.length) return;
+          isPremoveDrag = true;
+          dragPieceKey = aiColor + pType.toUpperCase();
+          legalSet = new Set(pmTargets);
+        } else {
+          return;
+        }
 
         if (activeMode === 'bot') showBotError(null);
         botDrag = {
           mode: activeMode,
+          isPremove: isPremoveDrag,
           pointerId: e.pointerId,
           pointerType: e.pointerType || 'mouse',
           fromSq,
           turnColor,
-          pieceKey: piece.color + piece.type.toUpperCase(),
+          pieceKey: dragPieceKey,
           legalMoves,
-          legalSet: new Set(legalMoves.map(m => m.to)),
+          legalSet,
           startX: e.clientX,
           startY: e.clientY,
           isDragging: false,
@@ -8676,7 +9100,21 @@
 
       showBotError(null);
 
-      // Check if clicked square is one of the legal destination targets for currently selected piece
+      // 1. Complete a clicked Chess.com premove when it's opponent's turn
+      if (turnColor === state.bot.opponentColor && state.bot.premoveSelectedSq) {
+        if (state.bot.premoveTargets.includes(sqName)) {
+          queueUserPremove(state.bot.premoveSelectedSq, sqName);
+          return;
+        }
+        if (state.bot.premoveSelectedSq === sqName) {
+          state.bot.premoveSelectedSq = null;
+          state.bot.premoveTargets = [];
+          renderBoard();
+          return;
+        }
+      }
+
+      // 2. Check if clicked square is one of the legal destination targets for currently selected piece
       if (state.bot.selectedSq) {
         const matchingMoves = state.bot.legalTargets.filter(m => m.to === sqName);
         if (matchingMoves.length > 0) {
@@ -8689,14 +9127,32 @@
         }
       }
 
-      // Otherwise check if square has a movable piece of current turn
+      // 3. Select a real piece of current turn OR one of our pieces (real/phantom) for Chess.com premove
       const piece = c.get(sqName);
       if (piece && piece.color === turnColor) {
+        state.bot.premoveSelectedSq = null;
+        state.bot.premoveTargets = [];
         state.bot.selectedSq = sqName;
         state.bot.legalTargets = c.moves({ square: sqName, verbose: true });
+      } else if (turnColor === state.bot.opponentColor) {
+        const aiColor = state.bot.opponentColor === 'b' ? 'w' : 'b';
+        const info = computeBotPhantomPieces(c, aiColor, state.bot.userPremoves);
+        if (info.phantomMap.has(sqName)) {
+          state.bot.selectedSq = null;
+          state.bot.legalTargets = [];
+          state.bot.premoveSelectedSq = sqName;
+          state.bot.premoveTargets = getChessComPremoveTargets(c, sqName, aiColor, info.phantomMap);
+        } else {
+          state.bot.selectedSq = null;
+          state.bot.legalTargets = [];
+          state.bot.premoveSelectedSq = null;
+          state.bot.premoveTargets = [];
+        }
       } else {
         state.bot.selectedSq = null;
         state.bot.legalTargets = [];
+        state.bot.premoveSelectedSq = null;
+        state.bot.premoveTargets = [];
       }
       renderBoard();
     }
@@ -8729,6 +9185,7 @@
       state.bot.ponderId++;
       state.bot.thinking = false;
       state.bot.premove = null;
+      clearUserPremoves(true);
       updateBotPremoveUi();
 
       // Undo back to opponent's turn cleanly (if AI auto-played after opponent's move, undo 2 plies; otherwise 1 ply)
@@ -8794,6 +9251,7 @@
       document.getElementById('botPanel').style.display = isBot ? 'flex' : 'none';
       document.getElementById('reviewBoardNav').style.display = isBot ? 'none' : 'grid';
       document.getElementById('botBoardNav').style.display = isBot ? 'grid' : 'none';
+      updateUserPremoveBarUi();
 
       if (isBot) {
         exitVariationSimulation();
@@ -10359,6 +10817,18 @@
         }
       });
 
+      document.getElementById('btnCancelUserPremoves').addEventListener('click', () => {
+        clearUserPremoves();
+      });
+
+      document.getElementById('btnQueueAiPremove').addEventListener('click', () => {
+        const pm = state.bot.premove;
+        if (pm && pm.from && pm.to) {
+          clearUserPremoves(true);
+          queueUserPremove(pm.from, pm.to);
+        }
+      });
+
       const submitOppSan = () => {
         if (!state.bot.chess || state.bot.thinking) return;
         const inp = document.getElementById('botOppSanInput');
@@ -10407,6 +10877,11 @@
         if (e.key === 'Escape' && document.getElementById('noteImgModal')?.classList.contains('visible')) {
           e.preventDefault();
           closeNotePreviewModal();
+          return;
+        }
+        if (e.key === 'Escape' && state.mode === 'bot' && (state.bot.userPremoves.length > 0 || state.bot.premoveSelectedSq)) {
+          e.preventDefault();
+          clearUserPremoves();
           return;
         }
         const tag = document.activeElement ? document.activeElement.tagName : '';
