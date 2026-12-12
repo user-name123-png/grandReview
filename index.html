@@ -1200,6 +1200,119 @@
       flex-wrap: wrap;
     }
 
+    /* AI Mode 2 Lookahead / Premove Prediction Card */
+    .bot-premove-box {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      border-left: 4px solid #f87171;
+      background: rgba(185, 28, 28, 0.08);
+    }
+
+    .bot-premove-box.visible {
+      display: flex;
+    }
+
+    .bot-premove-box.conf-high {
+      border-color: rgba(185, 28, 28, 0.65);
+      border-left: 4px solid #b91c1c;
+      background: rgba(185, 28, 28, 0.16);
+    }
+
+    .bot-premove-box.conf-low {
+      border-color: rgba(248, 113, 113, 0.44);
+      border-left: 4px solid #f87171;
+      background: rgba(248, 113, 113, 0.08);
+    }
+
+    .bot-premove-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .bot-premove-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bot-premove-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .bot-premove-pill.high {
+      background: #b91c1c;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .bot-premove-pill.low {
+      background: rgba(248, 113, 113, 0.22);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+    }
+
+    .bot-premove-move {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff2f2;
+    }
+
+    .bot-premove-reason {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .bot-premove-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    .premove-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch-dark-red,
+    .swatch-light-red {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .swatch-dark-red {
+      background: #b91c1c;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+    }
+
+    .swatch-light-red {
+      background: #f87171;
+      opacity: 0.8;
+    }
+
     /* Right Column Panels */
     .side-panel {
       background: var(--bg-panel);
@@ -3288,6 +3401,10 @@
               <input type="checkbox" id="chkBotAutoPlay" checked style="accent-color:#1baca6;width:15px;height:15px;" />
               <span>เดินหมากฝั่งเราให้อัตโนมัติ</span>
             </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer;">
+              <input type="checkbox" id="chkBotShowPremove" checked style="accent-color:#b91c1c;width:15px;height:15px;" />
+              <span>แสดงลูกศรคาดการณ์ตาต่อไป (แดงเข้ม/แดงอ่อน)</span>
+            </label>
           </div>
         </div>
 
@@ -3313,6 +3430,22 @@
               <span>ทำไม AI ถึงเลือกเดินตานี้:</span>
             </div>
             <div id="botWhyBody">ระบบพร้อมคำนวณตาเดินที่ดีที่สุดระดับสูงสุดให้ทันทีที่ถึงตาของฝั่งเรา</div>
+          </div>
+
+          <div class="bot-premove-box" id="botPremoveBox" aria-live="polite">
+            <div class="bot-premove-head">
+              <span class="bot-premove-title">
+                <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <span>คาดการณ์ตาต่อไป (เดินล่วงหน้า)</span>
+              </span>
+              <span class="bot-premove-pill low" id="botPremoveConfPill">--</span>
+            </div>
+            <div class="bot-premove-move" id="botPremoveMoveText">--</div>
+            <div class="bot-premove-reason" id="botPremoveReason"></div>
+            <div class="bot-premove-legend">
+              <span class="premove-swatch"><i class="swatch-dark-red"></i>แดงเข้ม = มั่นใจควรเดิน</span>
+              <span class="premove-swatch"><i class="swatch-light-red"></i>แดงอ่อน = ยังไม่มั่นใจ (ขึ้นอยู่กับอีกฝ่าย)</span>
+            </div>
           </div>
 
           <div id="botMateBanner" class="error-banner" style="margin-top:0;background:rgba(129,182,76,0.16);border-color:rgba(129,182,76,0.5);color:#d7f7b5;">
@@ -4126,13 +4259,40 @@
             } else if (line === 'readyok') {
               settled = true;
               clearTimeout(initTimer);
+              let activeJob = null;
+
+              const stopActiveJob = () => {
+                if (!activeJob) return Promise.resolve();
+                const jobRef = activeJob;
+                jobRef.cancelled = true;
+                try { worker.postMessage('stop'); } catch (_) {}
+                return Promise.race([
+                  jobRef.donePromise,
+                  new Promise(r => setTimeout(r, 350))
+                ]).then(() => {
+                  if (activeJob === jobRef) {
+                    lineHandler = null;
+                    activeJob = null;
+                  }
+                });
+              };
+
               resolve({
                 worker,
-                evaluateFen(fen, depth, onDepthProgress) {
+                async evaluateFen(fen, depth, onDepthProgress) {
+                  if (activeJob) {
+                    await stopActiveJob();
+                  }
                   return new Promise((res, rej) => {
                     const pvs = {};
+                    let resolveDone = null;
+                    const donePromise = new Promise((r) => { resolveDone = r; });
+                    const job = { cancelled: false, donePromise, resolveDone };
+                    activeJob = job;
+
                     lineHandler = (msg) => {
                       if (msg.startsWith('info ') && msg.includes(' score ') && msg.includes(' pv ')) {
+                        if (job.cancelled) return;
                         const dMatch = msg.match(/\bdepth (\d+)/);
                         const mpvMatch = msg.match(/\bmultipv (\d+)/);
                         const cpMatch = msg.match(/\bscore cp (-?\d+)/);
@@ -4158,7 +4318,10 @@
                           bm = pvs[1].uci;
                         }
                         lineHandler = null;
+                        if (activeJob === job) activeJob = null;
+                        job.resolveDone();
                         res({
+                          cancelled: job.cancelled,
                           bestMove: bm,
                           pv1: pvs[1] || { depth, cp: 0, mate: null, uci: bm, pv: bm ? [bm] : [] },
                           pv2: pvs[2] || null,
@@ -4170,14 +4333,23 @@
                       worker.postMessage('position fen ' + fen);
                       worker.postMessage('go depth ' + depth);
                     } catch (e) {
+                      lineHandler = null;
+                      if (activeJob === job) activeJob = null;
+                      job.resolveDone();
                       rej(e);
                     }
                   });
                 },
                 stop() {
-                  try { worker.postMessage('stop'); } catch (_) {}
+                  return stopActiveJob();
                 },
                 terminate() {
+                  lineHandler = null;
+                  if (activeJob) {
+                    activeJob.cancelled = true;
+                    activeJob.resolveDone();
+                    activeJob = null;
+                  }
                   try { worker.terminate(); } catch (_) {}
                 }
               });
@@ -5629,7 +5801,10 @@
         thinking: false,
         workerInstance: null,
         searchId: 0,
+        ponderId: 0,
         lastCalc: null,          // { bestUci, bestSan, pv1, pv2, pv3, whyBest, whiteCp, whiteMate, whiteWinProb }
+        premove: null,           // { uci, san, from, to, oppExpectedUci, oppExpectedSan, confidencePct, level, reasonTh, isPondering, sourceFen }
+        showPremoveArrow: true,
         moveHistory: [],
         fensHistory: [INITIAL_FEN]
       }
@@ -5680,7 +5855,7 @@
       };
     }
 
-    function drawArrowOnSvg(svgEl, fromSq, toSq, color, opacity = 0.84, scaleWidth = 1) {
+    function drawArrowOnSvg(svgEl, fromSq, toSq, color, opacity = 0.84, scaleWidth = 1, dataRole = '') {
       if (!fromSq || !toSq || fromSq.length < 2 || toSq.length < 2) return;
       const a = squareToGridCoords(fromSq, state.flipped);
       const b = squareToGridCoords(toSq, state.flipped);
@@ -5722,6 +5897,7 @@
       poly.setAttribute('points', pts);
       poly.setAttribute('fill', color);
       poly.setAttribute('fill-opacity', String(opacity));
+      if (dataRole) poly.setAttribute('data-role', dataRole);
       svgEl.appendChild(poly);
     }
 
@@ -6111,15 +6287,32 @@
         }
       }
 
-      // Draw Arrows (including Dual Best Move Green + Refutation Red Arrows!)
-      if (state.showBestArrow) {
-        if (state.mode === 'bot') {
-          const calc = state.bot.lastCalc;
-          if (calc && calc.bestUci) {
-            if (calc.pv2?.uci) drawArrowOnSvg(arrowSvg, calc.pv2.uci.slice(0, 2), calc.pv2.uci.slice(2, 4), '#5c8bb0', 0.42, 0.78);
-            drawArrowOnSvg(arrowSvg, calc.bestUci.slice(0, 2), calc.bestUci.slice(2, 4), '#1baca6', 0.88, 1);
+      // Draw Arrows (including Dual Best Move Green + Refutation / AI Premove Red Arrows!)
+      if (state.mode === 'bot') {
+        const calc = state.bot.lastCalc;
+        const hasCurrentBest = Boolean(state.showBestArrow && calc && calc.bestUci && calc.fenEvaluated === activeFen);
+        if (hasCurrentBest) {
+          if (calc.pv2?.uci) drawArrowOnSvg(arrowSvg, calc.pv2.uci.slice(0, 2), calc.pv2.uci.slice(2, 4), '#5c8bb0', 0.42, 0.78);
+          drawArrowOnSvg(arrowSvg, calc.bestUci.slice(0, 2), calc.bestUci.slice(2, 4), '#1baca6', 0.88, 1);
+        }
+        const pm = state.bot.premove;
+        if (state.bot.showPremoveArrow && pm && pm.from && pm.to && !curState.inCheckmate && !curState.inDraw) {
+          const sameAsBest = hasCurrentBest && calc.bestUci.slice(0, 4) === pm.from + pm.to;
+          if (!sameAsBest) {
+            const isHigh = pm.level === 'high';
+            drawArrowOnSvg(
+              arrowSvg,
+              pm.from,
+              pm.to,
+              isHigh ? '#b91c1c' : '#f87171',
+              isHigh ? 0.94 : 0.56,
+              isHigh ? 1.04 : 0.86,
+              isHigh ? 'premove-high' : 'premove-low'
+            );
           }
-        } else if (state.retry.active) {
+        }
+      } else if (state.showBestArrow) {
+        if (state.retry.active) {
           if (state.retry.solved && state.retry.bestUci) {
             drawArrowOnSvg(arrowSvg, state.retry.bestUci.slice(0, 2), state.retry.bestUci.slice(2, 4), '#76b82a', 0.85, 1);
           }
@@ -7781,6 +7974,7 @@
       }
       showBotError(null);
       state.bot.searchId++;
+      state.bot.ponderId++;
       state.bot.opponentColor = opponentColor;
       state.bot.initialFen = check.fen;
       state.bot.chess = new Chess(check.fen);
@@ -7788,6 +7982,7 @@
       state.bot.legalTargets = [];
       state.bot.pendingPromotion = null;
       state.bot.lastCalc = null;
+      state.bot.premove = null;
       state.bot.moveHistory = [];
       state.bot.fensHistory = [check.fen];
 
@@ -7799,6 +7994,7 @@
       document.getElementById('btnOppWhite').classList.toggle('active', opponentColor === 'w');
       document.getElementById('promoModal').classList.remove('visible');
 
+      updateBotPremoveUi();
       renderBotMoveList();
       renderBoard();
       syncBotStatusAndTriggerAiIfTurn();
@@ -7838,6 +8034,224 @@
       container.scrollTop = container.scrollHeight;
     }
 
+    function updateBotPremoveUi() {
+      const box = document.getElementById('botPremoveBox');
+      const pill = document.getElementById('botPremoveConfPill');
+      const moveEl = document.getElementById('botPremoveMoveText');
+      const reasonEl = document.getElementById('botPremoveReason');
+      if (!box || !pill || !moveEl || !reasonEl) return;
+
+      const pm = state.bot.premove;
+      if (
+        state.mode !== 'bot' ||
+        !state.bot.showPremoveArrow ||
+        !pm ||
+        !pm.san ||
+        !state.bot.chess ||
+        state.bot.chess.game_over()
+      ) {
+        box.classList.remove('visible', 'conf-high', 'conf-low');
+        return;
+      }
+
+      const isHigh = pm.level === 'high';
+      box.classList.add('visible');
+      box.classList.toggle('conf-high', isHigh);
+      box.classList.toggle('conf-low', !isHigh);
+
+      pill.className = 'bot-premove-pill ' + (isHigh ? 'high' : 'low');
+      pill.textContent = isHigh
+        ? `มั่นใจ (แดงเข้ม • ${pm.confidencePct}%)`
+        : `ยังไม่มั่นใจ (แดงอ่อน • ${pm.confidencePct}%)`;
+
+      const vsReply = pm.oppExpectedSan ? ` (คาดว่าอีกฝ่ายตอบ ${pm.oppExpectedSan})` : '';
+      moveEl.textContent = `ตาต่อไปที่คาดว่าจะเดิน: ${pm.san} (${pm.from} -> ${pm.to})${vsReply}`;
+      reasonEl.textContent = pm.reasonTh || '';
+    }
+
+    function computeBotPremoveFromOurCalc(fenBeforeMove, res, aiColor, afterOurMoveFen = null) {
+      const pv1 = res?.pv1;
+      const pvToks = pv1?.pv || [];
+      const ourMove = res?.bestMove || pvToks[0] || '';
+      const oppReply = pvToks[1] || '';
+      const ourNext = pvToks[2] || '';
+      if (!ourMove || ourMove.length < 4 || !oppReply || oppReply.length < 4 || !ourNext || ourNext.length < 4) {
+        return null;
+      }
+
+      try {
+        const tmp = new Chess(fenBeforeMove);
+        const mv1 = tmp.move({ from: ourMove.slice(0, 2), to: ourMove.slice(2, 4), promotion: ourMove[4] });
+        if (!mv1) return null;
+        const oppSanObj = tmp.move({ from: oppReply.slice(0, 2), to: oppReply.slice(2, 4), promotion: oppReply[4] });
+        if (!oppSanObj) return null;
+        const nextObj = tmp.move({ from: ourNext.slice(0, 2), to: ourNext.slice(2, 4), promotion: ourNext[4] });
+        if (!nextObj) return null;
+
+        let score = 50;
+        let reasonTh = `คาดว่าอีกฝ่ายจะตอบด้วย ${oppSanObj.san} แล้วเราเตรียมเดิน ${nextObj.san} ต่อ (กำลังประเมินทางเลือกอื่นของอีกฝ่าย)`;
+
+        if (pv1.mate !== null && pv1.mate > 0) {
+          score = 94;
+          reasonTh = `อยู่ในเส้นทางรุกฆาตใน ${pv1.mate} ตา — เตรียมเดิน ${nextObj.san} ต่อทันทีหลังอีกฝ่ายเดิน ${oppSanObj.san}`;
+        } else {
+          if (res.pv2?.pv?.[2] && res.pv2.pv[2] === ourNext) score += 24;
+          const cp1 = pv1.cp ?? 0;
+          const cp2 = res.pv2?.cp ?? cp1;
+          const gap12 = (pv1.mate !== null && res.pv2?.mate === null) ? 260 : Math.abs(cp1 - cp2);
+          if (gap12 >= 150) score += 18;
+          else if (gap12 >= 70) score += 8;
+          else if (gap12 < 35) score -= 8;
+        }
+        score = Math.max(24, Math.min(96, Math.round(score)));
+        const level = score >= 65 ? 'high' : 'low';
+
+        return {
+          uci: ourNext,
+          san: nextObj.san,
+          from: ourNext.slice(0, 2),
+          to: ourNext.slice(2, 4),
+          oppExpectedUci: oppReply,
+          oppExpectedSan: oppSanObj.san,
+          confidencePct: score,
+          level,
+          reasonTh,
+          isPondering: true,
+          sourceFen: afterOurMoveFen || fenBeforeMove
+        };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function computeBotPremoveFromPonder(oppFen, res, aiColor) {
+      const pv1 = res?.pv1;
+      const pv2 = res?.pv2;
+      const pv3 = res?.pv3;
+      const r1 = pv1?.pv?.[0] || '';
+      const m1 = pv1?.pv?.[1] || '';
+      const r2 = pv2?.pv?.[0] || '';
+      const m2 = pv2?.pv?.[1] || '';
+      const m3 = pv3?.pv?.[1] || '';
+      if (!r1 || r1.length < 4 || !m1 || m1.length < 4) return null;
+
+      try {
+        const oppBoard = new Chess(oppFen);
+        const oppLegalCount = oppBoard.moves().length;
+        const inCheckNow = oppBoard.in_check();
+        const pieceOnFrom = oppBoard.get(m1.slice(0, 2));
+        if (!pieceOnFrom || pieceOnFrom.color !== aiColor) return null;
+
+        const r1Obj = oppBoard.move({ from: r1.slice(0, 2), to: r1.slice(2, 4), promotion: r1[4] });
+        if (!r1Obj) return null;
+        const m1Obj = oppBoard.move({ from: m1.slice(0, 2), to: m1.slice(2, 4), promotion: m1[4] });
+        if (!m1Obj) return null;
+
+        let r2San = '';
+        if (r2 && r2.length >= 4) {
+          const b2 = new Chess(oppFen);
+          const r2Obj = b2.move({ from: r2.slice(0, 2), to: r2.slice(2, 4), promotion: r2[4] });
+          if (r2Obj) r2San = r2Obj.san;
+        }
+
+        let score = 45;
+        let reasonTh = '';
+
+        if (oppLegalCount === 1) {
+          score = 98;
+          reasonTh = `อีกฝ่ายถูกบังคับเดิน ${r1Obj.san} ได้เพียงตาเดียว — มั่นใจเตรียมเดิน ${m1Obj.san} ล่วงหน้าได้เลย`;
+        } else if (pv1.mate !== null && pv1.mate < 0) {
+          score = 96;
+          reasonTh = `พบรุกฆาตบังคับใน ${Math.abs(pv1.mate)} ตา — มั่นใจเตรียมเดิน ${m1Obj.san} เพื่อปิดเกมได้เลย`;
+        } else {
+          let gap12 = 180;
+          if (pv1.mate !== null && pv2?.mate === null) {
+            gap12 = 300;
+          } else if (pv2 && pv1.cp !== null && pv2.cp !== null) {
+            gap12 = pv1.cp - pv2.cp;
+          }
+
+          if (m1 === m2 && m1 === m3 && m2) score += 42;
+          else if (m1 === m2 && m2) score += 28;
+          else if (m1 === m3 && m3) score += 12;
+
+          if (gap12 >= 220) score += 34;
+          else if (gap12 >= 120) score += 22;
+          else if (gap12 >= 60) score += 10;
+          else if (gap12 < 35) score -= 10;
+
+          if (inCheckNow && oppLegalCount <= 3) score += 14;
+          score = Math.max(18, Math.min(98, Math.round(score)));
+
+          if (m1 === m2 && r2San) {
+            reasonTh = `ไม่ว่าอีกฝ่ายจะตอบ ${r1Obj.san} หรือ ${r2San} ตาต่อไปของเราก็ยังควรเดิน ${m1Obj.san} เหมือนเดิม — มั่นใจเตรียมเดินล่วงหน้าได้`;
+          } else if (gap12 >= 120) {
+            reasonTh = `อีกฝ่ายแทบถูกบังคับตอบด้วย ${r1Obj.san} (ตัวเลือกอื่นเสียเปรียบชัดเจน) จึงมั่นใจเตรียมเดิน ${m1Obj.san} ต่อ`;
+          } else if (score >= 65) {
+            reasonTh = `คาดว่าอีกฝ่ายตอบ ${r1Obj.san} เป็นหลัก แล้ว ${m1Obj.san} จะเป็นการเดินต่อที่แข็งแกร่งที่สุด`;
+          } else if (r2San) {
+            reasonTh = `อีกฝ่ายยังมีทางเลือกสูสีหลายตา เช่น ${r1Obj.san} หรือ ${r2San} — แผนเดิน ${m1Obj.san} ยังอาจเปลี่ยนตามหมากคู่แข่ง`;
+          } else {
+            reasonTh = `ตำแหน่งยังเปิดกว้าง ขึ้นอยู่กับจังหวะตอบโต้ของอีกฝ่าย — แสดงลูกศรแดงอ่อนไว้เป็นการคาดการณ์เบื้องต้น`;
+          }
+        }
+
+        const level = score >= 65 ? 'high' : 'low';
+        return {
+          uci: m1,
+          san: m1Obj.san,
+          from: m1.slice(0, 2),
+          to: m1.slice(2, 4),
+          oppExpectedUci: r1,
+          oppExpectedSan: r1Obj.san,
+          confidencePct: score,
+          level,
+          reasonTh,
+          isPondering: false,
+          sourceFen: oppFen
+        };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function ponderBotNextMove(seedPremove = null) {
+      if (state.mode !== 'bot' || !state.bot.chess || state.bot.chess.game_over()) return;
+      if (state.bot.chess.turn() !== state.bot.opponentColor) return;
+
+      const myPonderId = ++state.bot.ponderId;
+      const oppFen = state.bot.chess.fen();
+      const aiColor = state.bot.opponentColor === 'b' ? 'w' : 'b';
+
+      if (seedPremove && seedPremove.sourceFen === oppFen) {
+        const pieceCheck = state.bot.chess.get(seedPremove.from);
+        if (pieceCheck && pieceCheck.color === aiColor) {
+          state.bot.premove = { ...seedPremove, isPondering: true };
+          updateBotPremoveUi();
+          renderBoard();
+        }
+      }
+
+      try {
+        const worker = await ensureBotWorker();
+        if (myPonderId !== state.bot.ponderId || state.mode !== 'bot') return;
+        if (!state.bot.chess || state.bot.chess.fen() !== oppFen || state.bot.chess.turn() !== state.bot.opponentColor) return;
+
+        const baseDepth = parseInt(document.getElementById('botDepthSelect').value, 10) || 16;
+        const ponderDepth = Math.min(baseDepth, 13);
+        const res = await worker.evaluateFen(oppFen, ponderDepth);
+        if (res.cancelled || myPonderId !== state.bot.ponderId || state.mode !== 'bot') return;
+        if (!state.bot.chess || state.bot.chess.fen() !== oppFen) return;
+
+        const refined = computeBotPremoveFromPonder(oppFen, res, aiColor);
+        if (refined) {
+          state.bot.premove = refined;
+          updateBotPremoveUi();
+          renderBoard();
+        }
+      } catch (_) {}
+    }
+
     async function syncBotStatusAndTriggerAiIfTurn() {
       if (state.mode !== 'bot' || !state.bot.chess) return;
       const c = state.bot.chess;
@@ -7854,8 +8268,11 @@
 
       if (c.game_over()) {
         state.bot.thinking = false;
+        state.bot.ponderId++;
+        state.bot.premove = null;
         btnConfirm.style.display = 'none';
         btnPlayUnder.disabled = true;
+        updateBotPremoveUi();
         if (c.in_checkmate()) {
           const weWon = c.turn() === state.bot.opponentColor;
           turnBadge.textContent = weWon ? 'จบเกม: ฝั่งเราชนะด้วยการรุกฆาต!' : 'จบเกม: อีกฝ่ายรุกฆาต';
@@ -7880,12 +8297,21 @@
           heroSan.textContent = 'รออีกฝ่ายเดิน';
           heroSub.textContent = `แตะหมากของอีกฝ่าย (${oppColorTh}) บนกระดาน หรือพิมพ์ SAN ด้านล่าง`;
         }
+        const seedForPos = (state.bot.premove && state.bot.premove.sourceFen === c.fen()) ? state.bot.premove : null;
+        if (!seedForPos) {
+          state.bot.premove = null;
+          updateBotPremoveUi();
+        }
         renderBoard();
+        ponderBotNextMove(seedForPos);
         return;
       }
 
       // It IS OUR (AI's) TURN! Compute best move at world-class Stockfish strength!
       const mySearchId = ++state.bot.searchId;
+      state.bot.ponderId++;
+      state.bot.premove = null;
+      updateBotPremoveUi();
       state.bot.thinking = true;
       const depth = parseInt(document.getElementById('botDepthSelect').value, 10) || 18;
       const fenNow = c.fen();
@@ -7908,7 +8334,7 @@
           if (liveSan) heroSan.textContent = liveSan;
         });
 
-        if (mySearchId !== state.bot.searchId || state.mode !== 'bot') return;
+        if (res.cancelled || mySearchId !== state.bot.searchId || state.mode !== 'bot') return;
         state.bot.thinking = false;
 
         const bestUci = res.bestMove || res.pv1?.uci || '';
@@ -7933,6 +8359,9 @@
           whiteWinProb,
           moverWin
         };
+
+        const premoveSeed = computeBotPremoveFromOurCalc(fenNow, res, aiColor, null);
+        state.bot.premove = premoveSeed;
 
         // Render evaluation & candidates UI
         const evalStr = formatEvalDisplay(whiteCp, whiteMate, null);
@@ -7974,6 +8403,7 @@
           heroSub.textContent = `เดินจากช่อง ${bestUci.slice(0, 2)} ไป ${bestUci.slice(2, 4)} (กดปุ่มเพื่อยืนยันเดินหมาก)`;
           btnConfirm.style.display = 'inline-flex';
           btnPlayUnder.disabled = false;
+          updateBotPremoveUi();
           renderBoard();
         }
       } catch (err) {
@@ -7995,6 +8425,20 @@
       state.bot.fensHistory.push(state.bot.chess.fen());
       state.bot.selectedSq = null;
       state.bot.legalTargets = [];
+
+      if (isAiExecuted && state.bot.premove) {
+        const aiColor = state.bot.opponentColor === 'b' ? 'w' : 'b';
+        const pieceCheck = state.bot.chess.get(state.bot.premove.from);
+        if (pieceCheck && pieceCheck.color === aiColor) {
+          state.bot.premove.sourceFen = state.bot.chess.fen();
+        } else {
+          state.bot.premove = null;
+        }
+      } else {
+        state.bot.ponderId++;
+        state.bot.premove = null;
+        updateBotPremoveUi();
+      }
 
       playChessSound(soundTypeForMove(mv, { inCheckmate: state.bot.chess.in_checkmate(), inCheck: state.bot.chess.in_check() }));
 
@@ -8282,7 +8726,10 @@
     async function undoBotTurn() {
       if (!state.bot.chess || state.bot.moveHistory.length === 0) return;
       const mySearchId = ++state.bot.searchId;
+      state.bot.ponderId++;
       state.bot.thinking = false;
+      state.bot.premove = null;
+      updateBotPremoveUi();
 
       // Undo back to opponent's turn cleanly (if AI auto-played after opponent's move, undo 2 plies; otherwise 1 ply)
       const aiColor = state.bot.opponentColor === 'b' ? 'w' : 'b';
@@ -8608,14 +9055,29 @@
 
       // Dual Arrows matching renderBoard()
       const arrows = [];
-      if (state.showBestArrow) {
-        if (state.mode === 'bot') {
-          const calc = state.bot.lastCalc;
-          if (calc && calc.bestUci) {
-            if (calc.pv2?.uci) arrows.push({ from: calc.pv2.uci.slice(0, 2), to: calc.pv2.uci.slice(2, 4), color: '#5c8bb0', alpha: 0.42, scale: 0.78 });
-            arrows.push({ from: calc.bestUci.slice(0, 2), to: calc.bestUci.slice(2, 4), color: '#1baca6', alpha: 0.88, scale: 1 });
+      if (state.mode === 'bot') {
+        const calc = state.bot.lastCalc;
+        const hasCurrentBest = Boolean(state.showBestArrow && calc && calc.bestUci && calc.fenEvaluated === activeFen);
+        if (hasCurrentBest) {
+          if (calc.pv2?.uci) arrows.push({ from: calc.pv2.uci.slice(0, 2), to: calc.pv2.uci.slice(2, 4), color: '#5c8bb0', alpha: 0.42, scale: 0.78 });
+          arrows.push({ from: calc.bestUci.slice(0, 2), to: calc.bestUci.slice(2, 4), color: '#1baca6', alpha: 0.88, scale: 1 });
+        }
+        const pm = state.bot.premove;
+        if (state.bot.showPremoveArrow && pm && pm.from && pm.to && !curState.inCheckmate && !curState.inDraw) {
+          const sameAsBest = hasCurrentBest && calc.bestUci.slice(0, 4) === pm.from + pm.to;
+          if (!sameAsBest) {
+            const isHigh = pm.level === 'high';
+            arrows.push({
+              from: pm.from,
+              to: pm.to,
+              color: isHigh ? '#b91c1c' : '#f87171',
+              alpha: isHigh ? 0.94 : 0.56,
+              scale: isHigh ? 1.04 : 0.86
+            });
           }
-        } else if (state.retry.active) {
+        }
+      } else if (state.showBestArrow) {
+        if (state.retry.active) {
           if (state.retry.solved && state.retry.bestUci) {
             arrows.push({ from: state.retry.bestUci.slice(0, 2), to: state.retry.bestUci.slice(2, 4), color: '#76b82a', alpha: 0.85, scale: 1 });
           }
@@ -9893,6 +10355,12 @@
             executeBotMoveUci(state.bot.lastCalc.bestUci, true);
           }
         }
+      });
+
+      document.getElementById('chkBotShowPremove').addEventListener('change', (e) => {
+        state.bot.showPremoveArrow = Boolean(e.target.checked);
+        updateBotPremoveUi();
+        renderBoard();
       });
 
       const submitOppSan = () => {
