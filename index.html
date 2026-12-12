@@ -1007,6 +1007,199 @@
       border-color: rgba(129, 182, 76, 0.45);
     }
 
+    .chip-btn.accent-note {
+      background: rgba(129, 182, 76, 0.14);
+      color: #cbe9a3;
+      border-color: rgba(129, 182, 76, 0.48);
+    }
+
+    .chip-btn.accent-note:hover:not(:disabled) {
+      background: rgba(129, 182, 76, 0.24);
+      color: #e4f7c8;
+      border-color: rgba(129, 182, 76, 0.72);
+    }
+
+    /* Study Note Toast Notification */
+    .note-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #23221f;
+      color: #f2f1ec;
+      border: 1px solid rgba(129, 182, 76, 0.6);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      max-width: calc(100vw - 24px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62);
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .note-toast.visible {
+      display: flex;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .note-toast-icon {
+      width: 18px;
+      height: 18px;
+      color: #9be05a;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .note-toast-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 4px;
+    }
+
+    /* Study Note Image Preview & Customize Modal */
+    .note-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(12, 12, 11, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      backdrop-filter: blur(3px);
+    }
+
+    .note-modal-backdrop.visible {
+      display: flex;
+    }
+
+    .note-modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      width: min(880px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.68);
+    }
+
+    .note-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .note-modal-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .note-modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .note-mode-seg {
+      display: inline-flex;
+      background: #1f1e1b;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .note-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .note-mode-btn.active {
+      background: rgba(129, 182, 76, 0.22);
+      color: #d6f3ae;
+    }
+
+    .note-custom-input {
+      flex: 1;
+      min-width: 220px;
+      background: #1f1e1b;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .note-custom-input:focus {
+      border-color: var(--accent-green);
+    }
+
+    .note-modal-preview-wrap {
+      background: #181715;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+    }
+
+    #noteImgPreview {
+      max-width: 100%;
+      max-height: 54vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .note-modal-status {
+      font-size: 12px;
+      color: #a9df72;
+      min-height: 16px;
+      line-height: 1.4;
+    }
+
+    .note-modal-status.is-warn {
+      color: #ffd166;
+    }
+
+    .note-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     /* Right Column Panels */
     .side-panel {
       background: var(--bg-panel);
@@ -2513,6 +2706,24 @@
       .color-choice-grid {
         grid-template-columns: 1fr;
       }
+
+      .note-modal-card {
+        padding: 12px;
+      }
+
+      .note-modal-actions {
+        justify-content: stretch;
+      }
+
+      .note-modal-actions .ctrl-btn {
+        flex: 1 1 auto;
+      }
+
+      .note-toast {
+        flex-wrap: wrap;
+        font-size: 11.5px;
+        bottom: 12px;
+      }
     }
 
     @supports (height: 1dvh) {
@@ -2713,6 +2924,14 @@
           </button>
         </div>
         <div class="tool-group">
+          <button type="button" class="chip-btn accent-note" id="btnCopyNoteImage" title="คัดลอกรูปกระดานพร้อมคำอธิบาย (เดินผิดตรงไหน / ควรเดินอะไร / เพราะอะไร) ลงคลิปบอร์ด">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 21h12a2 2 0 0 0 2-2V7"/><circle cx="8.5" cy="8.5" r="1.3"/><path d="m17 13-3.5-3.5L7 16"/></svg>
+            <span id="copyNoteImgLabel">คัดลอกรูป Note</span>
+          </button>
+          <button type="button" class="chip-btn" id="btnPreviewNoteImage" title="เปิดตัวอย่างรูป Note เพื่อเพิ่มโน้ตส่วนตัวหรือบันทึกไฟล์ PNG">
+            <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>แต่ง/บันทึกรูป</span>
+          </button>
           <button type="button" class="chip-btn" id="btnShareReview" title="แชร์หรือคัดลอกสรุปผลเกมนี้">
             <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             <span id="shareReviewLabel">แชร์ผลเกม</span>
@@ -3132,6 +3351,62 @@
       </div>
     </aside>
   </main>
+
+  <!-- Study Note Image Copy Toast -->
+  <div class="note-toast" id="copyNoteToast" role="status" aria-live="polite">
+    <span class="note-toast-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+    <span id="copyNoteToastText">คัดลอกรูป Note ลงคลิปบอร์ดแล้ว — กดวางใน Note ได้เลย</span>
+    <div class="note-toast-actions">
+      <button type="button" class="chip-btn" id="btnToastOpenModal">ดูรูป / เพิ่มโน้ต</button>
+      <button type="button" class="chip-btn" id="btnToastDownloadPng">บันทึก PNG</button>
+      <button type="button" class="chip-btn" id="btnToastClose" title="ปิดการแจ้งเตือน">ปิด</button>
+    </div>
+  </div>
+
+  <!-- Study Note Image Preview & Customize Modal -->
+  <div class="note-modal-backdrop" id="noteImgModal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitleText">
+    <div class="note-modal-card">
+      <div class="note-modal-header">
+        <div class="note-modal-title" id="noteModalTitleText">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="#81b64c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span>การ์ดรูปภาพสำหรับจด Note</span>
+        </div>
+        <button type="button" class="chip-btn" id="btnCloseNoteModal">ปิด</button>
+      </div>
+
+      <div class="note-modal-controls">
+        <div class="note-mode-seg" role="group" aria-label="รูปแบบรูปภาพ">
+          <button type="button" class="note-mode-btn active" id="btnNoteModeCard">การ์ดสรุป + คำอธิบาย</button>
+          <button type="button" class="note-mode-btn" id="btnNoteModeBoard">เฉพาะกระดาน</button>
+        </div>
+        <input type="text" id="customNoteInput" class="note-custom-input" maxlength="160" placeholder="เพิ่มโน้ตส่วนตัวบนรูป (ไม่บังคับ) เช่น รีบกินเบี้ยจนลืมกันคิง..." />
+      </div>
+
+      <div class="note-modal-preview-wrap">
+        <img id="noteImgPreview" alt="ตัวอย่างการ์ดรูปภาพสรุปผลหมากรุกสำหรับใส่ Note" />
+      </div>
+
+      <div class="note-modal-status" id="noteModalStatus"></div>
+
+      <div class="note-modal-actions">
+        <button type="button" class="ctrl-btn" id="btnModalCloseBottom">ปิด</button>
+        <button type="button" class="ctrl-btn accent-teal" id="btnModalShareImg" style="display:none;">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>แชร์รูปภาพ</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="btnModalDownloadImg">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>บันทึกไฟล์ PNG</span>
+        </button>
+        <button type="button" class="ctrl-btn accent-amber" id="btnModalCopyImg">
+          <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="modalCopyImgLabel">คัดลอกรูปลงคลิปบอร์ด</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script>
     /* =========================================================================
@@ -8088,6 +8363,1201 @@
       }
     }
 
+    /* =========================================================================
+       18. STUDY NOTE IMAGE RENDERER & CLIPBOARD COPY SYSTEM (PURE CANVAS + SVG)
+       ========================================================================= */
+    const canvasSvgImgCache = new Map();
+    const noteModalState = {
+      mode: 'note', // 'note' | 'board'
+      customNote: '',
+      lastBlob: null,
+      lastObjectUrl: '',
+      renderSeq: 0,
+      toastTimer: null,
+      debounceTimer: null
+    };
+
+    function drawRoundRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h - radius);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+      ctx.lineTo(x + radius, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function fillRoundRect(ctx, x, y, w, h, r, fillStyle, strokeStyle = null, lineWidth = 1) {
+      drawRoundRectPath(ctx, x, y, w, h, r);
+      if (fillStyle) {
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+      }
+      if (strokeStyle) {
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      }
+    }
+
+    function normalizeSvgForCanvas(svgHtml, colorHex = '#ffffff', size = 64) {
+      if (!svgHtml) return '';
+      let out = svgHtml.replace(/currentColor/g, colorHex);
+      const openEnd = out.indexOf('>');
+      if (openEnd === -1) return out;
+      let openTag = out.slice(0, openEnd);
+      const rest = out.slice(openEnd);
+      if (!/xmlns=/.test(openTag)) {
+        openTag = openTag.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+      openTag = openTag.replace(/\s+(width|height)="[^"]*"/gi, '');
+      openTag = openTag.replace('<svg', `<svg width="${size}" height="${size}"`);
+      return openTag + rest;
+    }
+
+    function loadInlineSvgImage(svgHtml, colorHex = '#ffffff', size = 64) {
+      if (!svgHtml) return Promise.resolve(null);
+      const cacheKey = `${size}|${colorHex}|${svgHtml}`;
+      if (canvasSvgImgCache.has(cacheKey)) {
+        return canvasSvgImgCache.get(cacheKey);
+      }
+      const normalized = normalizeSvgForCanvas(svgHtml, colorHex, size);
+      const p = new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(normalized);
+      });
+      canvasSvgImgCache.set(cacheKey, p);
+      return p;
+    }
+
+    const thWordSegmenter = (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function')
+      ? new Intl.Segmenter('th', { granularity: 'word' })
+      : null;
+
+    function tokenizeTextForWrap(lineText) {
+      if (!lineText) return [];
+      if (thWordSegmenter) {
+        return Array.from(thWordSegmenter.segment(lineText), s => s.segment);
+      }
+      return lineText.split(/(\s+)/);
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      if (!text) return [];
+      const paragraphs = String(text).replace(/\r\n/g, '\n').split('\n');
+      const lines = [];
+
+      for (const para of paragraphs) {
+        const trimmedPara = para.trim();
+        if (!trimmedPara) {
+          lines.push('');
+          continue;
+        }
+        const tokens = tokenizeTextForWrap(trimmedPara);
+        let cur = '';
+
+        for (const tok of tokens) {
+          const next = cur + tok;
+          if (ctx.measureText(next).width <= maxWidth) {
+            cur = next;
+          } else {
+            if (cur.trim()) {
+              lines.push(cur.trimEnd());
+              cur = tok.trimStart();
+            } else {
+              cur = tok;
+            }
+            while (cur && ctx.measureText(cur).width > maxWidth) {
+              let cut = cur.length - 1;
+              while (cut > 1 && ctx.measureText(cur.slice(0, cut)).width > maxWidth) {
+                cut--;
+              }
+              lines.push(cur.slice(0, cut));
+              cur = cur.slice(cut);
+            }
+          }
+        }
+        if (cur.trim()) lines.push(cur.trimEnd());
+      }
+      return lines;
+    }
+
+    function drawArrowOnCanvas(ctx, boardX, boardY, sqSize, fromSq, toSq, colorHex, opacity = 0.88, widthScale = 1) {
+      if (!fromSq || !toSq || fromSq.length < 2 || toSq.length < 2 || fromSq === toSq) return;
+      const c1 = squareToGridCoords(fromSq, state.flipped);
+      const c2 = squareToGridCoords(toSq, state.flipped);
+      const x1 = boardX + (c1.col + 0.5) * sqSize;
+      const y1 = boardY + (c1.row + 0.5) * sqSize;
+      const x2 = boardX + (c2.col + 0.5) * sqSize;
+      const y2 = boardY + (c2.row + 0.5) * sqSize;
+
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 6) return;
+      const ux = dx / len;
+      const uy = dy / len;
+      const nx = -uy;
+      const ny = ux;
+
+      const unit = sqSize / 100;
+      const headLen = 30 * unit * widthScale;
+      const shaftHalf = 9.2 * unit * widthScale;
+      const headHalf = 22 * unit * widthScale;
+
+      const sx = x1 + ux * 10 * unit;
+      const sy = y1 + uy * 10 * unit;
+      const ex = x2 - ux * headLen * 0.72;
+      const ey = y2 - uy * headLen * 0.72;
+
+      ctx.save();
+      ctx.globalAlpha = opacity;
+      ctx.fillStyle = colorHex;
+      ctx.beginPath();
+      ctx.moveTo(sx + nx * shaftHalf, sy + ny * shaftHalf);
+      ctx.lineTo(ex + nx * shaftHalf, ey + ny * shaftHalf);
+      ctx.lineTo(ex + nx * headHalf, ey + ny * headHalf);
+      ctx.lineTo(x2, y2);
+      ctx.lineTo(ex - nx * headHalf, ey - ny * headHalf);
+      ctx.lineTo(ex - nx * shaftHalf, ey - ny * shaftHalf);
+      ctx.lineTo(sx - nx * shaftHalf, sy - ny * shaftHalf);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function collectNoteCardData() {
+      let activeFen = INITIAL_FEN;
+      let lastMove = null;
+      let mvReview = null;
+      let topPlayer = { name: 'Black', elo: '', isWhite: false, acc: null, statusText: '' };
+      let bottomPlayer = { name: 'White', elo: '', isWhite: true, acc: null, statusText: '' };
+
+      if (state.mode === 'bot' && state.bot.chess) {
+        activeFen = state.bot.chess.fen();
+        const hist = state.bot.moveHistory;
+        if (hist.length > 0) lastMove = hist[hist.length - 1];
+      } else if (state.retry.active) {
+        activeFen = state.retry.currentFen || state.retry.fenStart;
+        lastMove = state.retry.lastMove;
+      } else if (state.sim.active && state.sim.fens.length > 0) {
+        activeFen = state.sim.fens[state.sim.step];
+        if (state.sim.step > 0) lastMove = state.sim.moves[state.sim.step - 1];
+      } else if (state.game) {
+        activeFen = state.game.fens[state.currentPly];
+        if (state.currentPly > 0) {
+          lastMove = state.game.moves[state.currentPly - 1];
+          if (state.review && !state.review.isFenReview) {
+            mvReview = state.review.moveReviews[state.currentPly - 1];
+          }
+        }
+      }
+
+      const chessObj = new Chess(activeFen);
+      const curState = {
+        inCheck: chessObj.in_check(),
+        inCheckmate: chessObj.in_checkmate(),
+        inDraw: chessObj.in_draw() || chessObj.in_stalemate(),
+        turn: chessObj.turn()
+      };
+      const outcomeBadges = getBoardOutcomeBadges(curState);
+      const evalObj = getCurrentEvalObject();
+
+      // Player bar info matching current flipped orientation
+      const getBarStatusText = (id) => {
+        const el = document.getElementById(id);
+        return (el && el.style.display !== 'none') ? (el.textContent || '').trim() : '';
+      };
+
+      if (state.mode === 'bot') {
+        const aiIsWhite = state.bot.opponentColor === 'b';
+        const wObj = {
+          name: aiIsWhite ? 'ฝั่งเรา (Stockfish AI)' : 'อีกฝ่าย (Opponent)',
+          elo: aiIsWhite ? '(Max)' : '',
+          isWhite: true,
+          acc: null,
+          statusText: ''
+        };
+        const bObj = {
+          name: !aiIsWhite ? 'ฝั่งเรา (Stockfish AI)' : 'อีกฝ่าย (Opponent)',
+          elo: !aiIsWhite ? '(Max)' : '',
+          isWhite: false,
+          acc: null,
+          statusText: ''
+        };
+        topPlayer = state.flipped ? wObj : bObj;
+        bottomPlayer = state.flipped ? bObj : wObj;
+      } else {
+        const h = state.game?.headers || {};
+        const wAcc = (state.review && !state.review.isFenReview) ? state.review.whiteAccuracy.toFixed(1) + '%' : null;
+        const bAcc = (state.review && !state.review.isFenReview) ? state.review.blackAccuracy.toFixed(1) + '%' : null;
+        const wObj = { name: h.White || 'White', elo: h.WhiteElo ? `(${h.WhiteElo})` : '', isWhite: true, acc: wAcc, statusText: '' };
+        const bObj = { name: h.Black || 'Black', elo: h.BlackElo ? `(${h.BlackElo})` : '', isWhite: false, acc: bAcc, statusText: '' };
+        topPlayer = state.flipped ? wObj : bObj;
+        bottomPlayer = state.flipped ? bObj : wObj;
+      }
+      topPlayer.statusText = getBarStatusText('topStatusPill');
+      bottomPlayer.statusText = getBarStatusText('bottomStatusPill');
+
+      // Dual Arrows matching renderBoard()
+      const arrows = [];
+      if (state.showBestArrow) {
+        if (state.mode === 'bot') {
+          const calc = state.bot.lastCalc;
+          if (calc && calc.bestUci) {
+            if (calc.pv2?.uci) arrows.push({ from: calc.pv2.uci.slice(0, 2), to: calc.pv2.uci.slice(2, 4), color: '#5c8bb0', alpha: 0.42, scale: 0.78 });
+            arrows.push({ from: calc.bestUci.slice(0, 2), to: calc.bestUci.slice(2, 4), color: '#1baca6', alpha: 0.88, scale: 1 });
+          }
+        } else if (state.retry.active) {
+          if (state.retry.solved && state.retry.bestUci) {
+            arrows.push({ from: state.retry.bestUci.slice(0, 2), to: state.retry.bestUci.slice(2, 4), color: '#76b82a', alpha: 0.85, scale: 1 });
+          }
+        } else if (state.sim.active) {
+          if (state.sim.step < state.sim.moves.length) {
+            const nextSimMv = state.sim.moves[state.sim.step];
+            arrows.push({ from: nextSimMv.from, to: nextSimMv.to, color: '#1baca6', alpha: 0.86, scale: 1 });
+          }
+        } else if (state.review) {
+          if (!state.review.isFenReview && state.currentPly > 0) {
+            const rev = state.review.moveReviews[state.currentPly - 1];
+            const isMistake = ['Inaccuracy', 'Mistake', 'Miss', 'Blunder'].includes(rev?.clsKey);
+            if (isMistake && rev?.punishUci && rev.punishUci.length >= 4 && !rev.deliveredMate) {
+              arrows.push({ from: rev.punishUci.slice(0, 2), to: rev.punishUci.slice(2, 4), color: '#fa412d', alpha: 0.58, scale: 0.76 });
+            }
+            if (rev?.bestUci) {
+              arrows.push({ from: rev.bestUci.slice(0, 2), to: rev.bestUci.slice(2, 4), color: '#76b82a', alpha: (rev.isEngineTopChoice || rev.clsKey === 'Book') ? 0.54 : 0.92, scale: 1 });
+            }
+          } else if (state.currentPly === 0 && state.review.moveReviews.length > 0) {
+            const rev0 = state.review.moveReviews[0];
+            if (rev0?.bestUci) {
+              arrows.push({ from: rev0.bestUci.slice(0, 2), to: rev0.bestUci.slice(2, 4), color: '#76b82a', alpha: 0.65, scale: 1 });
+            }
+          }
+        }
+      }
+
+      // Structured Study Note content
+      const h = state.game?.headers || {};
+      const matchupTitle = state.mode === 'bot'
+        ? 'โหมด AI Master Bot'
+        : `${h.White || 'White'} vs ${h.Black || 'Black'}${h.Result ? ' (' + h.Result + ')' : ''}`;
+      const openingLabel = state.game && state.game.openingName
+        ? (state.game.ecoCode ? `${state.game.ecoCode} • ${state.game.openingName}` : state.game.openingName)
+        : 'กระดานหมากรุกปัจจุบัน';
+      const totalPlies = state.game ? state.game.moves.length : 0;
+      const plyText = state.mode === 'bot'
+        ? `ตาเดินล่าสุด #${state.bot.moveHistory.length}`
+        : (state.sim.active
+          ? `จำลองสาย ${state.sim.step}/${state.sim.moves.length}`
+          : `ตาที่ ${state.currentPly} / ${totalPlies}`);
+      const depthVal = state.mode === 'bot'
+        ? (document.getElementById('botDepthSelect')?.value || '18')
+        : (document.getElementById('depthSelect')?.value || '16');
+
+      let note = {
+        accentColor: '#81b64c',
+        badgeIconHtml: SVG_UI.book,
+        badgeLabel: 'Note',
+        headline: 'สถานะกระดานปัจจุบัน',
+        evalPill: evalObj ? formatEvalDisplay(evalObj.whiteCp, evalObj.whiteMate, evalObj.terminalText) : '0.0',
+        winPill: '',
+        whatTitle: 'รายละเอียดตำแหน่ง:',
+        whatBody: 'พร้อมบันทึกเป็นภาพสำหรับทบทวนเกม',
+        refutationLine: '',
+        bestTitle: 'ตาที่ควรพิจารณา:',
+        bestBody: 'กด Analyze ในโหมดวิเคราะห์เกมเพื่อให้ Stockfish อธิบายจุดพลาดและทางเลือกที่ดีที่สุด',
+        bestHighlight: false,
+        pvLine: '',
+        fasterMateText: ''
+      };
+
+      if (state.mode === 'bot') {
+        const calc = state.bot.lastCalc;
+        note.accentColor = '#1baca6';
+        note.badgeIconHtml = SVG_UI.star;
+        note.badgeLabel = 'AI Best';
+        note.headline = calc ? `AI แนะนำ: ${calc.bestSan}` : 'กระดานโหมด AI Master Bot';
+        note.winPill = calc ? `โอกาสชนะ ${calc.moverWin.toFixed(0)}%` : '';
+        note.whatTitle = 'สถานการณ์กระดาน:';
+        note.whatBody = curState.inCheckmate
+          ? 'รุกฆาตจบเกมแล้ว!'
+          : (curState.inDraw ? 'กระดานจบลงด้วยผลเสมอ' : (calc ? `AI คำนวณตาที่ดีที่สุดสำหรับจังหวะนี้คือ ${calc.bestSan}` : 'รอเดินหมากหรือกำลังวิเคราะห์ตำแหน่ง'));
+        note.bestTitle = calc ? `เหตุผลที่ ${calc.bestSan} ดีที่สุด:` : 'คำแนะนำ:';
+        note.bestBody = calc ? (calc.whyBest || 'คุมความได้เปรียบและกดดันจุดอ่อนของคู่ต่อสู้ได้อย่างมีประสิทธิภาพ') : 'เดินหมากหรือกดยืนยันตาเดิน AI เพื่อดูคำแนะนำละเอียด';
+        note.bestHighlight = Boolean(calc);
+        if (calc?.pv1?.pv?.length) {
+          note.pvLine = 'สายแนะนำ: ' + pvToSanSequence(activeFen, calc.pv1.pv, state.bot.moveHistory.length, 6);
+        }
+      } else if (state.sim.active) {
+        note.accentColor = '#1baca6';
+        note.badgeIconHtml = SVG_UI.star;
+        note.badgeLabel = 'Variation';
+        note.headline = state.sim.label || 'จำลองสายการเดิน';
+        note.whatTitle = 'กำลังจำลองแนวทาง:';
+        note.whatBody = `ขั้นตอนที่ ${state.sim.step} จาก ${state.sim.moves.length} ครึ่งตา`;
+        const simMovesSan = state.sim.moves.slice(0, 8).map(m => m.san).join(' ');
+        note.bestTitle = 'ลำดับตาเดินในสายจำลอง:';
+        note.bestBody = simMovesSan || '-';
+      } else if (state.currentPly > 0 && state.review && !state.review.isFenReview) {
+        const rev = state.review.moveReviews[state.currentPly - 1];
+        const coach = rev.coach || {};
+        const moveNo = Math.floor((state.currentPly - 1) / 2) + 1 + (rev.side === 'w' ? '.' : '...');
+        const isMistake = ['Inaccuracy', 'Mistake', 'Miss', 'Blunder'].includes(rev.clsKey);
+
+        note.accentColor = rev.clsMeta.color;
+        note.badgeIconHtml = rev.clsMeta.iconHtml;
+        note.badgeLabel = `${rev.clsMeta.labelEn} (${rev.clsMeta.labelTh})`;
+        note.headline = coach.verdictHeadline || `${moveNo} ${rev.san} • ${rev.clsMeta.labelTh}`;
+
+        const evBefore = rev.whiteEvalBefore;
+        const evAfter = rev.whiteEvalAfter;
+        note.evalPill = `Eval ${formatEvalDisplay(evBefore.whiteCp, evBefore.whiteMate, evBefore.terminalText)} -> ${formatEvalDisplay(evAfter.whiteCp, evAfter.whiteMate, evAfter.terminalText)}`;
+        note.winPill = rev.clsKey === 'Book'
+          ? 'Book Theory'
+          : `Win% ${rev.winBefore.toFixed(0)}% -> ${rev.winAfter.toFixed(0)}% • แม่นยำ ${rev.accuracy.toFixed(0)}%`;
+
+        note.whatTitle = isMistake ? 'เดินผิดตรงไหน:' : 'วิเคราะห์ตาที่เดิน:';
+        note.whatBody = coach.coachSpeech || rev.textTh || '';
+        note.refutationLine = (isMistake && rev.punishSanLine && !rev.deliveredMate)
+          ? `คู่แข่งลงโทษได้ด้วย: ${rev.punishSanLine}`
+          : '';
+        note.bestTitle = isMistake
+          ? `จริงๆ ควรเดิน ${rev.bestSan || '-'} เพราะ:`
+          : (coach.bestMoveBoxTitle || `รายละเอียดแผนของ ${rev.san}:`);
+        note.bestBody = coach.bestMoveReason || rev.whyBest || '';
+        note.bestHighlight = isMistake;
+        note.pvLine = (rev.pvSanLine && !rev.deliveredMate) ? `แนวทางต่อ: ${rev.pvSanLine}` : '';
+
+        const fasterMate = state.review.fasterMates?.find(m => m.ply === state.currentPly);
+        if (fasterMate) {
+          note.fasterMateText = `${fasterMate.title}: ${fasterMate.detail}`;
+        }
+      } else if (state.currentPly === 0 && state.review && !state.review.isFenReview) {
+        const wName = h.White || 'White';
+        const bName = h.Black || 'Black';
+        const tp = state.review.keyTurningPoint;
+        note.accentColor = '#81b64c';
+        note.badgeIconHtml = SVG_UI.book;
+        note.badgeLabel = 'Summary';
+        note.headline = openingLabel;
+        note.winPill = `ความแม่นยำ: ${wName} ${state.review.whiteAccuracy.toFixed(1)}% vs ${bName} ${state.review.blackAccuracy.toFixed(1)}%`;
+        note.whatTitle = 'ภาพรวมทั้งเกม:';
+        note.whatBody = `Game Rating ~${state.review.whiteGameRating} vs ~${state.review.blackGameRating} | ACPL ขาว ${state.review.whiteAcpl} cp / ดำ ${state.review.blackAcpl} cp`;
+        if (tp) {
+          const tpNo = Math.floor((tp.ply - 1) / 2) + 1 + (tp.side === 'w' ? '.' : '...');
+          note.bestTitle = `จุดเปลี่ยนสำคัญ (${tpNo} ${tp.san}):`;
+          note.bestBody = `เป็น ${tp.clsMeta.labelTh} (โอกาสชนะลด ${tp.winLoss.toFixed(0)}%) — ตาที่ดีกว่าคือ ${tp.bestSan}`;
+          note.bestHighlight = true;
+        } else {
+          note.bestTitle = 'สรุปจังหวะเกม:';
+          note.bestBody = `ทั้งสองฝ่ายเล่นได้สม่ำเสมอตลอด ${Math.ceil(totalPlies / 2)} ตา`;
+        }
+      } else if (state.game && state.currentPly > 0) {
+        const mv = state.game.moves[state.currentPly - 1];
+        const moveNo = Math.floor((state.currentPly - 1) / 2) + 1 + (mv.color === 'w' ? '.' : '...');
+        note.headline = `${moveNo} ${mv.san}`;
+        note.whatTitle = 'สถานะการวิเคราะห์:';
+        note.whatBody = 'ยังไม่ได้รัน Stockfish วิเคราะห์ตานี้';
+        note.bestTitle = 'คำแนะนำ:';
+        note.bestBody = 'กดปุ่ม Analyze ก่อนคัดลอกรูป เพื่อให้รูปแสดงเหตุผลว่าเดินผิดตรงไหนและควรเดินตาไหนแทน';
+      }
+
+      return {
+        activeFen,
+        chessObj,
+        curState,
+        lastMove,
+        mvReview,
+        outcomeBadges,
+        evalObj,
+        topPlayer,
+        bottomPlayer,
+        arrows,
+        matchupTitle,
+        openingLabel,
+        plyText,
+        depthVal,
+        note
+      };
+    }
+
+    async function drawBoardSnapshotToCanvas(ctx, data, cfg) {
+      const { x, y, boardSize, evalBarWidth, evalGap, playerBarHeight, playerGap } = cfg;
+      const sqSize = boardSize / 8;
+      const boardX = x + evalBarWidth + evalGap;
+      const topBarY = y;
+      const boardY = y + playerBarHeight + playerGap;
+      const bottomBarY = boardY + boardSize + playerGap;
+      const totalBarW = evalBarWidth + evalGap + boardSize;
+
+      // Preload required SVGs in parallel
+      const svgJobs = new Map();
+      const enqueueSvg = (key, html, colorHex, px) => {
+        if (!html || svgJobs.has(key)) return;
+        svgJobs.set(key, loadInlineSvgImage(html, colorHex, px));
+      };
+
+      const grid = data.chessObj.board();
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = grid[r][c];
+          if (p) {
+            const pKey = p.color + p.type.toUpperCase();
+            enqueueSvg('piece:' + pKey, CBURNETT_SVG[pKey], '#000', Math.max(64, Math.round(sqSize * 1.3)));
+          }
+        }
+      }
+      if (data.mvReview?.clsMeta?.iconHtml) {
+        enqueueSvg('cls:' + data.mvReview.clsKey, data.mvReview.clsMeta.iconHtml, '#ffffff', 44);
+      }
+      ['w', 'b'].forEach((col) => {
+        const ob = data.outcomeBadges[col];
+        if (ob && ob.html && ob.html.includes('<svg')) {
+          enqueueSvg('ob:' + col + ':' + ob.className, ob.html, '#ffffff', 44);
+        }
+      });
+
+      const resolvedEntries = await Promise.all(
+        Array.from(svgJobs.entries()).map(async ([k, prom]) => [k, await prom])
+      );
+      const imgMap = Object.fromEntries(resolvedEntries);
+
+      // Helper for compact top & bottom player bars
+      const drawPlayerStrip = (py, player) => {
+        fillRoundRect(ctx, x, py, totalBarW, playerBarHeight, 8, '#2d2b28', 'rgba(255,255,255,0.1)', 1);
+        const avSize = playerBarHeight - 10;
+        const avX = x + 6;
+        const avY = py + 5;
+        fillRoundRect(
+          ctx, avX, avY, avSize, avSize, 6,
+          player.isWhite ? '#f0f0ec' : '#3a3834',
+          player.isWhite ? '#d5d5d0' : 'rgba(255,255,255,0.2)', 1
+        );
+        ctx.fillStyle = player.isWhite ? '#1e1d1a' : '#f2f1ec';
+        ctx.font = '800 12px "Noto Sans Thai", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText((player.name[0] || 'P').toUpperCase(), avX + avSize / 2, avY + avSize / 2 + 0.5);
+
+        // Right accuracy pill
+        let rightEdge = x + totalBarW - 8;
+        if (player.acc) {
+          const chipW = 68;
+          const chipH = playerBarHeight - 10;
+          const chipX = rightEdge - chipW;
+          const chipY = py + 5;
+          fillRoundRect(
+            ctx, chipX, chipY, chipW, chipH, 6,
+            player.isWhite ? '#f4f4ef' : '#181715',
+            player.isWhite ? 'rgba(0,0,0,0.15)' : 'rgba(255,255,255,0.22)', 1
+          );
+          ctx.fillStyle = player.isWhite ? '#1f1e1a' : '#f6f6f3';
+          ctx.font = '800 12px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(player.acc, chipX + chipW / 2, chipY + chipH / 2 + 0.5);
+          rightEdge = chipX - 8;
+        }
+
+        // Player name + Elo + optional outcome status pill
+        const textX = avX + avSize + 8;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        const displayName = player.name + (player.elo ? ' ' + player.elo : '');
+        const maxNameW = Math.max(80, rightEdge - textX - (player.statusText ? 95 : 8));
+        ctx.fillStyle = '#f7f7f5';
+        ctx.font = '700 13.5px "Noto Sans Thai", sans-serif';
+        let clippedName = displayName;
+        if (ctx.measureText(clippedName).width > maxNameW) {
+          while (clippedName.length > 3 && ctx.measureText(clippedName + '...').width > maxNameW) {
+            clippedName = clippedName.slice(0, -1);
+          }
+          clippedName += '...';
+        }
+        ctx.fillText(clippedName, textX, py + playerBarHeight / 2 + 0.5);
+
+        if (player.statusText) {
+          const nameW = ctx.measureText(clippedName).width;
+          const pillX = textX + nameW + 8;
+          ctx.font = '700 11px "Noto Sans Thai", sans-serif';
+          const pTextW = ctx.measureText(player.statusText).width;
+          const pW = Math.min(rightEdge - pillX, pTextW + 14);
+          if (pW > 32) {
+            fillRoundRect(ctx, pillX, py + 7, pW, playerBarHeight - 14, 999, 'rgba(129, 182, 76, 0.22)', 'rgba(129, 182, 76, 0.5)', 1);
+            ctx.fillStyle = '#cbe9a3';
+            ctx.textAlign = 'center';
+            ctx.fillText(player.statusText, pillX + pW / 2, py + playerBarHeight / 2 + 0.5);
+          }
+        }
+      };
+
+      drawPlayerStrip(topBarY, data.topPlayer);
+      drawPlayerStrip(bottomBarY, data.bottomPlayer);
+
+      // Eval Bar on the left of the board
+      ctx.save();
+      drawRoundRectPath(ctx, x, boardY, evalBarWidth, boardSize, 5);
+      ctx.clip();
+      ctx.fillStyle = '#3c3a37';
+      ctx.fillRect(x, boardY, evalBarWidth, boardSize);
+      const ev = data.evalObj;
+      let whitePct = 50;
+      if (ev) {
+        whitePct = ev.terminalText === '1-0' ? 100 : (ev.terminalText === '0-1' ? 0 : Math.max(3, Math.min(97, ev.whiteWinProb)));
+      }
+      const whiteH = (whitePct / 100) * boardSize;
+      ctx.fillStyle = '#f2f1ec';
+      if (state.flipped) {
+        ctx.fillRect(x, boardY, evalBarWidth, whiteH);
+      } else {
+        ctx.fillRect(x, boardY + boardSize - whiteH, evalBarWidth, whiteH);
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.fillRect(x, boardY + boardSize / 2 - 0.5, evalBarWidth, 1);
+
+      const evText = ev ? formatEvalDisplay(ev.whiteCp, ev.whiteMate, ev.terminalText) : '0.0';
+      const whiteAdv = ev ? ev.whiteCp >= 0 : true;
+      ctx.font = '800 9.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = whiteAdv ? '#21201d' : '#f2f1ec';
+      const placeAtBottom = (whiteAdv && !state.flipped) || (!whiteAdv && state.flipped);
+      const evTextY = placeAtBottom ? (boardY + boardSize - 11) : (boardY + 11);
+      ctx.fillText(evText.replace('+', ''), x + evalBarWidth / 2, evTextY);
+      ctx.restore();
+
+      // Chessboard Squares + Highlights + Coords + Pieces
+      ctx.save();
+      drawRoundRectPath(ctx, boardX, boardY, boardSize, boardSize, 7);
+      ctx.clip();
+
+      for (let row = 0; row < 8; row++) {
+        for (let col = 0; col < 8; col++) {
+          const boardR = state.flipped ? 7 - row : row;
+          const boardC = state.flipped ? 7 - col : col;
+          const fileChar = FILES[boardC];
+          const rankChar = String(8 - boardR);
+          const sqName = fileChar + rankChar;
+          const sx = boardX + col * sqSize;
+          const sy = boardY + row * sqSize;
+
+          const isLight = (boardR + boardC) % 2 === 0;
+          const isHl = data.lastMove && (data.lastMove.from === sqName || data.lastMove.to === sqName);
+          ctx.fillStyle = isHl ? (isLight ? '#f5f682' : '#b9ca43') : (isLight ? '#ebecd0' : '#739552');
+          ctx.fillRect(sx, sy, sqSize + 0.4, sqSize + 0.4);
+
+          const piece = grid[boardR][boardC];
+          if (piece && piece.type === 'k' && piece.color === data.curState.turn && (data.curState.inCheck || data.curState.inCheckmate)) {
+            const grad = ctx.createRadialGradient(
+              sx + sqSize / 2, sy + sqSize / 2, sqSize * 0.1,
+              sx + sqSize / 2, sy + sqSize / 2, sqSize * 0.56
+            );
+            grad.addColorStop(0, 'rgba(255, 58, 42, 0.92)');
+            grad.addColorStop(0.68, 'rgba(220, 32, 22, 0.48)');
+            grad.addColorStop(1, 'rgba(220, 32, 22, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(sx, sy, sqSize, sqSize);
+          }
+
+          // Coordinates
+          const coordColor = isLight ? '#739552' : '#ebecd0';
+          ctx.fillStyle = coordColor;
+          ctx.font = `700 ${Math.max(10, Math.round(sqSize * 0.165))}px "JetBrains Mono", monospace`;
+          if (col === 0) {
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText(rankChar, sx + 3, sy + 3);
+          }
+          if (row === 7) {
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(fileChar, sx + sqSize - 3, sy + sqSize - 2);
+          }
+
+          if (piece) {
+            const pImg = imgMap['piece:' + piece.color + piece.type.toUpperCase()];
+            if (pImg) {
+              const pad = sqSize * 0.04;
+              ctx.drawImage(pImg, sx + pad, sy + pad, sqSize - pad * 2, sqSize - pad * 2);
+            }
+          }
+        }
+      }
+      ctx.restore();
+
+      // Dual Arrows
+      for (const arr of data.arrows) {
+        drawArrowOnCanvas(ctx, boardX, boardY, sqSize, arr.from, arr.to, arr.color, arr.alpha, arr.scale);
+      }
+
+      // Square Classification Badge & King Outcome Badges
+      const badgeRadius = Math.max(11.5, sqSize * 0.185);
+      for (let row = 0; row < 8; row++) {
+        for (let col = 0; col < 8; col++) {
+          const boardR = state.flipped ? 7 - row : row;
+          const boardC = state.flipped ? 7 - col : col;
+          const sqName = FILES[boardC] + String(8 - boardR);
+          const sx = boardX + col * sqSize;
+          const sy = boardY + row * sqSize;
+          const piece = grid[boardR][boardC];
+          const hasClsBadge = Boolean(data.mvReview && data.lastMove && data.lastMove.to === sqName);
+
+          if (hasClsBadge) {
+            const bx = Math.min(boardX + boardSize - badgeRadius - 2, sx + sqSize - badgeRadius * 0.45);
+            const by = Math.max(boardY + badgeRadius + 2, sy + badgeRadius * 0.45);
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(bx, by, badgeRadius, 0, Math.PI * 2);
+            ctx.fillStyle = data.mvReview.clsMeta.color;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#1c1b19';
+            ctx.stroke();
+            const bImg = imgMap['cls:' + data.mvReview.clsKey];
+            if (bImg) {
+              const iSz = badgeRadius * 1.15;
+              ctx.drawImage(bImg, bx - iSz / 2, by - iSz / 2, iSz, iSz);
+            }
+            ctx.restore();
+          }
+
+          if (piece && piece.type === 'k') {
+            const ob = data.outcomeBadges[piece.color];
+            if (ob) {
+              const bx = hasClsBadge
+                ? Math.max(boardX + badgeRadius + 2, sx + badgeRadius * 0.45)
+                : Math.min(boardX + boardSize - badgeRadius - 2, sx + sqSize - badgeRadius * 0.45);
+              const by = Math.max(boardY + badgeRadius + 2, sy + badgeRadius * 0.45);
+              const bg = ob.className === 'board-win-badge'
+                ? '#81b64c'
+                : (ob.className === 'board-draw-badge' ? '#6c6a66' : (ob.className === 'board-resign-badge' ? '#c8372d' : '#e02f24'));
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(bx, by, badgeRadius, 0, Math.PI * 2);
+              ctx.fillStyle = bg;
+              ctx.fill();
+              ctx.lineWidth = 2;
+              ctx.strokeStyle = '#ffffff';
+              ctx.stroke();
+              if (ob.className === 'board-mate-badge') {
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 13px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('#', bx, by + 0.5);
+              } else {
+                const oImg = imgMap['ob:' + piece.color + ':' + ob.className];
+                if (oImg) {
+                  const iSz = ob.className === 'board-draw-badge' ? badgeRadius * 1.32 : badgeRadius * 1.16;
+                  ctx.drawImage(oImg, bx - iSz / 2, by - iSz / 2, iSz, iSz);
+                }
+              }
+              ctx.restore();
+            }
+          }
+        }
+      }
+    }
+
+    async function renderNoteImageBlob(opts = {}) {
+      const mode = opts.mode || 'note';
+      const customNote = (opts.customNote || '').trim();
+      const data = collectNoteCardData();
+
+      if (document.fonts && document.fonts.ready) {
+        await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 600))]);
+      }
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      if (mode === 'board') {
+        const W = 660;
+        const padX = 32;
+        const boardSize = 564;
+        const evalW = 24;
+        const evalGap = 8;
+        const pH = 34;
+        const pGap = 8;
+        const topY = 20;
+
+        let extraNoteH = 0;
+        let noteLines = [];
+        if (customNote) {
+          ctx.font = '600 13px "Noto Sans Thai", sans-serif';
+          noteLines = wrapCanvasText(ctx, customNote, boardSize + evalW + evalGap - 24);
+          extraNoteH = noteLines.length * 19 + 24;
+        }
+        const H = Math.max(700, topY + (pH + pGap) * 2 + boardSize + 44 + extraNoteH);
+        canvas.width = W;
+        canvas.height = H;
+
+        ctx.fillStyle = '#1e1d1a';
+        ctx.fillRect(0, 0, W, H);
+        fillRoundRect(ctx, 10, 10, W - 20, H - 20, 14, '#262522', 'rgba(255,255,255,0.12)', 1.2);
+
+        await drawBoardSnapshotToCanvas(ctx, data, {
+          x: padX,
+          y: topY,
+          boardSize,
+          evalBarWidth: evalW,
+          evalGap,
+          playerBarHeight: pH,
+          playerGap: pGap
+        });
+
+        let curY = topY + (pH + pGap) * 2 + boardSize + 10;
+        if (customNote && noteLines.length) {
+          fillRoundRect(ctx, padX, curY, boardSize + evalW + evalGap, noteLines.length * 19 + 14, 8, 'rgba(247, 198, 49, 0.12)', 'rgba(247, 198, 49, 0.4)', 1);
+          ctx.fillStyle = '#ffe9a3';
+          ctx.font = '600 13px "Noto Sans Thai", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          noteLines.forEach((ln, idx) => ctx.fillText(ln, padX + 12, curY + 7 + idx * 19));
+          curY += noteLines.length * 19 + 22;
+        }
+
+        ctx.fillStyle = '#8d8b87';
+        ctx.font = '600 11.5px "Noto Sans Thai", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`GrandReview Studio • ${data.plyText}`, padX, H - 22);
+        ctx.textAlign = 'right';
+        ctx.fillText(data.openingLabel.slice(0, 44), W - padX, H - 22);
+
+        return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      }
+
+      // Full Study Note Card Mode (1260px wide, 2-pass dynamic height so Thai text never clips)
+      const W = 1260;
+      const leftX = 28;
+      const evalW = 26;
+      const evalGap = 8;
+      const boardSize = 556;
+      const pH = 36;
+      const pGap = 9;
+      const leftColH = 26 + (pH + pGap) * 2 + boardSize;
+
+      const rightX = leftX + evalW + evalGap + boardSize + 28; // 646
+      const rightW = W - rightX - 28; // 586
+      const boxPad = 14;
+      const innerTextW = rightW - boxPad * 2;
+
+      const n = data.note;
+      const badgeImgPromise = loadInlineSvgImage(n.badgeIconHtml || SVG_UI.star, '#ffffff', 46);
+
+      // Pass 1: measure wrapped lines and heights
+      ctx.font = '800 20px "Noto Sans Thai", sans-serif';
+      const headLines = wrapCanvasText(ctx, n.headline, innerTextW - 50);
+
+      ctx.font = '500 15.5px "Noto Sans Thai", sans-serif';
+      const whatLines = wrapCanvasText(ctx, n.whatBody, innerTextW);
+
+      let refutLines = [];
+      if (n.refutationLine) {
+        ctx.font = '700 13.5px "JetBrains Mono", "Noto Sans Thai", monospace';
+        refutLines = wrapCanvasText(ctx, n.refutationLine, innerTextW - 18);
+      }
+
+      ctx.font = '700 15px "Noto Sans Thai", sans-serif';
+      const bestTitleLines = wrapCanvasText(ctx, n.bestTitle, innerTextW);
+
+      ctx.font = '500 15px "Noto Sans Thai", sans-serif';
+      const bestLines = wrapCanvasText(ctx, n.bestBody, innerTextW);
+
+      let pvLines = [];
+      if (n.pvLine) {
+        ctx.font = '600 13px "JetBrains Mono", "Noto Sans Thai", monospace';
+        pvLines = wrapCanvasText(ctx, n.pvLine, innerTextW - 18);
+      }
+
+      let fasterLines = [];
+      if (n.fasterMateText) {
+        ctx.font = '600 13px "Noto Sans Thai", sans-serif';
+        fasterLines = wrapCanvasText(ctx, n.fasterMateText, innerTextW - 18);
+      }
+
+      let customLines = [];
+      if (customNote) {
+        ctx.font = '600 14.5px "Noto Sans Thai", sans-serif';
+        customLines = wrapCanvasText(ctx, customNote, innerTextW);
+      }
+
+      // Compute block heights
+      const headerH = 54;
+      const verdictH = Math.max(88, 22 + Math.max(1, headLines.length) * 26 + 34);
+      const refutBoxH = refutLines.length ? (16 + refutLines.length * 19 + 8) : 0;
+      const whatBoxH = 14 + 22 + Math.max(1, whatLines.length) * 23 + refutBoxH + 12;
+      const pvBoxH = pvLines.length ? (14 + pvLines.length * 19 + 8) : 0;
+      const fasterBoxH = fasterLines.length ? (14 + fasterLines.length * 19 + 8) : 0;
+      const bestBoxH = 14 + bestTitleLines.length * 22 + 4 + Math.max(1, bestLines.length) * 22 + pvBoxH + fasterBoxH + 12;
+      const customBoxH = customLines.length ? (12 + 22 + customLines.length * 21 + 12) : 0;
+      const footerH = 44;
+
+      const rightColTotalH = 26 + headerH + 10 + verdictH + 12 + whatBoxH + 12 + bestBoxH + (customBoxH ? 12 + customBoxH : 0) + 18 + footerH;
+      const H = Math.max(700, Math.max(leftColH + footerH + 16, rightColTotalH));
+
+      canvas.width = W;
+      canvas.height = H;
+
+      // Outer card background
+      ctx.fillStyle = '#181715';
+      ctx.fillRect(0, 0, W, H);
+      fillRoundRect(ctx, 10, 10, W - 20, H - 20, 16, '#23221f', 'rgba(255,255,255,0.13)', 1.3);
+
+      // Left column board + eval bar + player strips
+      await drawBoardSnapshotToCanvas(ctx, data, {
+        x: leftX,
+        y: 26,
+        boardSize,
+        evalBarWidth: evalW,
+        evalGap,
+        playerBarHeight: pH,
+        playerGap: pGap
+      });
+
+      // Right column structured Thai Study Note
+      let ry = 26;
+
+      // Top header: Matchup, Opening & Ply pill
+      ctx.fillStyle = '#c5c4c0';
+      ctx.font = '700 13.5px "Noto Sans Thai", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      let matchClip = data.matchupTitle;
+      while (matchClip.length > 6 && ctx.measureText(matchClip).width > rightW - 120) {
+        matchClip = matchClip.slice(0, -1);
+      }
+      if (matchClip !== data.matchupTitle) matchClip += '...';
+      ctx.fillText(matchClip, rightX, ry);
+
+      ctx.fillStyle = '#97b869';
+      ctx.font = '700 12.5px "Noto Sans Thai", sans-serif';
+      let openClip = data.openingLabel;
+      while (openClip.length > 6 && ctx.measureText(openClip).width > rightW - 120) {
+        openClip = openClip.slice(0, -1);
+      }
+      if (openClip !== data.openingLabel) openClip += '...';
+      ctx.fillText(openClip, rightX, ry + 22);
+
+      // Ply pill top-right
+      ctx.font = '700 12px "JetBrains Mono", "Noto Sans Thai", monospace';
+      const plyPillW = Math.max(96, ctx.measureText(data.plyText).width + 20);
+      fillRoundRect(ctx, rightX + rightW - plyPillW, ry, plyPillW, 28, 999, '#32302c', 'rgba(255,255,255,0.16)', 1);
+      ctx.fillStyle = '#f2f1ec';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(data.plyText, rightX + rightW - plyPillW / 2, ry + 14.5);
+
+      ry += headerH;
+
+      // Verdict Hero Box
+      fillRoundRect(ctx, rightX, ry, rightW, verdictH, 12, '#2d2b28', 'rgba(255,255,255,0.12)', 1);
+      fillRoundRect(ctx, rightX, ry, 6, verdictH, 4, n.accentColor);
+
+      const badgeImg = await badgeImgPromise;
+      const cBx = rightX + 34;
+      const cBy = ry + 31;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cBx, cBy, 18, 0, Math.PI * 2);
+      ctx.fillStyle = n.accentColor;
+      ctx.fill();
+      if (badgeImg) {
+        ctx.drawImage(badgeImg, cBx - 11, cBy - 11, 22, 22);
+      }
+      ctx.restore();
+
+      ctx.fillStyle = '#f7f7f5';
+      ctx.font = '800 20px "Noto Sans Thai", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      headLines.forEach((ln, idx) => ctx.fillText(ln, rightX + 62, ry + 14 + idx * 26));
+
+      const pillsY = ry + 18 + Math.max(1, headLines.length) * 26;
+      let pxCursor = rightX + 62;
+      if (n.evalPill) {
+        ctx.font = '700 12.5px "JetBrains Mono", "Noto Sans Thai", monospace';
+        const ew = ctx.measureText(n.evalPill).width + 18;
+        fillRoundRect(ctx, pxCursor, pillsY, ew, 24, 6, '#1f1e1b', 'rgba(255,255,255,0.14)', 1);
+        ctx.fillStyle = '#e7e6e1';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(n.evalPill, pxCursor + ew / 2, pillsY + 12.5);
+        pxCursor += ew + 8;
+      }
+      if (n.winPill) {
+        ctx.font = '600 12px "Noto Sans Thai", sans-serif';
+        const ww = Math.min(rightX + rightW - pxCursor - 12, ctx.measureText(n.winPill).width + 16);
+        if (ww > 40) {
+          fillRoundRect(ctx, pxCursor, pillsY, ww, 24, 6, 'rgba(255,255,255,0.06)', 'rgba(255,255,255,0.1)', 1);
+          ctx.fillStyle = '#c5c4c0';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(n.winPill, pxCursor + ww / 2, pillsY + 12.5);
+        }
+      }
+
+      ry += verdictH + 12;
+
+      // Block 1: What went wrong / Move explanation + Refutation
+      fillRoundRect(ctx, rightX, ry, rightW, whatBoxH, 11, '#2b2926', 'rgba(255,255,255,0.1)', 1);
+      ctx.fillStyle = n.accentColor;
+      ctx.font = '800 14.5px "Noto Sans Thai", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(n.whatTitle, rightX + boxPad, ry + 12);
+
+      let wy = ry + 34;
+      ctx.fillStyle = '#f2f1ec';
+      ctx.font = '500 15.5px "Noto Sans Thai", sans-serif';
+      whatLines.forEach((ln) => {
+        ctx.fillText(ln, rightX + boxPad, wy);
+        wy += 23;
+      });
+
+      if (refutLines.length) {
+        wy += 4;
+        fillRoundRect(ctx, rightX + boxPad, wy, innerTextW, refutLines.length * 19 + 14, 8, 'rgba(250, 65, 45, 0.14)', 'rgba(250, 65, 45, 0.45)', 1);
+        ctx.fillStyle = '#ffb5ad';
+        ctx.font = '700 13.5px "JetBrains Mono", "Noto Sans Thai", monospace';
+        refutLines.forEach((ln, idx) => ctx.fillText(ln, rightX + boxPad + 10, wy + 7 + idx * 19));
+      }
+
+      ry += whatBoxH + 12;
+
+      // Block 2: What SHOULD have been played & WHY (Green highlighted card)
+      fillRoundRect(
+        ctx, rightX, ry, rightW, bestBoxH, 11,
+        n.bestHighlight ? 'rgba(129, 182, 76, 0.13)' : '#2b2926',
+        n.bestHighlight ? 'rgba(129, 182, 76, 0.48)' : 'rgba(129, 182, 76, 0.25)',
+        1.1
+      );
+      fillRoundRect(ctx, rightX, ry, 5, bestBoxH, 3, '#81b64c');
+
+      let by = ry + 13;
+      ctx.fillStyle = '#bce88b';
+      ctx.font = '800 15px "Noto Sans Thai", sans-serif';
+      bestTitleLines.forEach((ln) => {
+        ctx.fillText(ln, rightX + boxPad, by);
+        by += 22;
+      });
+      by += 3;
+
+      ctx.fillStyle = '#f0efe9';
+      ctx.font = '500 15px "Noto Sans Thai", sans-serif';
+      bestLines.forEach((ln) => {
+        ctx.fillText(ln, rightX + boxPad, by);
+        by += 22;
+      });
+
+      if (pvLines.length) {
+        by += 5;
+        fillRoundRect(ctx, rightX + boxPad, by, innerTextW, pvLines.length * 19 + 12, 8, 'rgba(0, 0, 0, 0.28)', 'rgba(255,255,255,0.09)', 1);
+        ctx.fillStyle = '#bfe992';
+        ctx.font = '600 13px "JetBrains Mono", "Noto Sans Thai", monospace';
+        pvLines.forEach((ln, idx) => ctx.fillText(ln, rightX + boxPad + 9, by + 6 + idx * 19));
+        by += pvLines.length * 19 + 18;
+      }
+
+      if (fasterLines.length) {
+        by += 4;
+        fillRoundRect(ctx, rightX + boxPad, by, innerTextW, fasterLines.length * 19 + 12, 8, 'rgba(27, 172, 166, 0.14)', 'rgba(27, 172, 166, 0.42)', 1);
+        ctx.fillStyle = '#8ef0ec';
+        ctx.font = '600 13px "Noto Sans Thai", sans-serif';
+        fasterLines.forEach((ln, idx) => ctx.fillText(ln, rightX + boxPad + 9, by + 6 + idx * 19));
+      }
+
+      ry += bestBoxH + 12;
+
+      // Optional Block 3: User's Custom Personal Note
+      if (customLines.length) {
+        fillRoundRect(ctx, rightX, ry, rightW, customBoxH, 11, 'rgba(247, 198, 49, 0.11)', 'rgba(247, 198, 49, 0.48)', 1.1);
+        fillRoundRect(ctx, rightX, ry, 5, customBoxH, 3, '#f7c631');
+        ctx.fillStyle = '#ffe38c';
+        ctx.font = '800 13.5px "Noto Sans Thai", sans-serif';
+        ctx.fillText('โน้ตส่วนตัว:', rightX + boxPad, ry + 11);
+        ctx.fillStyle = '#fff5d4';
+        ctx.font = '600 14.5px "Noto Sans Thai", sans-serif';
+        customLines.forEach((ln, idx) => ctx.fillText(ln, rightX + boxPad, ry + 32 + idx * 21));
+      }
+
+      // Bottom Footer Bar across card
+      const footY = H - 30;
+      ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(leftX, footY - 14);
+      ctx.lineTo(W - 28, footY - 14);
+      ctx.stroke();
+
+      ctx.fillStyle = '#9b9994';
+      ctx.font = '600 12px "Noto Sans Thai", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`GrandReview Studio • Depth ${data.depthVal}`, leftX, footY);
+
+      ctx.fillStyle = '#7e7c77';
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      const shortFen = data.activeFen.length > 68 ? data.activeFen.slice(0, 65) + '...' : data.activeFen;
+      ctx.fillText(`FEN: ${shortFen}`, W - 28, footY);
+
+      return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    }
+
+    function buildNoteImageFilename() {
+      if (state.mode === 'bot') {
+        return `chess-note-ai-step${state.bot.moveHistory.length}.png`;
+      }
+      if (state.game && state.currentPly > 0) {
+        const mv = state.game.moves[state.currentPly - 1];
+        const safeSan = (mv?.san || 'move').replace(/[^a-zA-Z0-9_-]/g, '');
+        return `chess-note-ply${state.currentPly}-${safeSan || 'move'}.png`;
+      }
+      return 'chess-note-summary.png';
+    }
+
+    function showNoteToast(msgText) {
+      const toast = document.getElementById('copyNoteToast');
+      const txtEl = document.getElementById('copyNoteToastText');
+      if (!toast || !txtEl) return;
+      txtEl.textContent = msgText || 'คัดลอกรูป Note ลงคลิปบอร์ดแล้ว — กดวางใน Note ได้เลย';
+      toast.classList.add('visible');
+      clearTimeout(noteModalState.toastTimer);
+      noteModalState.toastTimer = setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 6000);
+    }
+
+    function setNoteModalPreviewBlob(blob) {
+      if (!blob) return;
+      noteModalState.lastBlob = blob;
+      if (noteModalState.lastObjectUrl) {
+        try { URL.revokeObjectURL(noteModalState.lastObjectUrl); } catch (_) {}
+      }
+      noteModalState.lastObjectUrl = URL.createObjectURL(blob);
+      const img = document.getElementById('noteImgPreview');
+      if (img) img.src = noteModalState.lastObjectUrl;
+    }
+
+    async function refreshNotePreviewModal() {
+      const seq = ++noteModalState.renderSeq;
+      const statusEl = document.getElementById('noteModalStatus');
+      if (statusEl) {
+        statusEl.className = 'note-modal-status';
+        statusEl.textContent = 'กำลังสร้างการ์ดรูปภาพ...';
+      }
+      const blob = await renderNoteImageBlob({
+        mode: noteModalState.mode,
+        customNote: noteModalState.customNote
+      });
+      if (seq !== noteModalState.renderSeq || !blob) return;
+      setNoteModalPreviewBlob(blob);
+      if (statusEl) {
+        statusEl.textContent = 'พร้อมคัดลอกลงคลิปบอร์ด (Ctrl+V) หรือบันทึกเป็นไฟล์ PNG สำหรับจด Note';
+      }
+    }
+
+    async function openNotePreviewModal(initialBlob = null, warnMessage = '') {
+      const modal = document.getElementById('noteImgModal');
+      if (!modal) return;
+      modal.classList.add('visible');
+      document.getElementById('btnNoteModeCard').classList.toggle('active', noteModalState.mode === 'note');
+      document.getElementById('btnNoteModeBoard').classList.toggle('active', noteModalState.mode === 'board');
+
+      const shareBtn = document.getElementById('btnModalShareImg');
+      if (shareBtn) {
+        let canShareImg = false;
+        try {
+          if (navigator.canShare && typeof File !== 'undefined') {
+            canShareImg = navigator.canShare({ files: [new File(['x'], 'test.png', { type: 'image/png' })] });
+          }
+        } catch (_) {}
+        shareBtn.style.display = canShareImg ? 'inline-flex' : 'none';
+      }
+
+      if (initialBlob) {
+        setNoteModalPreviewBlob(initialBlob);
+        const statusEl = document.getElementById('noteModalStatus');
+        if (statusEl) {
+          statusEl.className = 'note-modal-status' + (warnMessage ? ' is-warn' : '');
+          statusEl.textContent = warnMessage || 'พร้อมคัดลอกลงคลิปบอร์ด (Ctrl+V) หรือบันทึกเป็นไฟล์ PNG';
+        }
+      } else {
+        await refreshNotePreviewModal();
+      }
+    }
+
+    function closeNotePreviewModal() {
+      const modal = document.getElementById('noteImgModal');
+      if (modal) modal.classList.remove('visible');
+    }
+
+    async function downloadNotePngBlob(blob = null) {
+      const targetBlob = blob || noteModalState.lastBlob || await renderNoteImageBlob({
+        mode: noteModalState.mode,
+        customNote: noteModalState.customNote
+      });
+      if (!targetBlob) return;
+      const url = URL.createObjectURL(targetBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = buildNoteImageFilename();
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function copyNoteImageToClipboard(opts = {}, source = 'toolbar') {
+      const mode = opts.mode || noteModalState.mode;
+      const customNote = (opts.customNote !== undefined ? opts.customNote : noteModalState.customNote) || '';
+      const canClipboardImg = Boolean(navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined');
+
+      // Synchronously start render promise inside user click so Safari/Chrome keep clipboard gesture valid
+      const blobPromise = renderNoteImageBlob({ mode, customNote });
+      blobPromise.then((b) => { if (b) setNoteModalPreviewBlob(b); }).catch(() => {});
+
+      const toolbarLbl = document.getElementById('copyNoteImgLabel');
+      const modalLbl = document.getElementById('modalCopyImgLabel');
+      const modalStatus = document.getElementById('noteModalStatus');
+
+      if (canClipboardImg) {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
+          if (source === 'toolbar' && toolbarLbl) {
+            toolbarLbl.textContent = 'คัดลอกรูปแล้ว!';
+            setTimeout(() => { toolbarLbl.textContent = 'คัดลอกรูป Note'; }, 1600);
+          }
+          if (modalLbl && source === 'modal') {
+            modalLbl.textContent = 'คัดลอกลงคลิปบอร์ดแล้ว!';
+            setTimeout(() => { modalLbl.textContent = 'คัดลอกรูปลงคลิปบอร์ด'; }, 1600);
+          }
+          if (modalStatus && source === 'modal') {
+            modalStatus.className = 'note-modal-status';
+            modalStatus.textContent = 'คัดลอกรูป Note ลงคลิปบอร์ดเรียบร้อย! นำไปกดวางในแอปจด Note ได้ทันที';
+          }
+          showNoteToast('คัดลอกรูป Note ลงคลิปบอร์ดแล้ว — กดวาง (Ctrl+V) ใน Note ได้เลย');
+          return;
+        } catch (_) {}
+      }
+
+      // Graceful fallback when browser blocks clipboard image write
+      const fallbackBlob = await blobPromise;
+      await openNotePreviewModal(
+        fallbackBlob,
+        'เบราว์เซอร์นี้ไม่อนุญาตคัดลอกรูปอัตโนมัติ — กดค้างที่รูปเพื่อคัดลอก หรือกดปุ่ม "บันทึกไฟล์ PNG" ด้านล่างแทนได้ครับ'
+      );
+    }
+
     function initApp() {
       buildOpeningBook();
       const portraitEl = document.getElementById('coachPortrait');
@@ -8332,6 +9802,76 @@
         } catch (_) {}
       });
 
+      // Study Note Image Copy, Preview Modal & PNG Export
+      document.getElementById('btnCopyNoteImage').addEventListener('click', () => {
+        copyNoteImageToClipboard({ mode: noteModalState.mode, customNote: noteModalState.customNote }, 'toolbar');
+      });
+
+      document.getElementById('btnPreviewNoteImage').addEventListener('click', () => {
+        openNotePreviewModal();
+      });
+
+      document.getElementById('btnToastOpenModal').addEventListener('click', () => {
+        document.getElementById('copyNoteToast').classList.remove('visible');
+        openNotePreviewModal(noteModalState.lastBlob);
+      });
+
+      document.getElementById('btnToastDownloadPng').addEventListener('click', () => {
+        downloadNotePngBlob(noteModalState.lastBlob);
+      });
+
+      document.getElementById('btnToastClose').addEventListener('click', () => {
+        document.getElementById('copyNoteToast').classList.remove('visible');
+      });
+
+      document.getElementById('btnCloseNoteModal').addEventListener('click', closeNotePreviewModal);
+      document.getElementById('btnModalCloseBottom').addEventListener('click', closeNotePreviewModal);
+      document.getElementById('noteImgModal').addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'noteImgModal') closeNotePreviewModal();
+      });
+
+      document.getElementById('btnNoteModeCard').addEventListener('click', () => {
+        noteModalState.mode = 'note';
+        document.getElementById('btnNoteModeCard').classList.add('active');
+        document.getElementById('btnNoteModeBoard').classList.remove('active');
+        refreshNotePreviewModal();
+      });
+
+      document.getElementById('btnNoteModeBoard').addEventListener('click', () => {
+        noteModalState.mode = 'board';
+        document.getElementById('btnNoteModeBoard').classList.add('active');
+        document.getElementById('btnNoteModeCard').classList.remove('active');
+        refreshNotePreviewModal();
+      });
+
+      document.getElementById('customNoteInput').addEventListener('input', (e) => {
+        noteModalState.customNote = e.target.value || '';
+        clearTimeout(noteModalState.debounceTimer);
+        noteModalState.debounceTimer = setTimeout(() => {
+          refreshNotePreviewModal();
+        }, 240);
+      });
+
+      document.getElementById('btnModalCopyImg').addEventListener('click', () => {
+        copyNoteImageToClipboard({ mode: noteModalState.mode, customNote: noteModalState.customNote }, 'modal');
+      });
+
+      document.getElementById('btnModalDownloadImg').addEventListener('click', () => {
+        downloadNotePngBlob(noteModalState.lastBlob);
+      });
+
+      document.getElementById('btnModalShareImg').addEventListener('click', async () => {
+        const blob = noteModalState.lastBlob || await renderNoteImageBlob({
+          mode: noteModalState.mode,
+          customNote: noteModalState.customNote
+        });
+        if (!blob || !navigator.share) return;
+        try {
+          const file = new File([blob], buildNoteImageFilename(), { type: 'image/png' });
+          await navigator.share({ title: 'การ์ด Note หมากรุก GrandReview', files: [file] });
+        } catch (_) {}
+      });
+
       // AI Bot Mode Controls
       document.getElementById('btnOppBlack').addEventListener('click', () => initOrResetBotGame(state.bot.initialFen, 'b'));
       document.getElementById('btnOppWhite').addEventListener('click', () => initOrResetBotGame(state.bot.initialFen, 'w'));
@@ -8400,6 +9940,11 @@
 
       // Keyboard navigation
       window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.getElementById('noteImgModal')?.classList.contains('visible')) {
+          e.preventDefault();
+          closeNotePreviewModal();
+          return;
+        }
         const tag = document.activeElement ? document.activeElement.tagName : '';
         if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
         if (state.mode !== 'review') return;
