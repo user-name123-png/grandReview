@@ -1428,6 +1428,59 @@
       border-color: rgba(254, 202, 202, 0.72);
     }
 
+    /* Live Real-Time Annotation Banner in Mode 2 */
+    .bot-last-annot-strip {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-left: 3.5px solid var(--accent-green);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .bot-last-annot-strip.visible {
+      display: flex;
+    }
+
+    .bot-last-annot-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .bot-last-annot-icon svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .bot-last-annot-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .bot-last-annot-body strong {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .bot-last-annot-body span {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
     /* Right Column Panels */
     .side-panel {
       background: var(--bg-panel);
@@ -3533,6 +3586,14 @@
           <div class="bot-turn-banner">
             <span class="status-pill ai-role" id="botTurnBadge">กำลังเตรียม AI...</span>
             <span class="explain-eval-pill" id="botEvalPill">0.00</span>
+          </div>
+
+          <div class="bot-last-annot-strip" id="botLastMoveAnnot" aria-live="polite">
+            <span class="bot-last-annot-icon bg-best" id="botLastAnnotIcon"></span>
+            <div class="bot-last-annot-body">
+              <strong id="botLastAnnotTitle">--</strong>
+              <span id="botLastAnnotSub"></span>
+            </div>
           </div>
 
           <div class="bot-best-move-hero">
@@ -5931,6 +5992,8 @@
         userPremoves: [],        // Array of queued { from, to, promotion, pieceKey }
         premoveSelectedSq: null,
         premoveTargets: [],
+        posEvals: [],            // Real-time Stockfish raw evals indexed by ply 0..N
+        moveAnnotations: [],     // Real-time classification objects indexed by move 0..N-1
         moveHistory: [],
         fensHistory: [INITIAL_FEN]
       }
@@ -6268,7 +6331,10 @@
       if (state.mode === 'bot' && state.bot.chess) {
         activeFen = state.bot.chess.fen();
         const hist = state.bot.moveHistory;
-        if (hist.length > 0) lastMove = hist[hist.length - 1];
+        if (hist.length > 0) {
+          lastMove = hist[hist.length - 1];
+          mvReview = state.bot.moveAnnotations[hist.length - 1] || null;
+        }
       } else if (state.retry.active) {
         activeFen = state.retry.currentFen || state.retry.fenStart;
         lastMove = state.retry.lastMove;
@@ -6413,8 +6479,9 @@
             badgeLayer.appendChild(b);
           }
 
-          // Review mode square corner badge
-          if (state.mode === 'review' && !state.sim.active && !state.retry.active && mvReview && lastMove && lastMove.to === sqName) {
+          // Review & AI Bot mode square corner badge
+          const showClsBadge = ((state.mode === 'review' && !state.sim.active && !state.retry.active) || state.mode === 'bot');
+          if (showClsBadge && mvReview && lastMove && lastMove.to === sqName) {
             const b = document.createElement('div');
             b.className = 'board-cls-badge ' + mvReview.clsMeta.css;
             b.innerHTML = mvReview.clsMeta.iconHtml;
@@ -6428,9 +6495,7 @@
           if (piece && piece.type === 'k') {
             const ob = outcomeBadges[piece.color];
             if (ob) {
-              const hasClsBadgeOnSq = Boolean(
-                state.mode === 'review' && !state.sim.active && !state.retry.active && mvReview && lastMove && lastMove.to === sqName
-              );
+              const hasClsBadgeOnSq = Boolean(showClsBadge && mvReview && lastMove && lastMove.to === sqName);
               const mb = document.createElement('div');
               mb.className = ob.className;
               mb.innerHTML = ob.html;
@@ -6640,6 +6705,14 @@
           const wWon = state.bot.chess.turn() === 'b';
           return { whiteCp: wWon ? 10000 : -10000, whiteMate: 0, whiteWinProb: wWon ? 100 : 0, terminalText: wWon ? '1-0' : '0-1' };
         }
+        if (state.bot.chess && (state.bot.chess.in_draw() || state.bot.chess.in_stalemate())) {
+          return { whiteCp: 0, whiteMate: null, whiteWinProb: 50, terminalText: '1/2-1/2' };
+        }
+        const curPly = state.bot.moveHistory.length;
+        const liveEv = state.bot.posEvals[curPly];
+        if (liveEv && !liveEv.isApprox && state.bot.chess) {
+          return computeBotWhiteEvalFromRaw(state.bot.chess.fen(), liveEv);
+        }
         if (state.bot.lastCalc) {
           return {
             whiteCp: state.bot.lastCalc.whiteCp,
@@ -6694,20 +6767,39 @@
       detailEl.textContent = '';
 
       if (state.mode === 'bot') {
-        badge.style.display = 'none';
+        const lastIdx = state.bot.moveHistory.length - 1;
+        const latestAnn = lastIdx >= 0 ? state.bot.moveAnnotations[lastIdx] : null;
+        if (latestAnn) {
+          badge.style.display = 'inline-flex';
+          badge.className = 'move-cls-pill ' + latestAnn.clsMeta.css;
+          badge.innerHTML = latestAnn.clsMeta.iconHtml;
+          badge.title = `${latestAnn.clsMeta.labelEn} (${latestAnn.clsMeta.labelTh}) ${latestAnn.clsMeta.textTag}`;
+        } else {
+          badge.style.display = 'none';
+        }
         detailEl.classList.add('is-bot');
+        const moveNoStr = latestAnn ? (Math.floor(lastIdx / 2) + 1 + (latestAnn.side === 'w' ? '.' : '...') + ' ' + latestAnn.san + ' ') : '';
+        const annSummary = latestAnn ? `(${latestAnn.clsMeta.labelTh} ${latestAnn.clsMeta.textTag})` : '';
+
         if (curState.inCheckmate) {
-          textEl.textContent = 'รุกฆาตจบเกม! (Checkmate)';
+          textEl.textContent = latestAnn ? `${moveNoStr}${annSummary} — รุกฆาตจบเกม!` : 'รุกฆาตจบเกม! (Checkmate)';
         } else if (state.bot.thinking) {
-          textEl.textContent = 'Stockfish AI กำลังคำนวณตาเดินที่ดีที่สุดให้ฝั่งเรา...';
+          textEl.textContent = latestAnn
+            ? `${moveNoStr}${annSummary} • Stockfish AI กำลังคิดตาต่อไป...`
+            : 'Stockfish AI กำลังคำนวณตาเดินที่ดีที่สุดให้ฝั่งเรา...';
         } else if (curState.turn === state.bot.opponentColor) {
-          textEl.textContent = 'ตาของอีกฝ่าย: ลากหรือแตะหมากบนกระดานเพื่อเดินตาคู่แข่ง';
+          textEl.textContent = latestAnn
+            ? `${moveNoStr}${annSummary} • ตาอีกฝ่าย (ลากเดินล่วงหน้าได้)`
+            : 'ตาของอีกฝ่าย: ลากหรือแตะหมากบนกระดานเพื่อเดินตาคู่แข่ง';
         } else if (state.bot.lastCalc) {
           textEl.textContent = `AI แนะนำเดิน: ${state.bot.lastCalc.bestSan}`;
         } else {
           textEl.textContent = 'โหมด AI Master Bot พร้อมทำงาน';
         }
-        if (state.bot.lastCalc?.whyBest) {
+        if (latestAnn && latestAnn.summaryTh && (curState.turn === state.bot.opponentColor || ['Inaccuracy', 'Mistake', 'Miss', 'Blunder'].includes(latestAnn.clsKey))) {
+          detailEl.textContent = latestAnn.summaryTh;
+          detailEl.classList.add('visible');
+        } else if (state.bot.lastCalc?.whyBest) {
           detailEl.textContent = 'เหตุผล AI: ' + state.bot.lastCalc.whyBest;
           detailEl.classList.add('visible');
         }
@@ -8147,6 +8239,8 @@
       state.bot.userPremoves = [];
       state.bot.premoveSelectedSq = null;
       state.bot.premoveTargets = [];
+      state.bot.posEvals = [];
+      state.bot.moveAnnotations = [];
       state.bot.moveHistory = [];
       state.bot.fensHistory = [check.fen];
 
@@ -8160,6 +8254,7 @@
 
       updateUserPremoveBarUi();
       updateBotPremoveUi();
+      updateBotLastMoveAnnotUi();
       renderBotMoveList();
       renderBoard();
       syncBotStatusAndTriggerAiIfTurn();
@@ -8365,11 +8460,374 @@
       return ok;
     }
 
+    function computeBotWhiteEvalFromRaw(fenPos, rawEv) {
+      try {
+        const ch = new Chess(fenPos);
+        if (ch.in_checkmate()) {
+          const whiteWon = ch.turn() === 'b';
+          return {
+            whiteCp: whiteWon ? 10000 : -10000,
+            whiteMate: 0,
+            whiteWinProb: whiteWon ? 100 : 0,
+            terminalText: whiteWon ? '1-0' : '0-1'
+          };
+        }
+        if (ch.in_draw() || ch.in_stalemate()) {
+          return {
+            whiteCp: 0,
+            whiteMate: null,
+            whiteWinProb: 50,
+            terminalText: '1/2-1/2'
+          };
+        }
+        const turn = ch.turn();
+        const pv1 = rawEv?.pv1 || { cp: 0, mate: null };
+        const sign = turn === 'w' ? 1 : -1;
+        const whiteCp = scoreToWhiteCp(turn, pv1.cp, pv1.mate);
+        const whiteMate = (pv1.mate !== null && pv1.mate !== undefined) ? sign * pv1.mate : null;
+        const moverWin = winProbFromMoverPerspective(pv1.cp, pv1.mate);
+        const whiteWinProb = turn === 'w' ? moverWin : (100 - moverWin);
+        return { whiteCp, whiteMate, whiteWinProb, terminalText: null };
+      } catch (_) {
+        return { whiteCp: 0, whiteMate: null, whiteWinProb: 50, terminalText: null };
+      }
+    }
+
+    function seedApproxBotEvalAfterMove(plyAfter, prevRes, playedUci) {
+      if (plyAfter <= 0 || !prevRes?.pv1) return;
+      if (state.bot.posEvals[plyAfter]) return;
+      const pv1 = prevRes.pv1;
+      const bestU = prevRes.bestMove || pv1.uci || '';
+      if (!playedUci || playedUci !== bestU) return;
+      const nextOppUci = pv1.pv?.[1] || '';
+      const oppCp = pv1.cp !== null && pv1.cp !== undefined ? -pv1.cp : 0;
+      const oppMate = (pv1.mate !== null && pv1.mate !== undefined) ? -pv1.mate : null;
+      state.bot.posEvals[plyAfter] = {
+        isApprox: true,
+        bestMove: nextOppUci,
+        pv1: {
+          depth: pv1.depth || 12,
+          cp: oppCp,
+          mate: oppMate,
+          uci: nextOppUci,
+          pv: pv1.pv ? pv1.pv.slice(1) : []
+        },
+        pv2: null,
+        pv3: null
+      };
+    }
+
+    function classifyBotMoveAtIndex(moveIdx) {
+      const mv = state.bot.moveHistory[moveIdx];
+      const fenPre = state.bot.fensHistory[moveIdx];
+      const fenPost = state.bot.fensHistory[moveIdx + 1];
+      if (!mv || !fenPre || !fenPost) return null;
+
+      const preEval = state.bot.posEvals[moveIdx] || null;
+      const postEval = state.bot.posEvals[moveIdx + 1] || null;
+      const playedUci = mv.from + mv.to + (mv.promotion ? mv.promotion : '');
+      const side = mv.color;
+      const moveNoLabel = Math.floor(moveIdx / 2) + 1 + (side === 'w' ? '. ' : '... ');
+
+      let deliveredMate = false;
+      let inDraw = false;
+      try {
+        const postCh = new Chess(fenPost);
+        deliveredMate = postCh.in_checkmate();
+        inDraw = postCh.in_draw() || postCh.in_stalemate();
+      } catch (_) {}
+
+      let nonBookBefore = 0;
+      for (let k = 0; k < moveIdx; k++) {
+        if (state.bot.moveAnnotations[k]?.clsKey !== 'Book') nonBookBefore++;
+      }
+      const inBookWindow = moveIdx < 16 && nonBookBefore < 2;
+      const bookHit = inBookWindow ? BOOK_FEN_MAP.get(normFenKey(fenPost)) : null;
+
+      // Immediate fast-path if postEval is not ready yet
+      if (!postEval && !deliveredMate && !inDraw) {
+        if (bookHit) {
+          const clsMeta = CLS_MAP.Book;
+          return {
+            ply: moveIdx + 1, side, san: mv.san, from: mv.from, to: mv.to,
+            clsKey: 'Book', clsMeta, bestUci: playedUci, bestSan: mv.san,
+            winLoss: 0, cpLoss: 0, evalText: 'Book', deliveredMate: false,
+            isEngineTopChoice: true,
+            summaryTh: `เดินตามทฤษฎีเปิดเกม (${bookHit.eco} - ${bookHit.name})`
+          };
+        }
+        if (preEval) {
+          const rawBestUci = preEval.bestMove || preEval.pv1?.uci || '';
+          if (rawBestUci && playedUci === rawBestUci) {
+            const pv1 = preEval.pv1 || { cp: 0, mate: null };
+            const pv2 = preEval.pv2 || null;
+            const wBefore = winProbFromMoverPerspective(pv1.cp, pv1.mate);
+            const wPv2 = pv2 ? winProbFromMoverPerspective(pv2.cp, pv2.mate) : wBefore;
+            const pvGap = Math.max(0, wBefore - wPv2);
+            const preStaticLead = getMaterialBalanceForColor(fenPre, side);
+            const prevCls = state.bot.moveAnnotations[moveIdx - 1]?.clsKey;
+            const prevWasErr = ['Inaccuracy', 'Mistake', 'Miss', 'Blunder'].includes(prevCls);
+            let legalCount = 2;
+            try { legalCount = new Chess(fenPre).moves().length; } catch (_) {}
+
+            let clsKey = 'Best';
+            if (
+              (preStaticLead < 6 || (pv1.mate !== null && pv1.mate > 0 && pv1.mate <= 3)) &&
+              legalCount >= 2 && wBefore >= 45 &&
+              (wBefore <= 92 || (pv1.mate !== null && pv1.mate > 0)) &&
+              isPieceSacrifice(fenPre, mv, fenPost)
+            ) {
+              clsKey = 'Brilliant';
+            } else if (
+              legalCount >= 2 && wBefore >= 34 &&
+              (
+                (pvGap >= 14.5 && (wBefore <= 92 || (pv1.mate !== null && pv1.mate > 0 && (!pv2 || pv2.mate === null)))) ||
+                (prevWasErr && pvGap >= 11 && wBefore >= 58)
+              )
+            ) {
+              clsKey = 'Great';
+            }
+            const clsMeta = CLS_MAP[clsKey];
+            const summaryTh = clsKey === 'Brilliant'
+              ? 'เสียสละหมากอย่างเฉียบคมโดยไม่เสียความได้เปรียบ!'
+              : (clsKey === 'Great' ? 'ตาเดียวที่ดีเด่นในจังหวะสำคัญ!' : 'เดินตรงกับตาอันดับ 1 ที่ Stockfish แนะนำ');
+            return {
+              ply: moveIdx + 1, side, san: mv.san, from: mv.from, to: mv.to,
+              clsKey, clsMeta, bestUci: playedUci, bestSan: mv.san,
+              winLoss: 0, cpLoss: 0, evalText: '', deliveredMate: false,
+              isEngineTopChoice: true,
+              summaryTh
+            };
+          }
+        }
+        return null;
+      }
+
+      // Full evaluation comparison using exact same 10-level chess thresholds as Game Review
+      const whiteEvalPre = preEval ? computeBotWhiteEvalFromRaw(fenPre, preEval) : { whiteCp: 0, whiteMate: null, whiteWinProb: 50, terminalText: null };
+      const whiteEvalPost = computeBotWhiteEvalFromRaw(fenPost, postEval);
+
+      const pv1 = preEval?.pv1 || { cp: 0, mate: null, uci: playedUci, pv: [playedUci] };
+      const pv2 = preEval?.pv2 || null;
+      const rawBestUci = preEval?.bestMove || pv1.uci || playedUci;
+
+      const wBefore = preEval
+        ? winProbFromMoverPerspective(pv1.cp, pv1.mate)
+        : (side === 'w' ? whiteEvalPre.whiteWinProb : (100 - whiteEvalPre.whiteWinProb));
+      const wPv2 = pv2 ? winProbFromMoverPerspective(pv2.cp, pv2.mate) : wBefore;
+
+      let wAfter;
+      if (deliveredMate) wAfter = 100;
+      else if (inDraw) wAfter = 50;
+      else {
+        const oppWin = winProbFromMoverPerspective(postEval?.pv1?.cp ?? 0, postEval?.pv1?.mate ?? null);
+        wAfter = 100 - oppWin;
+      }
+
+      const matchedShortestMate = (
+        pv1.mate !== null && pv1.mate > 0 &&
+        ((deliveredMate && pv1.mate === 1) ||
+         (postEval?.pv1?.mate !== null && postEval?.pv1?.mate < 0 && Math.abs(postEval.pv1.mate) <= pv1.mate - 1))
+      );
+      const isEngineTopChoice = (preEval && playedUci === rawBestUci) || deliveredMate || matchedShortestMate;
+      const bestUci = (deliveredMate || matchedShortestMate) ? playedUci : rawBestUci;
+      const bestSan = uciToSan(fenPre, bestUci) || mv.san;
+      const winLoss = isEngineTopChoice ? 0 : Math.max(0, wBefore - wAfter);
+      const pvGap = Math.max(0, wBefore - wPv2);
+
+      const moverCpPre = side === 'w' ? whiteEvalPre.whiteCp : -whiteEvalPre.whiteCp;
+      const moverCpPost = side === 'w' ? whiteEvalPost.whiteCp : -whiteEvalPost.whiteCp;
+      const cpLoss = isEngineTopChoice
+        ? 0
+        : Math.max(0, Math.min(600, Math.max(-900, Math.min(900, moverCpPre)) - Math.max(-900, Math.min(900, moverCpPost))));
+
+      const prevCls = state.bot.moveAnnotations[moveIdx - 1]?.clsKey;
+      const prevWasError = ['Inaccuracy', 'Mistake', 'Miss', 'Blunder'].includes(prevCls);
+
+      let legalCount = 2;
+      try { legalCount = new Chess(fenPre).moves().length; } catch (_) {}
+      const preStaticLead = getMaterialBalanceForColor(fenPre, side);
+
+      let clsKey = 'Good';
+      if (bookHit && winLoss < 22) {
+        clsKey = 'Book';
+      } else if (
+        (preStaticLead < 6 || (pv1.mate !== null && pv1.mate > 0 && pv1.mate <= 3)) &&
+        legalCount >= 2 &&
+        (isEngineTopChoice || winLoss <= 2.8) &&
+        wAfter >= 45 &&
+        (wBefore <= 92 || (pv1.mate !== null && pv1.mate > 0) || deliveredMate) &&
+        isPieceSacrifice(fenPre, mv, fenPost)
+      ) {
+        clsKey = 'Brilliant';
+      } else if (
+        !deliveredMate &&
+        legalCount >= 2 &&
+        (isEngineTopChoice || winLoss <= 1.8) &&
+        wAfter >= 34 &&
+        (
+          (pvGap >= 14.5 && (wBefore <= 92 || (pv1.mate !== null && pv1.mate > 0 && (!pv2 || pv2.mate === null)))) ||
+          (prevWasError && pvGap >= 11 && wAfter >= 58)
+        )
+      ) {
+        clsKey = 'Great';
+      } else if (isEngineTopChoice || (winLoss <= 0.45 && cpLoss <= 8 && pv1.mate === null)) {
+        clsKey = 'Best';
+      } else if (winLoss <= 2.8) {
+        clsKey = 'Excellent';
+      } else if (
+        winLoss <= 6.2 ||
+        (moverCpPre >= 700 && moverCpPost >= 520 && pv1.mate === null && (postEval?.pv1?.mate ?? null) === null && winLoss <= 10)
+      ) {
+        clsKey = 'Good';
+      } else if (winLoss < 10.5 && !(cpLoss >= 165 && moverCpPre >= -400 && moverCpPre <= 500)) {
+        clsKey = 'Inaccuracy';
+      } else {
+        const missedForcedMate = (
+          pv1.mate !== null && pv1.mate > 0 && pv1.mate <= 8 &&
+          (postEval?.pv1?.mate === null || postEval?.pv1?.mate >= 0) &&
+          wAfter >= 28 && wAfter < 92
+        );
+        const missedTacticalPunishment = (
+          prevWasError &&
+          wBefore >= 65 &&
+          pvGap >= 12 &&
+          winLoss >= 11.5 &&
+          wAfter >= 28
+        );
+        const walkedIntoMate = (
+          (pv1.mate === null || pv1.mate > 0) &&
+          wBefore >= 12 &&
+          postEval?.pv1?.mate !== null && postEval.pv1.mate > 0 && postEval.pv1.mate <= 7
+        );
+        const hungMajorMaterial = (
+          cpLoss >= 280 &&
+          moverCpPre >= -450 &&
+          moverCpPost < 350
+        );
+        if (walkedIntoMate || winLoss >= 20.0 || hungMajorMaterial) clsKey = 'Blunder';
+        else if (missedForcedMate || missedTacticalPunishment) clsKey = 'Miss';
+        else clsKey = 'Mistake';
+      }
+
+      const clsMeta = CLS_MAP[clsKey];
+      const evalText = formatEvalDisplay(whiteEvalPost.whiteCp, whiteEvalPost.whiteMate, whiteEvalPost.terminalText);
+
+      let summaryTh = '';
+      if (deliveredMate) summaryTh = `${moveNoLabel}${mv.san} รุกฆาตจบเกมอย่างเด็ดขาด!`;
+      else if (clsKey === 'Book') summaryTh = `เดินตามทฤษฎีเปิดเกม (${bookHit ? bookHit.eco + ' - ' + bookHit.name : 'มาตรฐาน'})`;
+      else if (clsKey === 'Brilliant') summaryTh = 'เสียสละหมากอย่างเฉียบคมโดยไม่เสียความได้เปรียบ!';
+      else if (clsKey === 'Great') summaryTh = 'ตาเดียวที่ดีเด่นในจังหวะสำคัญ เหนือกว่าทางเลือกอื่นชัดเจน';
+      else if (clsKey === 'Best') summaryTh = 'เดินตรงกับตาที่ดีที่สุดที่ Stockfish คำนวณไว้';
+      else if (clsKey === 'Excellent') summaryTh = `ตาเดินที่ดีมาก (ใกล้เคียงตาดีที่สุด ${bestSan})`;
+      else if (clsKey === 'Good') summaryTh = `ตาเดินที่ใช้ได้ (ทางที่ดีกว่าคือ ${bestSan})`;
+      else if (clsKey === 'Inaccuracy') summaryTh = `ความแม่นยำลดลงเล็กน้อย (${winLoss.toFixed(0)}% Win%) — ดีที่สุดคือ ${bestSan}`;
+      else if (clsKey === 'Mistake') summaryTh = `เดินพลาดเสียเปรียบ (${winLoss.toFixed(0)}% Win%) — ตาที่ดีกว่าคือ ${bestSan}`;
+      else if (clsKey === 'Miss') summaryTh = `พลาดโอกาสสำคัญ — จริงๆ ควรเดิน ${bestSan}`;
+      else summaryTh = `พลาดร้ายแรง! (เสีย ${winLoss.toFixed(0)}% Win%) — ตาที่ดีที่สุดคือ ${bestSan}`;
+
+      return {
+        ply: moveIdx + 1,
+        side,
+        san: mv.san,
+        from: mv.from,
+        to: mv.to,
+        clsKey,
+        clsMeta,
+        bestUci,
+        bestSan,
+        winLoss,
+        cpLoss,
+        evalText,
+        whiteEvalAfter: whiteEvalPost,
+        deliveredMate,
+        isEngineTopChoice,
+        summaryTh
+      };
+    }
+
+    function updateBotLastMoveAnnotUi() {
+      const strip = document.getElementById('botLastMoveAnnot');
+      const iconEl = document.getElementById('botLastAnnotIcon');
+      const titleEl = document.getElementById('botLastAnnotTitle');
+      const subEl = document.getElementById('botLastAnnotSub');
+      if (!strip || !iconEl || !titleEl || !subEl) return;
+
+      const lastIdx = state.bot.moveHistory.length - 1;
+      const ann = lastIdx >= 0 ? state.bot.moveAnnotations[lastIdx] : null;
+      if (state.mode !== 'bot' || !ann) {
+        strip.classList.remove('visible');
+        return;
+      }
+
+      const moveNo = Math.floor(lastIdx / 2) + 1 + (ann.side === 'w' ? '.' : '...');
+      const whoText = (ann.side === state.bot.opponentColor) ? 'อีกฝ่าย' : 'ฝั่งเรา';
+      strip.style.borderLeftColor = ann.clsMeta.color;
+      iconEl.className = 'bot-last-annot-icon ' + ann.clsMeta.css;
+      iconEl.innerHTML = ann.clsMeta.iconHtml;
+      titleEl.textContent = `${moveNo} ${ann.san} (${whoText}) • ${ann.clsMeta.labelTh} (${ann.clsMeta.labelEn} ${ann.clsMeta.textTag})`;
+      subEl.textContent = ann.summaryTh || '';
+      strip.classList.add('visible');
+    }
+
+    function refreshBotMoveAnnotation(moveIdx) {
+      if (moveIdx < 0 || moveIdx >= state.bot.moveHistory.length) return null;
+      const ann = classifyBotMoveAtIndex(moveIdx);
+      if (ann) {
+        state.bot.moveAnnotations[moveIdx] = ann;
+      }
+      if (state.mode === 'bot') {
+        updateBotLastMoveAnnotUi();
+        renderBotMoveList();
+        if (!botDrag || !botDrag.isDragging) {
+          renderBoard();
+        }
+      }
+      return ann;
+    }
+
     function renderBotMoveList() {
       const container = document.getElementById('botMovesScroll');
       container.innerHTML = '';
       const moves = state.bot.moveHistory;
       document.getElementById('botMovesCountLabel').textContent = `${Math.ceil(moves.length / 2)} ตา (${moves.length} ply)`;
+
+      const createBotMoveCell = (idx) => {
+        const mv = moves[idx];
+        const ann = state.bot.moveAnnotations[idx] || null;
+        const cell = document.createElement('div');
+        cell.className = 'move-cell' + (idx === moves.length - 1 ? ' active' : '');
+
+        const left = document.createElement('div');
+        left.className = 'move-cell-left';
+
+        if (ann) {
+          const icon = document.createElement('span');
+          icon.className = 'move-cls-pill ' + ann.clsMeta.css;
+          icon.innerHTML = ann.clsMeta.iconHtml;
+          icon.title = `${ann.clsMeta.labelEn} (${ann.clsMeta.labelTh}) ${ann.clsMeta.textTag}`;
+          left.appendChild(icon);
+        }
+
+        const san = document.createElement('span');
+        san.className = 'move-san';
+        san.textContent = mv.san;
+        left.appendChild(san);
+        cell.appendChild(left);
+
+        if (ann) {
+          const evTag = document.createElement('span');
+          evTag.className = 'move-eval-tag';
+          if (ann.whiteEvalAfter?.terminalText) {
+            evTag.textContent = ann.deliveredMate ? '#' : ann.whiteEvalAfter.terminalText;
+          } else {
+            evTag.textContent = ann.evalText || ann.clsMeta.textTag;
+          }
+          cell.appendChild(evTag);
+          cell.title = `${ann.san} — ${ann.clsMeta.labelEn} (${ann.clsMeta.labelTh})${ann.bestSan && !ann.isEngineTopChoice ? ' • ดีสุด: ' + ann.bestSan : ''}`;
+        }
+        return cell;
+      };
 
       for (let i = 0; i < moves.length; i += 2) {
         const row = document.createElement('div');
@@ -8380,16 +8838,9 @@
         num.textContent = (Math.floor(i / 2) + 1) + '.';
         row.appendChild(num);
 
-        const c1 = document.createElement('div');
-        c1.className = 'move-cell' + (i === moves.length - 1 ? ' active' : '');
-        c1.textContent = moves[i].san;
-        row.appendChild(c1);
-
+        row.appendChild(createBotMoveCell(i));
         if (i + 1 < moves.length) {
-          const c2 = document.createElement('div');
-          c2.className = 'move-cell' + (i + 1 === moves.length - 1 ? ' active' : '');
-          c2.textContent = moves[i + 1].san;
-          row.appendChild(c2);
+          row.appendChild(createBotMoveCell(i + 1));
         } else {
           row.appendChild(document.createElement('div'));
         }
@@ -8608,11 +9059,30 @@
         if (res.cancelled || myPonderId !== state.bot.ponderId || state.mode !== 'bot') return;
         if (!state.bot.chess || state.bot.chess.fen() !== oppFen) return;
 
+        const curPly = state.bot.moveHistory.length;
+        state.bot.posEvals[curPly] = res;
+        if (curPly > 0) {
+          refreshBotMoveAnnotation(curPly - 1);
+        }
+
         const refined = computeBotPremoveFromPonder(oppFen, res, aiColor);
         if (refined) {
           state.bot.premove = refined;
           updateBotPremoveUi();
-          renderBoard();
+          if (!botDrag || !botDrag.isDragging) renderBoard();
+        }
+
+        // Backfill skipped pre-evaluation (e.g. when a Chess.com premove executed at 0ms) so every move gets an exact symbol
+        if (curPly >= 2 && (!state.bot.posEvals[curPly - 1] || state.bot.posEvals[curPly - 1].isApprox)) {
+          const prevFen = state.bot.fensHistory[curPly - 1];
+          if (prevFen) {
+            const backRes = await worker.evaluateFen(prevFen, 10);
+            if (!backRes.cancelled && myPonderId === state.bot.ponderId && state.mode === 'bot' && state.bot.fensHistory[curPly - 1] === prevFen) {
+              state.bot.posEvals[curPly - 1] = backRes;
+              if (curPly - 2 >= 0) refreshBotMoveAnnotation(curPly - 2);
+              refreshBotMoveAnnotation(curPly - 1);
+            }
+          }
         }
       } catch (_) {}
     }
@@ -8709,6 +9179,12 @@
         if (res.cancelled || mySearchId !== state.bot.searchId || state.mode !== 'bot') return;
         state.bot.thinking = false;
 
+        const curPly = state.bot.moveHistory.length;
+        state.bot.posEvals[curPly] = res;
+        if (curPly > 0) {
+          refreshBotMoveAnnotation(curPly - 1);
+        }
+
         const bestUci = res.bestMove || res.pv1?.uci || '';
         const bestSan = uciToSan(fenNow, bestUci);
         const whyBest = explainWhyBestMoveWorks(fenNow, bestUci, res.pv1, res.pv2, null, null);
@@ -8796,6 +9272,13 @@
 
       state.bot.moveHistory.push(mv);
       state.bot.fensHistory.push(state.bot.chess.fen());
+      state.bot.moveAnnotations.push(null);
+      const playedIdx = state.bot.moveHistory.length - 1;
+      if (isAiExecuted && state.bot.lastCalc) {
+        seedApproxBotEvalAfterMove(playedIdx + 1, state.bot.lastCalc, uci);
+      }
+      refreshBotMoveAnnotation(playedIdx);
+
       state.bot.selectedSq = null;
       state.bot.legalTargets = [];
 
@@ -9208,6 +9691,9 @@
         state.bot.chess.undo();
         const mvAi = state.bot.moveHistory.pop();
         state.bot.fensHistory.pop();
+        state.bot.moveAnnotations.pop();
+        state.bot.posEvals.length = state.bot.fensHistory.length;
+        updateBotLastMoveAnnotUi();
         playChessSound('move');
         renderBotMoveList();
         renderBoard();
@@ -9217,6 +9703,9 @@
         state.bot.chess.undo();
         const mvOpp = state.bot.moveHistory.pop();
         state.bot.fensHistory.pop();
+        state.bot.moveAnnotations.pop();
+        state.bot.posEvals.length = state.bot.fensHistory.length;
+        updateBotLastMoveAnnotUi();
         playChessSound('move');
         renderBotMoveList();
         syncBotStatusAndTriggerAiIfTurn();
@@ -9225,7 +9714,12 @@
       }
 
       const undoneMv = state.bot.chess.undo() ? state.bot.moveHistory.pop() : null;
-      if (undoneMv) state.bot.fensHistory.pop();
+      if (undoneMv) {
+        state.bot.fensHistory.pop();
+        state.bot.moveAnnotations.pop();
+        state.bot.posEvals.length = state.bot.fensHistory.length;
+      }
+      updateBotLastMoveAnnotUi();
       playChessSound('move');
       renderBotMoveList();
       syncBotStatusAndTriggerAiIfTurn();
@@ -9448,7 +9942,10 @@
       if (state.mode === 'bot' && state.bot.chess) {
         activeFen = state.bot.chess.fen();
         const hist = state.bot.moveHistory;
-        if (hist.length > 0) lastMove = hist[hist.length - 1];
+        if (hist.length > 0) {
+          lastMove = hist[hist.length - 1];
+          mvReview = state.bot.moveAnnotations[hist.length - 1] || null;
+        }
       } else if (state.retry.active) {
         activeFen = state.retry.currentFen || state.retry.fenStart;
         lastMove = state.retry.lastMove;
